@@ -1,4 +1,4 @@
-const CACHE = "field-portal-v15";
+const CACHE = "field-portal-v16";
 const SHELL = ["./", "./index.html", "./manifest.json", "./config.js", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

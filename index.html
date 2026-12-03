@@ -1133,10 +1133,11 @@
     </div>
 
     <hr style="border-color: #333; margin: 20px 0;">
-    <h3 style="color: #e5c158;">৩টি ছবি তুলুন (সরাসরি ক্যামেরা)</h3>
-    <p style="font-size: 12px; color: #aaa;">ছবি ৩টি দিয়ে ৩-ইমেজ কোলাজ তৈরি হবে (১টি উপরে, ২টি নিচে)।</p>
+    <h3 id="photoSectionHeading" style="color: #e5c158;">৩টি ছবি তুলুন (সরাসরি ক্যামেরা)</h3>
+    <p id="photoSectionHint" style="font-size: 12px; color: #aaa;">ছবি ৩টি দিয়ে ৩-ইমেজ কোলাজ তৈরি হবে (১টি উপরে, ২টি নিচে)।</p>
     <p id="geoStatus" style="font-size: 12px; color: #f0ad4e;">GPS Location: Fetching...</p>
 
+    <div id="dynamicPhotoInputs">
     <div class="cam-box">
       <label>ছবি ১ (উপরে বড়):</label><br><input type="file" accept="image/*" capture="environment" id="cam1" onchange="previewImage(this, 'prev1', 0)"><br><img id="prev1" class="preview-img">
     </div>
@@ -1145,6 +1146,7 @@
     </div>
     <div class="cam-box">
       <label>ছবি ৩ (নিচে ডানে):</label><br><input type="file" accept="image/*" capture="environment" id="cam3" onchange="previewImage(this, 'prev3', 2)"><br><img id="prev3" class="preview-img">
+    </div>
     </div>
     
     <button id="portalAnnouncementFormButton" class="glass-filter-btn hidden" type="button" onclick="openPortalAnnouncement_()" style="width:100%;margin:10px 0;">📢 Announcement দেখুন</button>
@@ -1585,12 +1587,97 @@
       if (select) select.value = color;
     }
 
+    var portalConfig = {
+      portalTitle: "Field Activity Portal",
+      loginHeader: "Login Portal",
+      formHeader: "Field Activities & Collage Photo",
+      adminHeader: "Admin Dashboard & Reports Portal",
+      brandBadge: "DEVELOPED BY ZILHAZUR",
+      photoCount: 3,
+      photoLabels: ["ছবি ১ (উপরে বড়)", "ছবি ২ (নিচে বামে)", "ছবি ৩ (নিচে ডানে)"],
+      vaoItems: [],
+      vaoLabel: "VAO Type"
+    };
+    var currentPhotoCount = 3;
+
+    function renderPhotoInputs_(count, labels) {
+      count = Math.max(1, Math.min(6, parseInt(count, 10) || 3));
+      var container = document.getElementById("dynamicPhotoInputs");
+      var heading = document.getElementById("photoSectionHeading");
+      var hint = document.getElementById("photoSectionHint");
+      if (heading) heading.textContent = count + "টি ছবি তুলুন (সরাসরি ক্যামেরা)";
+      if (hint) hint.textContent = count === 1 ? "১টি ছবি দিয়ে ফ্রেম তৈরি হবে।" : ("ছবি " + count + "টি দিয়ে " + count + "-ইমেজ কোলাজ তৈরি হবে।");
+      if (!container) return;
+      if (currentPhotoCount === count && container.querySelectorAll(".cam-box").length === count) {
+        // Only update labels if photo count didn't change so already-captured previews stay intact.
+        var lbls = container.querySelectorAll(".cam-box label");
+        for (var k = 0; k < count; k++) {
+          if (lbls[k]) lbls[k].textContent = ((labels && labels[k]) || ("ছবি " + (k + 1))) + ":";
+        }
+        return;
+      }
+      currentPhotoCount = count;
+      loadedImages = new Array(count).fill(null);
+      container.innerHTML = "";
+      for (var i = 0; i < count; i++) {
+        var idx = i + 1;
+        var box = document.createElement("div");
+        box.className = "cam-box";
+        var lbl = document.createElement("label");
+        lbl.textContent = ((labels && labels[i]) || ("ছবি " + idx)) + ":";
+        var input = document.createElement("input");
+        input.type = "file";
+        input.accept = "image/*";
+        input.setAttribute("capture", "environment");
+        input.id = "cam" + idx;
+        (function(n, slotIndex) {
+          input.onchange = function() { previewImage(this, "prev" + n, slotIndex); };
+        })(idx, i);
+        var img = document.createElement("img");
+        img.id = "prev" + idx;
+        img.className = "preview-img";
+        box.appendChild(lbl);
+        box.appendChild(document.createElement("br"));
+        box.appendChild(input);
+        box.appendChild(document.createElement("br"));
+        box.appendChild(img);
+        container.appendChild(box);
+      }
+    }
+
+    function applyPortalConfig_(cfg) {
+      if (!cfg || typeof cfg !== "object") return;
+      portalConfig = Object.assign({}, portalConfig, cfg);
+      if (portalConfig.portalTitle) document.title = portalConfig.portalTitle;
+      var loginH2 = document.querySelector("#loginSection h2");
+      if (loginH2 && portalConfig.loginHeader) loginH2.textContent = portalConfig.loginHeader;
+      var formH2 = document.getElementById("formTitle");
+      if (formH2 && portalConfig.formHeader && !formH2.dataset.customRoleTitle) formH2.textContent = portalConfig.formHeader;
+      var adminH2 = document.querySelector("#adminSection .admin-titlebar h2");
+      if (adminH2 && portalConfig.adminHeader) {
+        var suffix = (adminDataCache && adminDataCache.isAreaAdmin && adminDataCache.adminArea) ? (" — " + adminDataCache.adminArea) : "";
+        adminH2.textContent = portalConfig.adminHeader + suffix;
+      }
+      var badges = document.querySelectorAll(".developer-badge");
+      badges.forEach(function(b) {
+        b.textContent = portalConfig.brandBadge || "";
+        b.style.display = portalConfig.brandBadge ? "" : "none";
+      });
+      var vaoSelect = document.getElementById("fVaoType");
+      if (vaoSelect && portalConfig.vaoLabel) {
+        var prevLabel = vaoSelect.previousElementSibling;
+        if (prevLabel && prevLabel.tagName === "LABEL") prevLabel.textContent = portalConfig.vaoLabel + ":";
+      }
+      renderPhotoInputs_(portalConfig.photoCount, portalConfig.photoLabels);
+    }
+
     function loadPortalAppearance() {
       google.script.run.withSuccessHandler(function(settings) {
         settings = settings || {};
         applyPortalTheme(settings.theme || "current");
         applyPortalFont(settings.font || "arial");
         applyPortalFontColor(settings.fontColor || "auto");
+        if (settings.config) applyPortalConfig_(settings.config);
         if (adminDataCache && Array.isArray(adminDataCache.baList)) filterAdminTableData();
       }).getPortalAppearance();
     }
@@ -2355,10 +2442,11 @@
         if (announcementControl) announcementControl.style.display = res.isAreaAdmin ? "none" : "flex";
         var employeeAccess = document.getElementById("adminEmployeeAccessControl");
         if (employeeAccess) employeeAccess.style.display = res.isAreaAdmin ? "none" : "flex";
+        if (res.portalConfig) applyPortalConfig_(res.portalConfig);
         renderVaoSummaryCards(res.vaoTypes || []);
         document.getElementById("appearanceTools").classList.toggle("hidden", !!res.isAreaAdmin);
         var title = document.querySelector("#adminSection h2");
-        if (title && res.isAreaAdmin) title.innerText = "Admin Dashboard & Reports Portal — " + res.adminArea;
+        if (title) title.innerText = (portalConfig.adminHeader || "Admin Dashboard & Reports Portal") + (res.isAreaAdmin && res.adminArea ? (" — " + res.adminArea) : "");
         
         var spSet = new Set();
         [...res.baList, ...res.supCacList].forEach(function(item) {
@@ -3536,8 +3624,29 @@
     }
 
     function renderSalesPointWiseTable(dataList) {
+      var table = document.getElementById("spSummaryTable");
+      var thead = table ? table.querySelector("thead") : null;
       var tbody = document.getElementById("spSummaryBody");
       var summaryMap = {};
+      var vaoSet = [];
+      var vaoSeen = {};
+      var addVao = function(v) {
+        var clean = String(v || "").trim();
+        var key = clean.toLowerCase();
+        if (clean && !vaoSeen[key]) { vaoSeen[key] = true; vaoSet.push(clean); }
+      };
+      if (portalConfig && Array.isArray(portalConfig.vaoItems) && portalConfig.vaoItems.length) {
+        portalConfig.vaoItems.forEach(addVao);
+      } else if (adminDataCache && Array.isArray(adminDataCache.vaoTypes) && adminDataCache.vaoTypes.length) {
+        adminDataCache.vaoTypes.forEach(addVao);
+      }
+      dataList.forEach(function(row) { addVao(row.vaoType); });
+      if (!vaoSet.length) vaoSet = ["Lighter", "Money Bag", "Key Ring", "Perfume", "Flip Cass"];
+
+      if (thead) {
+        thead.innerHTML = "<tr><th>Area</th><th>Territory</th><th>Sales Point</th><th>BA Code</th><th>Pic Submitted</th>" +
+          vaoSet.map(function(v) { return "<th>" + escapeHtml_(v) + "</th>"; }).join("") + "</tr>";
+      }
 
       dataList.forEach(function(row) {
         var sp = row.salesPoint || "Unknown";
@@ -3545,41 +3654,35 @@
         var area = row.area || "";
         var territory = row.territory || "";
         var key = sp + "_" + ba;
-        
         if (!summaryMap[key]) {
-          summaryMap[key] = { area: area, territory: territory, salesPoint: sp, baCode: ba, picSubmitted: 0, lighter: 0, moneyBag: 0, keyRing: 0, perfume: 0, flipCass: 0 };
+          summaryMap[key] = { area: area, territory: territory, salesPoint: sp, baCode: ba, picSubmitted: 0, vaoCounts: {} };
         }
         summaryMap[key].picSubmitted++;
-        var vao = String(row.vaoType || "").toLowerCase();
-        if(vao.includes("lighter")) summaryMap[key].lighter++;
-        if(vao.includes("money bag") || vao.includes("money")) summaryMap[key].moneyBag++;
-        if(vao.includes("key ring") || vao.includes("ring")) summaryMap[key].keyRing++;
-        if(vao.includes("perfume")) summaryMap[key].perfume++;
-        if(vao.includes("flip") || vao.includes("cass")) summaryMap[key].flipCass++;
+        var vaoKey = String(row.vaoType || "").trim().toLowerCase();
+        if (vaoKey) summaryMap[key].vaoCounts[vaoKey] = (summaryMap[key].vaoCounts[vaoKey] || 0) + 1;
       });
 
       tbody.innerHTML = "";
       var keys = Object.keys(summaryMap);
       if (keys.length === 0) {
-        tbody.innerHTML = `<tr><td colspan='10' style='text-align:center; padding: 20px;'>No data found.</td></tr>`;
+        tbody.innerHTML = "<tr><td colspan='" + (5 + vaoSet.length) + "' style='text-align:center; padding: 20px;'>No data found.</td></tr>";
         return;
       }
 
       keys.forEach(function(k) {
         var item = summaryMap[k];
         var tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${escapeHtml_(item.area)}</td>
-          <td>${escapeHtml_(item.territory)}</td>
-          <td><b>${escapeHtml_(item.salesPoint)}</b></td>
-          <td><b>${escapeHtml_(item.baCode)}</b></td>
-          <td style="color: #e5c158; font-weight: bold; text-align: center;">${escapeHtml_(item.picSubmitted)}</td>
-          <td style="text-align: center;">${escapeHtml_(item.lighter)}</td>
-          <td style="text-align: center;">${escapeHtml_(item.moneyBag)}</td>
-          <td style="text-align: center;">${escapeHtml_(item.keyRing)}</td>
-          <td style="text-align: center;">${escapeHtml_(item.perfume)}</td>
-          <td style="text-align: center;">${escapeHtml_(item.flipCass)}</td>
-        `;
+        var vaoCells = vaoSet.map(function(v) {
+          var count = item.vaoCounts[v.toLowerCase()] || 0;
+          return '<td style="text-align: center;">' + escapeHtml_(count) + '</td>';
+        }).join("");
+        tr.innerHTML =
+          "<td>" + escapeHtml_(item.area) + "</td>" +
+          "<td>" + escapeHtml_(item.territory) + "</td>" +
+          "<td><b>" + escapeHtml_(item.salesPoint) + "</b></td>" +
+          "<td><b>" + escapeHtml_(item.baCode) + "</b></td>" +
+          '<td style="color: #e5c158; font-weight: bold; text-align: center;">' + escapeHtml_(item.picSubmitted) + "</td>" +
+          vaoCells;
         tbody.appendChild(tr);
       });
     }
@@ -3741,30 +3844,43 @@
 
       ctx.fillStyle = "#0a0a0a";
       ctx.fillRect(0, 0, 1000, 1000);
-
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(30, 30, 940, 940);
 
-      var gap = 15;
-      var startX = 50;
-      var startY = 50;
-      var totalW = 900;
+      var gap = 15, startX = 50, startY = 50, totalW = 900, totalH = 900;
+      var n = Math.max(1, Math.min(6, currentPhotoCount || 3));
+      var drawSlot = function(idx, x, y, w, h) { if (loadedImages[idx]) ctx.drawImage(loadedImages[idx], x, y, w, h); };
 
-      var w1 = totalW;
-      var h1 = 520;
-      if (loadedImages[0]) {
-        ctx.drawImage(loadedImages[0], startX, startY, w1, h1);
-      }
-
-      var subW = (totalW - gap) / 2;
-      var subH = 365;
-      var subY = startY + h1 + gap;
-
-      if (loadedImages[1]) {
-        ctx.drawImage(loadedImages[1], startX, subY, subW, subH);
-      }
-      if (loadedImages[2]) {
-        ctx.drawImage(loadedImages[2], startX + subW + gap, subY, subW, subH);
+      if (n === 1) {
+        drawSlot(0, startX, startY, totalW, totalH);
+      } else if (n === 2) {
+        var h2 = (totalH - gap) / 2;
+        drawSlot(0, startX, startY, totalW, h2);
+        drawSlot(1, startX, startY + h2 + gap, totalW, h2);
+      } else if (n === 3) {
+        var h1 = 520, subW = (totalW - gap) / 2, subH = 365, subY = startY + h1 + gap;
+        drawSlot(0, startX, startY, totalW, h1);
+        drawSlot(1, startX, subY, subW, subH);
+        drawSlot(2, startX + subW + gap, subY, subW, subH);
+      } else if (n === 4) {
+        var w4 = (totalW - gap) / 2, h4 = (totalH - gap) / 2;
+        drawSlot(0, startX, startY, w4, h4);
+        drawSlot(1, startX + w4 + gap, startY, w4, h4);
+        drawSlot(2, startX, startY + h4 + gap, w4, h4);
+        drawSlot(3, startX + w4 + gap, startY + h4 + gap, w4, h4);
+      } else if (n === 5) {
+        var hTop = (totalH - gap) / 2, wTop = (totalW - gap) / 2, wBot = (totalW - 2 * gap) / 3, yBot = startY + hTop + gap;
+        drawSlot(0, startX, startY, wTop, hTop);
+        drawSlot(1, startX + wTop + gap, startY, wTop, hTop);
+        drawSlot(2, startX, yBot, wBot, hTop);
+        drawSlot(3, startX + wBot + gap, yBot, wBot, hTop);
+        drawSlot(4, startX + 2 * (wBot + gap), yBot, wBot, hTop);
+      } else {
+        var w6 = (totalW - 2 * gap) / 3, h6 = (totalH - gap) / 2;
+        for (var idx6 = 0; idx6 < 6; idx6++) {
+          var r6 = Math.floor(idx6 / 3), c6 = idx6 % 3;
+          drawSlot(idx6, startX + c6 * (w6 + gap), startY + r6 * (h6 + gap), w6, h6);
+        }
       }
 
       return canvas.toDataURL('image/jpeg', 0.78);
@@ -3798,20 +3914,24 @@
         return;
       }
 
-      for(var i=0; i<3; i++) {
+      var photoTotal = Math.max(1, Math.min(6, currentPhotoCount || 3));
+      for(var i=0; i<photoTotal; i++) {
         if(!loadedImages[i]) {
-          alert("দয়া করে ক্যামেরা দিয়ে বাধ্যতামূলকভাবে ৩টি ছবিই তুলুন!");
+          alert("দয়া করে ক্যামেরা দিয়ে বাধ্যতামূলকভাবে " + photoTotal + "টি ছবিই তুলুন!");
           return;
         }
       }
 
-      document.getElementById("submitMsg").innerText = "৩টি ছবির কোলাজ ফ্রেম তৈরি করে ড্রাইভে আপলোড হচ্ছে...";
+      document.getElementById("submitMsg").innerText = photoTotal + "টি ছবির কোলাজ ফ্রেম তৈরি করে ড্রাইভে আপলোড হচ্ছে...";
 
       var collageBase64 = generateCollageCanvas();
-      var fileStamp = [1, 2, 3].map(function(n) {
-        var file = document.getElementById("cam" + n).files[0];
-        return file ? [file.name, file.size, file.lastModified].join(":") : "";
-      }).join("|");
+      var stampParts = [];
+      for (var sIdx = 1; sIdx <= photoTotal; sIdx++) {
+        var camEl = document.getElementById("cam" + sIdx);
+        var file = camEl && camEl.files ? camEl.files[0] : null;
+        stampParts.push(file ? [file.name, file.size, file.lastModified].join(":") : "");
+      }
+      var fileStamp = stampParts.join("|");
       var payloadKey = JSON.stringify(formData) + "|" + fileStamp + "|" + currentLatLong;
       if (!currentSubmissionRequestId || payloadKey !== currentSubmissionPayloadKey) {
         currentSubmissionRequestId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + "_" + Math.random().toString(36).slice(2));
@@ -3841,11 +3961,13 @@
           document.getElementById("fTabWorkStatus").value = "";
           document.getElementById("fRemarks").value = "";
           
-          for(var j=1; j<=3; j++) {
-            document.getElementById("cam" + j).value = "";
-            document.getElementById("prev" + j).style.display = "none";
+          for(var j=1; j<=photoTotal; j++) {
+            var cEl = document.getElementById("cam" + j);
+            var pEl = document.getElementById("prev" + j);
+            if (cEl) cEl.value = "";
+            if (pEl) pEl.style.display = "none";
           }
-          loadedImages = [null, null, null];
+          loadedImages = new Array(photoTotal).fill(null);
         }
       }).withFailureHandler(function(error) {
         submitBtn.disabled = false;
