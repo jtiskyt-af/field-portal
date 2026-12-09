@@ -1672,8 +1672,22 @@
     }
 
     function loadPortalAppearance() {
+      // Apply last saved appearance & portal Settings immediately (0ms) before the server responds.
+      try {
+        var cachedRaw = localStorage.getItem("portal_appearance_cache_v1");
+        if (cachedRaw) {
+          var cached = JSON.parse(cachedRaw);
+          if (cached) {
+            applyPortalTheme(cached.theme || "current");
+            applyPortalFont(cached.font || "arial");
+            applyPortalFontColor(cached.fontColor || "auto");
+            if (cached.config) applyPortalConfig_(cached.config);
+          }
+        }
+      } catch (ignored) {}
       google.script.run.withSuccessHandler(function(settings) {
         settings = settings || {};
+        try { localStorage.setItem("portal_appearance_cache_v1", JSON.stringify(settings)); } catch (ignored) {}
         applyPortalTheme(settings.theme || "current");
         applyPortalFont(settings.font || "arial");
         applyPortalFontColor(settings.fontColor || "auto");
@@ -1688,6 +1702,9 @@
       var theme = document.getElementById("themeSelect").value;
       var font = document.body.dataset.portalFont || "roboto";
       var fontColor = document.getElementById("fontColorSelect").value;
+      try {
+        localStorage.setItem("portal_appearance_cache_v1", JSON.stringify({ theme: theme, font: font, fontColor: fontColor, config: portalConfig }));
+      } catch (ignored) {}
       status.textContent = "Saving…";
       google.script.run.withSuccessHandler(function() {
         status.textContent = "Saved";
@@ -1724,6 +1741,7 @@
     function clearAdminSessionForReLogin_(message) {
       var oldAdminID = sessionStorage.getItem("adminUserID") || "";
       var oldAdminToken = sessionStorage.getItem("adminSessionToken") || "";
+      try { if (oldAdminID) localStorage.removeItem("portal_admin_summary_v1_" + oldAdminID.toLowerCase()); } catch (ignored) {}
       if (oldAdminID && oldAdminToken) google.script.run.revokeAdminSession(oldAdminID, oldAdminToken);
       ["isAdminLoggedIn", "adminUserID", "adminSessionToken", "isAreaAdmin", "adminArea"].forEach(function(key) { sessionStorage.removeItem(key); });
       document.getElementById("adminSection").classList.add("hidden");
@@ -1733,6 +1751,7 @@
     function logoutPortal() {
       var oldAdminID = sessionStorage.getItem("adminUserID") || "";
       var oldAdminToken = sessionStorage.getItem("adminSessionToken") || "";
+      try { if (oldAdminID) localStorage.removeItem("portal_admin_summary_v1_" + oldAdminID.toLowerCase()); } catch (ignored) {}
       if (oldAdminID && oldAdminToken) google.script.run.revokeAdminSession(oldAdminID, oldAdminToken);
       ["isAdminLoggedIn", "adminUserID", "adminSessionToken", "isAreaAdmin", "adminArea"].forEach(function(key) {
         sessionStorage.removeItem(key);
@@ -2427,53 +2446,81 @@
       } else saveWithPicture("");
     }
 
+    function renderAdminData_(res) {
+      adminDataCache = res;
+      var uploadControl = document.getElementById("myReportUploadControl");
+      if (uploadControl) uploadControl.style.display = res.isAreaAdmin ? "none" : "flex";
+      var announcementControl = document.getElementById("adminAnnouncementControl");
+      if (announcementControl) announcementControl.style.display = res.isAreaAdmin ? "none" : "flex";
+      var employeeAccess = document.getElementById("adminEmployeeAccessControl");
+      if (employeeAccess) employeeAccess.style.display = res.isAreaAdmin ? "none" : "flex";
+      if (res.portalConfig) applyPortalConfig_(res.portalConfig);
+      renderVaoSummaryCards(res.vaoTypes || []);
+      document.getElementById("appearanceTools").classList.toggle("hidden", !!res.isAreaAdmin);
+      var title = document.querySelector("#adminSection h2");
+      if (title) title.innerText = (portalConfig.adminHeader || "Admin Dashboard & Reports Portal") + (res.isAreaAdmin && res.adminArea ? (" — " + res.adminArea) : "");
+
+      var spSet = new Set();
+      [...(res.baList || []), ...(res.supCacList || [])].forEach(function(item) {
+        if(item.salesPoint) spSet.add(item.salesPoint);
+      });
+
+      var spSelect = document.getElementById("adminSalesPointFilter");
+      var previousSp = spSelect.value;
+      spSelect.innerHTML = '<option value="">All Sales Points</option>';
+      spSet.forEach(function(sp) {
+        var opt = document.createElement("option");
+        opt.value = sp; opt.textContent = sp;
+        spSelect.appendChild(opt);
+      });
+      if (Array.from(spSelect.options).some(function(o) { return o.value === previousSp; })) spSelect.value = previousSp;
+
+      var campaignSelect = document.getElementById("adminCampaignFilter");
+      var previousCampaign = campaignSelect.value;
+      campaignSelect.innerHTML = '<option value="">All Campaigns</option>';
+      (res.campaignNames || []).forEach(function(campaign) {
+        var option = document.createElement("option");
+        option.value = campaign;
+        option.textContent = campaign;
+        campaignSelect.appendChild(option);
+      });
+      if (Array.from(campaignSelect.options).some(function(option) { return option.value === previousCampaign; })) campaignSelect.value = previousCampaign;
+
+      filterAdminTableData();
+    }
+
     function loadAdminData(adminUserID) {
       var adminToken = sessionStorage.getItem("adminSessionToken") || currentSessionToken || "";
       if (!adminToken) {
         document.getElementById("adminLoadError").innerText = "Admin session is missing. Please log in again.";
         return;
       }
+      var cacheKey = "portal_admin_summary_v1_" + String(adminUserID || "").toLowerCase();
+      // Show last cached snapshot immediately while fresh data loads in the background.
+      try {
+        var cachedRaw = localStorage.getItem(cacheKey);
+        if (cachedRaw) {
+          var cachedRes = JSON.parse(cachedRaw);
+          if (cachedRes && Array.isArray(cachedRes.baList)) renderAdminData_(cachedRes);
+        }
+      } catch (ignored) {}
+      var refreshBtn = document.getElementById("dataRefreshButton");
+      if (refreshBtn) refreshBtn.textContent = "Updating…";
       google.script.run.withSuccessHandler(function(res) {
+        if (refreshBtn) refreshBtn.textContent = "Data Refresh";
         document.getElementById("adminLoadError").innerText = "";
-        adminDataCache = res;
-        var uploadControl = document.getElementById("myReportUploadControl");
-        if (uploadControl) uploadControl.style.display = res.isAreaAdmin ? "none" : "flex";
-        var announcementControl = document.getElementById("adminAnnouncementControl");
-        if (announcementControl) announcementControl.style.display = res.isAreaAdmin ? "none" : "flex";
-        var employeeAccess = document.getElementById("adminEmployeeAccessControl");
-        if (employeeAccess) employeeAccess.style.display = res.isAreaAdmin ? "none" : "flex";
-        if (res.portalConfig) applyPortalConfig_(res.portalConfig);
-        renderVaoSummaryCards(res.vaoTypes || []);
-        document.getElementById("appearanceTools").classList.toggle("hidden", !!res.isAreaAdmin);
-        var title = document.querySelector("#adminSection h2");
-        if (title) title.innerText = (portalConfig.adminHeader || "Admin Dashboard & Reports Portal") + (res.isAreaAdmin && res.adminArea ? (" — " + res.adminArea) : "");
-        
-        var spSet = new Set();
-        [...res.baList, ...res.supCacList].forEach(function(item) {
-          if(item.salesPoint) spSet.add(item.salesPoint);
-        });
-        
-        var spSelect = document.getElementById("adminSalesPointFilter");
-        spSelect.innerHTML = '<option value="">All Sales Points</option>';
-        spSet.forEach(function(sp) {
-          var opt = document.createElement("option");
-          opt.value = sp; opt.textContent = sp;
-          spSelect.appendChild(opt);
-        });
-
-        var campaignSelect = document.getElementById("adminCampaignFilter");
-        var previousCampaign = campaignSelect.value;
-        campaignSelect.innerHTML = '<option value="">All Campaigns</option>';
-        (res.campaignNames || []).forEach(function(campaign) {
-          var option = document.createElement("option");
-          option.value = campaign;
-          option.textContent = campaign;
-          campaignSelect.appendChild(option);
-        });
-        if (Array.from(campaignSelect.options).some(function(option) { return option.value === previousCampaign; })) campaignSelect.value = previousCampaign;
-
-        filterAdminTableData();
+        renderAdminData_(res);
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify(res));
+          if (res.portalConfig) {
+            var appRaw = localStorage.getItem("portal_appearance_cache_v1");
+            var appObj = appRaw ? JSON.parse(appRaw) : {};
+            appObj.config = res.portalConfig;
+            localStorage.setItem("portal_appearance_cache_v1", JSON.stringify(appObj));
+          }
+        } catch (ignored) {}
       }).withFailureHandler(function(error) {
+        if (refreshBtn) refreshBtn.textContent = "Data Refresh";
         document.getElementById("adminLoadError").innerText = "Dashboard data load failed: " + (error && error.message ? error.message : error);
       }).getAdminSummaryData(adminUserID, adminToken);
     }
@@ -3887,6 +3934,11 @@
     }
 
     function submitData() {
+      var trimmedUniqueId = String(currentUniqueID || "").trim();
+      if (!trimmedUniqueId) {
+        alert("⚠️ আপনার Unique ID পাওয়া যায়নি। দয়া করে পুনরায় লগইন করে প্রোফাইল কনফার্ম করুন।");
+        return;
+      }
       var desigUpper = currentDesignation.toUpperCase();
       var isSupCac = (desigUpper === "SUP" || desigUpper === "CAC");
       
