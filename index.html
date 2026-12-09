@@ -4,7 +4,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e5c158">
+  <meta name="theme-color" content="#0a0a0a">
+  <script>
+    (function() {
+      try {
+        var raw = localStorage.getItem("portal_appearance_cache_v1");
+        var theme = raw ? (JSON.parse(raw).theme || "current") : "current";
+        var map = { current:"#0a0a0a", ocean:"#071726", purple:"#170d2b", emerald:"#061a17", sunset:"#24100b", rose:"#210d1c", sapphire:"#0a1026", quantum:"#031311", carbon:"#070c0e", "quantum-grid":"#081416", white:"#f7f9fb" };
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && map[theme]) m.setAttribute("content", map[theme]);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -1537,9 +1548,13 @@
       theme = allowed.indexOf(theme) >= 0 ? theme : "current";
       if (theme === "current") document.body.removeAttribute("data-theme");
       else document.body.setAttribute("data-theme", theme);
-      var optionColors = { current:["#151515","#edf2f4"], ocean:["#0d2232","#edf7fa"], purple:["#20172e","#f4eef9"], emerald:["#0d261f","#eaf8f1"], sunset:["#2b1916","#fff2ea"], rose:["#2a1827","#fff0f7"], sapphire:["#141d35","#eef4ff"], quantum:["#071d1d","#edf8f6"], carbon:["#121c1f","#eef7f5"], "quantum-grid":["#122326","#eef5f3"], white:["#ffffff","#1f2937"] };
+      var optionColors = { current:["#151515","#edf2f4","#0a0a0a"], ocean:["#0d2232","#edf7fa","#071726"], purple:["#20172e","#f4eef9","#170d2b"], emerald:["#0d261f","#eaf8f1","#061a17"], sunset:["#2b1916","#fff2ea","#24100b"], rose:["#2a1827","#fff0f7","#210d1c"], sapphire:["#141d35","#eef4ff","#0a1026"], quantum:["#071d1d","#edf8f6","#031311"], carbon:["#121c1f","#eef7f5","#070c0e"], "quantum-grid":["#122326","#eef5f3","#081416"], white:["#ffffff","#1f2937","#f7f9fb"] };
       document.body.style.setProperty("--appearance-option-bg", optionColors[theme][0]);
       document.body.style.setProperty("--appearance-option-text", optionColors[theme][1]);
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme && optionColors[theme][2]) {
+        metaTheme.setAttribute("content", optionColors[theme][2]);
+      }
       var select = document.getElementById("themeSelect");
       if (select) select.value = theme;
     }
@@ -2081,17 +2096,30 @@
 
     function getPortalDeviceId_() {
       var storageKey = "fieldActivityPortalDeviceId";
+      function genId() {
+        return (window.crypto && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + "-" + Math.random().toString(36).slice(2));
+      }
       try {
         var deviceId = window.localStorage.getItem(storageKey);
         if (!deviceId) {
-          deviceId = (window.crypto && crypto.randomUUID)
-            ? crypto.randomUUID()
-            : (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + "-" + Math.random().toString(36).slice(2));
+          deviceId = genId();
           window.localStorage.setItem(storageKey, deviceId);
         }
         return deviceId;
       } catch (error) {
-        return "";
+        try {
+          var sId = window.sessionStorage.getItem(storageKey);
+          if (!sId) {
+            sId = genId();
+            window.sessionStorage.setItem(storageKey, sId);
+          }
+          return sId;
+        } catch (ignored) {
+          if (!window.__portalFallbackDeviceId) window.__portalFallbackDeviceId = genId();
+          return window.__portalFallbackDeviceId;
+        }
       }
     }
 
@@ -3766,6 +3794,7 @@
             <th>Tab Work Status</th>
             <th>Remarks</th>
             <th>Date</th>
+            <th>Device Key</th>
           </tr>
         `;
       } else {
@@ -3789,7 +3818,7 @@
       if(!dataList || dataList.length === 0) {
         var emptyRow = document.createElement("tr");
         var emptyCell = document.createElement("td");
-        emptyCell.colSpan = selectedType === "SUP_CAC" ? 11 : 9;
+        emptyCell.colSpan = selectedType === "SUP_CAC" ? 12 : 9;
         emptyCell.style.cssText = "text-align:center;padding:20px;";
         emptyCell.textContent = "No data found.";
         emptyRow.appendChild(emptyCell);
@@ -3832,6 +3861,7 @@
             appendTextCell(row.trackingNo);
             appendTextCell(row.remarks);
             appendTextCell(row.dateOnly);
+            appendTextCell(row.deviceKey || "");
           } else {
             appendTextCell(row.area);
             appendTextCell(row.salesPoint);
@@ -3955,7 +3985,8 @@
         vaoType: isSupCac ? document.getElementById("fBaID").value : document.getElementById("fVaoType").value,
         consumerNo: isSupCac ? document.getElementById("fOutletCode").value : document.getElementById("fConsumerNo").value,
         trackingNo: isSupCac ? document.getElementById("fTabWorkStatus").value : document.getElementById("fTrackingNo").value,
-        remarks: isSupCac ? document.getElementById("fRemarks").value : ""
+        remarks: isSupCac ? document.getElementById("fRemarks").value : "",
+        deviceId: getPortalDeviceId_()
       };
 
       if(!formData.campaignName || !formData.area || !formData.territory || !formData.salesPoint || !formData.vaoType || !formData.consumerNo || !formData.trackingNo) {
