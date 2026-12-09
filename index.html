@@ -3776,6 +3776,7 @@
             <th>Area</th>
             <th>Sales Point</th>
             <th>BA Code</th>
+            <th>BA ID</th>
             <th>VAO</th>
             <th>VAO Tracking Number</th>
             <th>Date</th>
@@ -3788,7 +3789,7 @@
       if(!dataList || dataList.length === 0) {
         var emptyRow = document.createElement("tr");
         var emptyCell = document.createElement("td");
-        emptyCell.colSpan = selectedType === "SUP_CAC" ? 11 : 8;
+        emptyCell.colSpan = selectedType === "SUP_CAC" ? 11 : 9;
         emptyCell.style.cssText = "text-align:center;padding:20px;";
         emptyCell.textContent = "No data found.";
         emptyRow.appendChild(emptyCell);
@@ -3835,6 +3836,7 @@
             appendTextCell(row.area);
             appendTextCell(row.salesPoint);
             appendTextCell(row.uniqueID || "");
+            appendTextCell(row.loginID || "");
             appendTextCell(row.vaoType);
             var trackingCell = document.createElement("td");
             if (row.geoLoc && row.trackingNo) {
