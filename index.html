@@ -3794,7 +3794,6 @@
             <th>Tab Work Status</th>
             <th>Remarks</th>
             <th>Date</th>
-            <th>Device Key</th>
           </tr>
         `;
       } else {
@@ -3818,7 +3817,7 @@
       if(!dataList || dataList.length === 0) {
         var emptyRow = document.createElement("tr");
         var emptyCell = document.createElement("td");
-        emptyCell.colSpan = selectedType === "SUP_CAC" ? 12 : 9;
+        emptyCell.colSpan = selectedType === "SUP_CAC" ? 11 : 9;
         emptyCell.style.cssText = "text-align:center;padding:20px;";
         emptyCell.textContent = "No data found.";
         emptyRow.appendChild(emptyCell);
@@ -3861,7 +3860,6 @@
             appendTextCell(row.trackingNo);
             appendTextCell(row.remarks);
             appendTextCell(row.dateOnly);
-            appendTextCell(row.deviceKey || "");
           } else {
             appendTextCell(row.area);
             appendTextCell(row.salesPoint);
