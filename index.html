@@ -1778,8 +1778,9 @@
       </div>
       <div class="emp-subtabs">
         <div class="emp-subtab-group" id="empSubtabBtnGroup">
-          <button type="button" id="empSubtabListBtn" class="emp-subtab-btn active" onclick="switchActiveEmployeeSubtab_('list')">Active Employee &amp; Status</button>
+          <button type="button" id="empSubtabListBtn" class="emp-subtab-btn active" onclick="switchActiveEmployeeSubtab_('list')">Active Employee List &amp; Attrition</button>
           <button type="button" id="empSubtabHrBtn" class="emp-subtab-btn" onclick="switchActiveEmployeeSubtab_('hr')">HR Profile</button>
+          <button type="button" id="empSubtabStatusBtn" class="emp-subtab-btn" onclick="switchActiveEmployeeSubtab_('status')">Employee Status</button>
         </div>
         <div class="hr-summary-pills" id="hrSummaryPills">
           <span class="hr-pill clickable selected-filter" id="hrPillAll" onclick="quickFilterHrStatus_('')">All: <b id="hrTotalAllPill">0</b></span>
@@ -1813,101 +1814,102 @@
           <span class="attrition-legend-item"><i class="attrition-legend-line"></i>Attrition %</span>
         </div>
       </div>
-      <div style="margin:10px 0;display:none;">
+      <div style="margin:10px 0;">
         <input type="text" id="activeEmployeeSearch" onkeyup="filterAdminTableData()" placeholder="Search employee data..." style="max-width:400px;">
+        <button id="activeEmployeeExcelBtn" type="button" onclick="downloadActiveEmployeeExcel()" style="width:auto;padding:8px 14px;margin:0 0 0 8px;">Employee List Excel Download</button>
       </div>
-      <div style="display:none;">
+      <div style="overflow-x:auto;max-height:450px;">
         <table id="activeEmployeeTable">
           <thead id="activeEmployeeTableHeader"><tr><th>Profile Picture</th><th>Login ID</th><th>Unique Code</th><th>Name</th><th>Phone Number</th><th>Bank/Bkash Number</th><th>Payment Method</th><th>Joining Date</th><th>NID / BC</th><th>Emergency Contact</th><th>Campaign Name</th><th>Last Login</th></tr></thead>
           <tbody id="activeEmployeeTableBody"></tbody>
         </table>
       </div>
+      </div><!-- /activeEmployeeListPane -->
 
-      <!-- Full-width Employee Status Table + Resign/Remarks Editor -->
-      <div class="hr-card" id="hrStatusPanelCard" style="margin-top:12px;">
-        <div class="hr-card-head">
-          <div>
-            <h3>Employee Status &amp; Directory</h3>
-            <small style="opacity:.75;">Click any employee row to update Status, Resign Date, Remarks or Rejoin, or click View HR to open their full HR Profile.</small>
-          </div>
-          <span style="font-size:12.5px;opacity:.85;font-weight:700;" id="hrStatusTableCount">0 Employees</span>
-        </div>
-        <div class="hr-status-search-row">
-          <input type="text" id="hrStatusSearchInput" oninput="renderHrStatusTable_()" placeholder="Search Name, Unique Code, Login ID, Mobile, Bank, NID, Sales Point, Status...">
-          <select id="hrStatusQuickFilter" onchange="renderHrStatusTable_()">
-            <option value="">All Status</option>
-            <option value="Active">Active Only</option>
-            <option value="Inactive">Inactive Only</option>
-          </select>
-          <button id="activeEmployeeExcelBtn" type="button" onclick="downloadActiveEmployeeExcel()" style="width:auto;padding:8px 14px;margin:0;">Employee List Excel Download</button>
-        </div>
-        <div class="hr-status-table-wrap">
-          <table class="hr-status-table" id="hrStatusTable">
-            <thead>
-              <tr>
-                <th>Photo</th>
-                <th>Login ID</th>
-                <th>Unique Code</th>
-                <th>Name</th>
-                <th>Mobile</th>
-                <th>Bank / Bkash</th>
-                <th>NID / BC</th>
-                <th>Joining Date</th>
-                <th>Last Working</th>
-                <th>Status</th>
-                <th>Resign Date</th>
-                <th>Remarks</th>
-                <th>HR</th>
-              </tr>
-            </thead>
-            <tbody id="hrStatusTableBody">
-              <tr><td colspan="13" style="text-align:center;opacity:.7;padding:18px;">No employees loaded.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="hr-lifecycle-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
-            <strong style="font-size:13px;color:var(--theme-accent,#e5c158);">Employment Status, Resign Date &amp; Remarks (CAC / RC / Admin)</strong>
-            <small id="hrEditModeNote" style="opacity:.78;"></small>
-          </div>
-          <div style="font-size:12px;opacity:.88;margin-bottom:8px;" id="hrEditTargetLabel">Selected: —</div>
-          <div class="hr-lifecycle-grid">
+      <!-- 3rd Sub-tab: Standalone Full-width Employee Status Tab (no HR column) -->
+      <div id="employeeStatusPane" class="hidden">
+        <div class="hr-card" id="hrStatusPanelCard">
+          <div class="hr-card-head">
             <div>
-              <label for="hrEditStatus">Employment Status</label>
-              <select id="hrEditStatus" onchange="onHrEditStatusChange_()">
-                <option value="Active">Active</option>
-                <option value="Inactive">Inactive</option>
-              </select>
+              <h3>Employee Status</h3>
+              <small style="opacity:.75;">Click any employee row below to update Employment Status, Resign Date, Remarks, or Rejoin.</small>
             </div>
-            <div>
-              <label for="hrEditResignDate">Resign Date</label>
-              <input type="date" id="hrEditResignDate">
-            </div>
-            <div>
-              <label for="hrEditRemarks">Remarks (Job Leaving Reason)</label>
-              <input type="text" id="hrEditRemarks" placeholder="e.g. Personal reason, Better opportunity, Absent 5+ days...">
-            </div>
+            <span style="font-size:12.5px;opacity:.85;font-weight:700;" id="hrStatusTableCount">0 Employees</span>
           </div>
-          <div id="hrEditActionsRow" style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
-            <button type="button" id="hrSaveBtn" class="us-btn-primary" style="width:auto;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer;" onclick="saveSelectedHrProfile_()">Save HR Status &amp; Remarks</button>
-            <span id="hrSaveStatus" class="us-status" style="margin:0;"></span>
+          <div class="hr-status-search-row">
+            <input type="text" id="hrStatusSearchInput" oninput="renderHrStatusTable_()" placeholder="Search Name, Unique Code, Login ID, Mobile, Bank, NID, Sales Point, Status...">
+            <select id="hrStatusQuickFilter" onchange="renderHrStatusTable_()">
+              <option value="">All Status</option>
+              <option value="Active">Active Only</option>
+              <option value="Inactive">Inactive Only</option>
+            </select>
+          </div>
+          <div class="hr-status-table-wrap">
+            <table class="hr-status-table" id="hrStatusTable">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>Login ID</th>
+                  <th>Unique Code</th>
+                  <th>Name</th>
+                  <th>Mobile</th>
+                  <th>Bank / Bkash</th>
+                  <th>NID / BC</th>
+                  <th>Joining Date</th>
+                  <th>Last Working</th>
+                  <th>Status</th>
+                  <th>Resign Date</th>
+                  <th>Remarks</th>
+                </tr>
+              </thead>
+              <tbody id="hrStatusTableBody">
+                <tr><td colspan="12" style="text-align:center;opacity:.7;padding:18px;">No employees loaded.</td></tr>
+              </tbody>
+            </table>
           </div>
 
-          <div id="hrRejoinBar" class="hr-rejoin-bar hidden">
-            <div>
-              <label for="hrRejoinDateInput">Rejoin Date</label>
-              <input type="date" id="hrRejoinDateInput" style="width:165px;">
+          <div class="hr-lifecycle-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+              <strong style="font-size:13px;color:var(--theme-accent,#e5c158);">Employment Status, Resign Date &amp; Remarks (CAC / RC / Admin)</strong>
+              <small id="hrEditModeNote" style="opacity:.78;"></small>
             </div>
-            <div>
-              <label for="hrRejoinNewLoginInput">New Login ID (Optional)</label>
-              <input type="text" id="hrRejoinNewLoginInput" placeholder="Keep current ID if blank" style="width:185px;">
+            <div style="font-size:12px;opacity:.88;margin-bottom:8px;" id="hrEditTargetLabel">Selected: —</div>
+            <div class="hr-lifecycle-grid">
+              <div>
+                <label for="hrEditStatus">Employment Status</label>
+                <select id="hrEditStatus" onchange="onHrEditStatusChange_()">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+              <div>
+                <label for="hrEditResignDate">Resign Date</label>
+                <input type="date" id="hrEditResignDate">
+              </div>
+              <div>
+                <label for="hrEditRemarks">Remarks (Job Leaving Reason)</label>
+                <input type="text" id="hrEditRemarks" placeholder="e.g. Personal reason, Better opportunity, Absent 5+ days...">
+              </div>
             </div>
-            <button type="button" id="hrRejoinBtn" class="us-btn-secondary" style="width:auto;padding:8px 14px;border-radius:6px;font-weight:700;cursor:pointer;border-color:var(--theme-accent,#10d3a1);color:var(--theme-accent,#10d3a1);" onclick="rejoinSelectedHrProfile_()">Rejoin Employee</button>
+            <div id="hrEditActionsRow" style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
+              <button type="button" id="hrSaveBtn" class="us-btn-primary" style="width:auto;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer;" onclick="saveSelectedHrProfile_()">Save HR Status &amp; Remarks</button>
+              <span id="hrSaveStatus" class="us-status" style="margin:0;"></span>
+            </div>
+
+            <div id="hrRejoinBar" class="hr-rejoin-bar hidden">
+              <div>
+                <label for="hrRejoinDateInput">Rejoin Date</label>
+                <input type="date" id="hrRejoinDateInput" style="width:165px;">
+              </div>
+              <div>
+                <label for="hrRejoinNewLoginInput">New Login ID (Optional)</label>
+                <input type="text" id="hrRejoinNewLoginInput" placeholder="Keep current ID if blank" style="width:185px;">
+              </div>
+              <button type="button" id="hrRejoinBtn" class="us-btn-secondary" style="width:auto;padding:8px 14px;border-radius:6px;font-weight:700;cursor:pointer;border-color:var(--theme-accent,#10d3a1);color:var(--theme-accent,#10d3a1);" onclick="rejoinSelectedHrProfile_()">Rejoin Employee</button>
+            </div>
           </div>
         </div>
       </div>
-      </div><!-- /activeEmployeeListPane -->
 
       <div id="employeeHrProfilePane" class="hidden">
         <div class="hr-profile-layout">
@@ -3670,10 +3672,8 @@
           if (el) el.classList.add("hidden");
         });
         document.getElementById("activeEmployeeSection").classList.remove("hidden");
-        ["#activeEmployeeHeading", "#activeEmployeeRoleCards", "#activeEmployeeSummary", "#activeAttritionChartBox"].forEach(function(sel) {
-          var el = document.querySelector(sel);
-          if (el) el.classList.add("hidden");
-        });
+        var listBtnEl = document.getElementById("empSubtabListBtn");
+        if (listBtnEl) listBtnEl.style.display = "none";
         var subGroup = document.getElementById("empSubtabBtnGroup");
         if (subGroup) subGroup.style.display = "flex";
         var banner = document.getElementById("fieldLeaderHrBanner");
@@ -3686,7 +3686,7 @@
             + " · Manageable Roles: " + fieldLeaderHrScope_.allowedDesignations.join(" / ");
         }
         initHrProfileView_();
-        switchActiveEmployeeSubtab_("list");
+        switchActiveEmployeeSubtab_("status");
       }).withFailureHandler(function(err) {
         if (btn) { btn.disabled = false; btn.textContent = "HR / Employee Data"; }
         alert("Failed to load HR data: " + (err && err.message ? err.message : err));
@@ -3702,10 +3702,8 @@
         var el = adminSec.querySelector(sel);
         if (el) el.classList.remove("hidden");
       });
-      ["#activeEmployeeHeading", "#activeEmployeeRoleCards", "#activeAttritionChartBox"].forEach(function(sel) {
-        var el = document.querySelector(sel);
-        if (el) el.classList.remove("hidden");
-      });
+      var listBtnEl = document.getElementById("empSubtabListBtn");
+      if (listBtnEl) listBtnEl.style.display = "";
       var banner = document.getElementById("fieldLeaderHrBanner");
       if (banner) banner.classList.add("hidden");
       var subGroup = document.getElementById("empSubtabBtnGroup");
@@ -3738,16 +3736,20 @@
     }
 
     function switchActiveEmployeeSubtab_(tab) {
-      activeEmployeeSubtab_ = tab === "hr" ? "hr" : "list";
+      activeEmployeeSubtab_ = (tab === "hr" || tab === "status") ? tab : "list";
       var listPane = document.getElementById("activeEmployeeListPane");
       var hrPane = document.getElementById("employeeHrProfilePane");
+      var statusPane = document.getElementById("employeeStatusPane");
       var listBtn = document.getElementById("empSubtabListBtn");
       var hrBtn = document.getElementById("empSubtabHrBtn");
+      var statusBtn = document.getElementById("empSubtabStatusBtn");
       if (listPane) listPane.classList.toggle("hidden", activeEmployeeSubtab_ !== "list");
       if (hrPane) hrPane.classList.toggle("hidden", activeEmployeeSubtab_ !== "hr");
+      if (statusPane) statusPane.classList.toggle("hidden", activeEmployeeSubtab_ !== "status");
       if (listBtn) listBtn.classList.toggle("active", activeEmployeeSubtab_ === "list");
       if (hrBtn) hrBtn.classList.toggle("active", activeEmployeeSubtab_ === "hr");
-      if (activeEmployeeSubtab_ === "hr") initHrProfileView_();
+      if (statusBtn) statusBtn.classList.toggle("active", activeEmployeeSubtab_ === "status");
+      if (activeEmployeeSubtab_ === "hr" || activeEmployeeSubtab_ === "status") initHrProfileView_();
     }
 
     function computeWorkDurationText_(startIso, endIso) {
@@ -3939,7 +3941,7 @@
 
       if (countEl) countEl.textContent = rows.length + " Employee" + (rows.length === 1 ? "" : "s");
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;opacity:.7;padding:18px;">No matching employees found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;opacity:.7;padding:18px;">No matching employees found.</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(function(p) {
@@ -3964,7 +3966,6 @@
           + '<td>' + pill + '</td>'
           + '<td>' + escapeHtml_(p.resignDate || "—") + '</td>'
           + '<td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;" title="' + escapeHtml_(p.resignRemarks || "") + '">' + escapeHtml_(p.resignRemarks || "—") + '</td>'
-          + '<td><button type="button" class="us-mini-btn" onclick="openHrProfileFromTable_(\'' + uidEsc + '\', event)">View HR</button></td>'
           + '</tr>';
       }).join("");
     }
