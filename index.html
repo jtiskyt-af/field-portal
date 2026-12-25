@@ -1107,32 +1107,125 @@
     }
     .us-mini-btn.danger { border-color: rgba(248,113,113,.45); color: #f87171; }
 
-    /* Active Employee Underline Sub-tabs & Pro Header Polish */
+    /* Demo 1: HRX Executive SaaS Header & True Underline Sub-tabs */
+    #adminSection > .admin-titlebar {
+      display: flex !important; align-items: center !important; justify-content: space-between !important;
+      flex-wrap: wrap !important; gap: 12px !important;
+      margin: 0 !important; padding: 10px 14px !important;
+      background: rgba(255,255,255,.025);
+      border: 1px solid var(--theme-border, rgba(45,212,191,.24));
+      border-bottom: 1px solid rgba(255,255,255,.09);
+      border-radius: 12px 12px 0 0;
+    }
+    body[data-theme="white"] #adminSection > .admin-titlebar { background: #ffffff; border-color: #cbd5e1; }
+    #adminSection > .admin-titlebar h2 { font-size: 16px !important; margin: 0 !important; flex: 0 0 auto !important; }
+    #adminSection .dashboard-sidebar { flex: 0 1 auto !important; gap: 4px !important; }
+    body[data-theme] #adminSection .dashboard-sidebar button,
+    #adminSection .dashboard-sidebar button {
+      background: transparent !important; background-image: none !important; box-shadow: none !important;
+      border: 1px solid transparent !important; border-radius: 7px !important;
+      padding: 6px 11px !important; font-size: 12.5px !important; font-weight: 600 !important;
+      color: rgba(232,243,241,0.72) !important;
+    }
+    body[data-theme="white"] #adminSection .dashboard-sidebar button { color: #64748b !important; }
+    body[data-theme] #adminSection .dashboard-sidebar button:hover,
+    #adminSection .dashboard-sidebar button:hover {
+      background: rgba(255,255,255,.06) !important; color: var(--theme-text, #ffffff) !important;
+    }
+    body[data-theme="white"] #adminSection .dashboard-sidebar button:hover { background: #f1f5f9 !important; color: #0f172a !important; }
+    body[data-theme] #adminSection .dashboard-sidebar button.active,
+    #adminSection .dashboard-sidebar button.active {
+      background: rgba(16,211,161,0.14) !important;
+      color: var(--theme-accent, #10d3a1) !important;
+      border: 1px solid rgba(16,211,161,0.38) !important;
+      font-weight: 700 !important;
+    }
+    .admin-topbar-right {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto;
+    }
+    .admin-user-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 6px;
+      border-radius: 999px; background: rgba(255,255,255,.05);
+      border: 1px solid var(--theme-border, rgba(255,255,255,.14)); font-size: 12px;
+    }
+    body[data-theme="white"] .admin-user-chip { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+    body[data-theme] #adminSection button.admin-users-trigger,
+    #adminSection button.admin-users-trigger {
+      background: rgba(255,255,255,.06) !important; background-image: none !important; box-shadow: none !important;
+      color: var(--theme-text, #e8f3f1) !important;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.2)) !important;
+      border-radius: 8px !important; padding: 6px 11px !important; font-size: 12px !important; font-weight: 600 !important;
+    }
+    body[data-theme="white"] #adminSection button.admin-users-trigger {
+      background: #f8fafc !important; color: #0f172a !important; border-color: #cbd5e1 !important;
+    }
+    body[data-theme] #adminSection button.admin-users-trigger:hover,
+    #adminSection button.admin-users-trigger:hover {
+      border-color: var(--theme-accent, #10d3a1) !important; color: var(--theme-accent, #10d3a1) !important;
+    }
+    #adminSection .admin-header-line {
+      display: flex !important; align-items: center !important; justify-content: space-between !important;
+      flex-wrap: wrap !important; gap: 10px !important;
+      margin: 0 0 12px !important; padding: 8px 14px !important;
+      background: rgba(0,0,0,.22) !important;
+      border: 1px solid var(--theme-border, rgba(45,212,191,.24)); border-top: 0;
+      border-radius: 0 0 12px 12px;
+    }
+    body[data-theme="white"] #adminSection .admin-header-line { background: #f8fafc !important; border-color: #cbd5e1; }
+    #adminSection .admin-header-line .admin-filter-controls {
+      display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 10px !important;
+      flex: 1 1 auto !important; width: auto !important; background: transparent !important; padding: 0 !important;
+    }
+    #adminSection .admin-header-line .admin-filter-controls > div {
+      display: flex !important; align-items: center !important; gap: 6px !important; width: auto !important;
+    }
+    #adminSection .admin-header-line .admin-filter-controls label {
+      margin: 0 !important; font-size: 12px !important; opacity: .78; white-space: nowrap;
+    }
+    #adminSection .admin-header-line .admin-filter-controls select,
+    #adminSection .admin-header-line .admin-filter-controls input[type="date"] {
+      width: auto !important; min-width: 115px !important; padding: 5px 9px !important;
+      font-size: 12.5px !important; border-radius: 6px !important;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.18)) !important;
+    }
+    #adminSection .admin-header-line #activeEmployeeFilters {
+      display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 10px !important;
+    }
+    #adminSection .admin-header-line #activeEmployeeFilters.hidden { display: none !important; }
+    #adminSection .admin-header-line #activeEmployeeFilters > div {
+      display: flex !important; align-items: center !important; gap: 6px !important; width: auto !important;
+    }
+    #adminSection .admin-header-line #appearanceTools {
+      margin-left: auto !important; flex: 0 0 auto !important; gap: 8px !important;
+    }
+    /* True HRX Underline Sub-tabs (High specificity to beat body[data-theme] button!) */
     .emp-subtabs {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      margin: 4px 0 12px; padding: 0 2px; border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.15));
+      margin: 0 0 12px; padding: 0 4px; border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.15));
     }
     .emp-subtab-group { display: flex; gap: 4px; flex-wrap: wrap; }
-    .emp-subtab-btn {
-      width: auto !important; margin: 0 !important; padding: 10px 14px !important;
+    body[data-theme] #adminSection button.emp-subtab-btn,
+    #adminSection button.emp-subtab-btn {
+      width: auto !important; margin: 0 !important; padding: 10px 15px !important;
       border-radius: 0 !important; font-size: 13px !important; font-weight: 600 !important;
-      cursor: pointer; background: transparent !important; color: rgba(232,243,241,0.68) !important;
+      cursor: pointer; background: transparent !important; background-image: none !important;
+      color: rgba(232,243,241,0.65) !important;
       border: 0 !important; border-bottom: 2px solid transparent !important;
       box-shadow: none !important; transition: color .15s ease, border-color .15s ease;
     }
-    body[data-theme="white"] .emp-subtab-btn { color: #64748b !important; }
-    .emp-subtab-btn:hover { color: var(--theme-text, #ffffff) !important; }
-    body[data-theme="white"] .emp-subtab-btn:hover { color: #0f172a !important; }
-    .emp-subtab-btn.active {
-      color: var(--theme-accent, #10d3a1) !important;
-      border-bottom-color: var(--theme-accent, #10d3a1) !important;
-      font-weight: 700 !important;
+    body[data-theme="white"] #adminSection button.emp-subtab-btn { color: #64748b !important; }
+    body[data-theme] #adminSection button.emp-subtab-btn:hover,
+    #adminSection button.emp-subtab-btn:hover {
+      background: transparent !important; background-image: none !important;
+      color: var(--theme-text, #ffffff) !important;
     }
-    #adminSection .admin-header-line {
-      justify-content: space-between !important;
-      padding: 6px 2px !important;
-      border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.12));
-      margin-bottom: 8px !important;
+    body[data-theme="white"] #adminSection button.emp-subtab-btn:hover { color: #0f172a !important; }
+    body[data-theme] #adminSection button.emp-subtab-btn.active,
+    #adminSection button.emp-subtab-btn.active {
+      background: transparent !important; background-image: none !important;
+      color: var(--theme-accent, #10d3a1) !important;
+      border-bottom: 2px solid var(--theme-accent, #10d3a1) !important;
+      font-weight: 700 !important;
     }
     #adminQuickToolsModal .qt-section {
       padding: 12px; border-radius: 9px; margin-bottom: 10px;
@@ -1620,7 +1713,7 @@
       </nav>
     </div>
     <div class="admin-header-line">
-      <span>Welcome, <b id="adminWelcomeName">Admin</b> <span id="adminRoleBadge" class="admin-role-pill hidden"></span><button id="adminQuickToolsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminQuickToolsModal_()" title="Daily Excel, Announcement & Employee Lookup">&#9889; Quick Tools</button><button id="adminUserSettingsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminUserSettingsModal()" title="Create & Manage Admin / Area Admin / Viewer Users"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Users &amp; Access</span></button><a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a></span>
+      <span id="adminTopbarUserCluster" class="admin-topbar-right"><button id="adminQuickToolsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminQuickToolsModal_()" title="Daily Excel, Announcement & Employee Lookup">&#9889; Quick Tools</button><button id="adminUserSettingsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminUserSettingsModal()" title="Create & Manage Admin / Area Admin / Viewer Users"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Users &amp; Access</span></button><span class="admin-user-chip"><b id="adminWelcomeName">Admin</b><span id="adminRoleBadge" class="admin-role-pill hidden"></span></span><a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a></span>
       <div class="admin-filter-controls">
         <div id="activityDateControls">
           <label>Select Date:</label>
@@ -6439,13 +6532,16 @@
   <script>
     (function() {
       var titlebar = document.querySelector("#adminSection > .admin-titlebar");
-      var nav = titlebar && titlebar.querySelector(".dashboard-sidebar");
+      var headerLine = document.querySelector("#adminSection > .admin-header-line");
+      var userCluster = document.getElementById("adminTopbarUserCluster");
       var appearance = document.getElementById("appearanceTools");
-      var filters = document.querySelector("#adminSection .admin-filter-controls");
       var quickControls = document.getElementById("adminQuickControls");
       var quickModalBody = document.getElementById("adminQuickToolsModalBody");
-      if (nav && filters) titlebar.insertBefore(filters, nav.nextSibling);
-      if (titlebar && appearance) titlebar.appendChild(appearance);
+      // Demo 1 Layout:
+      // Row 1 (.admin-titlebar): Brand + 4 Main Tabs + Right User/Tools cluster
+      // Row 2 (.admin-header-line): Clean Filter Bar + Theme/Font on right
+      if (titlebar && userCluster) titlebar.appendChild(userCluster);
+      if (headerLine && appearance) headerLine.appendChild(appearance);
       if (quickModalBody && quickControls) quickModalBody.appendChild(quickControls);
     })();
   </script>
