@@ -1684,9 +1684,16 @@
     }
     body[data-theme] #adminSection button.hr-multi-pill.active,
     #adminSection button.hr-multi-pill.active {
-      background: var(--theme-accent, #10d3a1) !important; color: #051316 !important;
-      border-color: var(--theme-accent, #10d3a1) !important;
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-accent, #10d3a1) 30%, transparent) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 18%, transparent) !important;
+      color: var(--theme-accent, #10d3a1) !important;
+      border: 1.5px solid var(--theme-accent, #10d3a1) !important;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-accent, #10d3a1) 14%, transparent) !important;
+    }
+    body[data-theme="white"] #adminSection button.hr-multi-pill.active {
+      background: #ecfdf5 !important;
+      color: #0f766e !important;
+      border: 1.5px solid #10b981 !important;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.14) !important;
     }
     .hr-profile-hero-banner {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
@@ -1966,6 +1973,8 @@
       left: 50%;
       transform: translate(-50%, -50%);
       width: min(440px, calc(100vw - 28px));
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
       margin: 0 !important;
       z-index: 50;
     }
