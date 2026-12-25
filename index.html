@@ -1106,6 +1106,148 @@
       cursor: pointer; border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(255,255,255,.07); color: inherit;
     }
     .us-mini-btn.danger { border-color: rgba(248,113,113,.45); color: #f87171; }
+
+    /* Active Employee Sub-tabs & HR Profile (Employee Data) */
+    .emp-subtabs {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin: 4px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.15));
+    }
+    .emp-subtab-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .emp-subtab-btn {
+      width: auto; margin: 0; padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 700;
+      cursor: pointer; background: rgba(255,255,255,.06); color: inherit;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.18));
+    }
+    .emp-subtab-btn.active {
+      background: var(--theme-accent, #10d3a1); color: #071316; border-color: var(--theme-accent, #10d3a1);
+    }
+    .hr-summary-pills { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
+    .hr-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.15); }
+    .hr-pill.active { background: rgba(16, 185, 129, 0.16); color: #34d399; border-color: rgba(16, 185, 129, 0.4); }
+    .hr-pill.inactive { background: rgba(239, 68, 68, 0.16); color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
+    body[data-theme="white"] .hr-pill.active { background: #dcfce7; color: #15803d; }
+    body[data-theme="white"] .hr-pill.inactive { background: #fee2e2; color: #b91c1c; }
+
+    .hr-profile-layout {
+      display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start;
+    }
+    @media (max-width: 1020px) { .hr-profile-layout { grid-template-columns: 1fr; } }
+    .hr-card {
+      background: var(--theme-panel, rgba(16, 30, 36, 0.92));
+      border: 1px solid var(--theme-border, rgba(212,175,55,.32));
+      border-radius: 10px; padding: 16px;
+    }
+    body[data-theme="white"] .hr-card { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+    .hr-card-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.14));
+    }
+    .hr-card-head h3 { margin: 0; font-size: 18px; color: var(--theme-accent, #e5c158); letter-spacing: .3px; }
+    .hr-filter-row {
+      display: grid; grid-template-columns: repeat(6, minmax(110px, 1fr)); gap: 8px; margin-bottom: 10px;
+    }
+    @media (max-width: 1050px) { .hr-filter-row { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 650px) { .hr-filter-row { grid-template-columns: 1fr 1fr; } }
+    .hr-multi-bar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      margin: 0 0 12px; padding: 8px 10px; border-radius: 7px;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 12px;
+    }
+    .hr-multi-bar.hidden { display: none !important; }
+    .hr-multi-pill {
+      width: auto; margin: 0; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; border: 1px solid var(--theme-border, rgba(255,255,255,.25));
+      background: rgba(255,255,255,.08); color: inherit;
+    }
+    .hr-multi-pill.active {
+      background: var(--theme-accent, #10d3a1); color: #071316; border-color: var(--theme-accent, #10d3a1);
+    }
+    .hr-pill.clickable { cursor: pointer; transition: transform .12s ease, opacity .15s ease; }
+    .hr-pill.clickable:hover { transform: translateY(-1px); }
+    .hr-pill.selected-filter { outline: 2px solid var(--theme-accent, #e5c158); outline-offset: 1px; }
+    .field-leader-hr-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 10px 14px; margin-bottom: 12px; border-radius: 8px;
+      background: rgba(16, 211, 161, 0.12); border: 1px solid var(--theme-accent, #10d3a1);
+    }
+    .field-leader-hr-banner.hidden { display: none !important; }
+    .hr-filter-box label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      padding: 4px 8px; border-radius: 5px 5px 0 0; margin: 0;
+      background: rgba(18, 108, 121, 0.85); color: #ffffff; text-align: center;
+    }
+    .hr-filter-box select {
+      width: 100%; margin: 0; padding: 6px 8px; font-size: 12.5px; border-radius: 0 0 5px 5px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(0,0,0,.22); color: inherit;
+    }
+    body[data-theme="white"] .hr-filter-box select { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
+    .hr-main-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) 175px; gap: 16px; align-items: start;
+    }
+    @media (max-width: 720px) { .hr-main-grid { grid-template-columns: 1fr; } }
+    .hr-fields-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    @media (max-width: 720px) { .hr-fields-grid { grid-template-columns: 1fr 1fr; } }
+    .hr-field-box { display: flex; flex-direction: column; gap: 3px; }
+    .hr-field-box.span-3 { grid-column: 1 / -1; }
+    .hr-field-box label { font-size: 11.5px; font-weight: 700; opacity: .82; margin: 0; text-align: center; }
+    .hr-field-val {
+      padding: 7px 9px; border-radius: 6px; font-size: 13px; font-weight: 600; text-align: center;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.18)); background: rgba(255,255,255,.04);
+      min-height: 18px; word-break: break-word;
+    }
+    body[data-theme="white"] .hr-field-val { background: #f8fafc; border-color: #cbd5e1; }
+    .hr-photo-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .hr-photo-frame {
+      width: 165px; height: 195px; border-radius: 8px; overflow: hidden;
+      border: 2px solid var(--theme-accent, #10d3a1); background: rgba(0,0,0,.28);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hr-photo-frame img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+    .hr-photo-empty { font-size: 12px; opacity: .65; text-align: center; padding: 12px; }
+    .hr-lifecycle-box {
+      margin-top: 14px; padding: 12px; border-radius: 8px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.16)); background: rgba(255,255,255,.03);
+    }
+    body[data-theme="white"] .hr-lifecycle-box { background: #f8fafc; border-color: #cbd5e1; }
+    .hr-lifecycle-grid {
+      display: grid; grid-template-columns: 150px 175px minmax(0, 1fr); gap: 10px; align-items: end;
+    }
+    @media (max-width: 780px) { .hr-lifecycle-grid { grid-template-columns: 1fr; } }
+    .hr-lifecycle-box label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .hr-lifecycle-box input, .hr-lifecycle-box select {
+      width: 100%; box-sizing: border-box; margin: 0; padding: 7px 9px; font-size: 13px; border-radius: 6px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(0,0,0,.22); color: inherit;
+    }
+    body[data-theme="white"] .hr-lifecycle-box input, body[data-theme="white"] .hr-lifecycle-box select {
+      background: #ffffff; color: #0f172a; border-color: #cbd5e1;
+    }
+    .hr-rejoin-bar {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--theme-border, rgba(255,255,255,.18));
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px;
+    }
+    .hr-rejoin-bar.hidden { display: none !important; }
+    .hr-history-box {
+      margin-top: 10px; padding: 8px 10px; border-radius: 6px; font-size: 12px;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .hr-leaders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+    .hr-leader-card {
+      text-align: center; padding: 10px 8px; border-radius: 8px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.14)); background: rgba(255,255,255,.03);
+    }
+    body[data-theme="white"] .hr-leader-card { background: #f8fafc; border-color: #e2e8f0; }
+    .hr-leader-role { font-size: 13px; font-weight: 800; color: var(--theme-accent, #e5c158); margin-bottom: 6px; }
+    .hr-leader-photo {
+      width: 108px; height: 128px; margin: 0 auto 8px; border-radius: 7px; overflow: hidden;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(0,0,0,.22);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hr-leader-photo img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+    .hr-leader-name { font-size: 13px; font-weight: 700; line-height: 1.3; }
+    .hr-leader-meta { font-size: 11px; opacity: .78; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -1216,7 +1358,10 @@
     </div>
     <div id="formTitleRow">
       <h2 id="formTitle">Field Activities & Collage Photo</h2>
-      <button id="myReportButton" type="button" class="glass-filter-btn" onclick="openMyReport()">My Report (7 Days, Fri off)</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button id="fieldLeaderHrButton" type="button" class="glass-filter-btn hidden" onclick="openFieldLeaderHrView_()">HR / Employee Data</button>
+        <button id="myReportButton" type="button" class="glass-filter-btn" onclick="openMyReport()">My Report (7 Days, Fri off)</button>
+      </div>
     </div>
     <p>Logged in as: <b id="displayUser" style="color: #f0ad4e;"></b></p>
     <div id="submitMsg" class="success"></div>
@@ -1577,6 +1722,26 @@
     </div>
 
     <div id="activeEmployeeSection" class="hidden">
+      <div id="fieldLeaderHrBanner" class="field-leader-hr-banner hidden">
+        <div>
+          <strong style="color:var(--theme-accent,#10d3a1);font-size:14px;" id="fieldLeaderHrTitle">Team HR / Employee Data</strong>
+          <div style="font-size:12px;opacity:.85;" id="fieldLeaderHrScopeText"></div>
+        </div>
+        <button type="button" class="glass-filter-btn" style="width:auto;margin:0;padding:7px 14px;font-weight:700;" onclick="closeFieldLeaderHrView_()">&larr; Back to Visit Form</button>
+      </div>
+      <div class="emp-subtabs">
+        <div class="emp-subtab-group" id="empSubtabBtnGroup">
+          <button type="button" id="empSubtabListBtn" class="emp-subtab-btn active" onclick="switchActiveEmployeeSubtab_('list')">Active Employee List &amp; Attrition</button>
+          <button type="button" id="empSubtabHrBtn" class="emp-subtab-btn" onclick="switchActiveEmployeeSubtab_('hr')">Employee Data (HR Profile)</button>
+        </div>
+        <div class="hr-summary-pills" id="hrSummaryPills">
+          <span class="hr-pill clickable selected-filter" id="hrPillAll" onclick="quickFilterHrStatus_('')">All: <b id="hrTotalAllPill">0</b></span>
+          <span class="hr-pill active clickable" id="hrPillActive" onclick="quickFilterHrStatus_('Active')">Active: <b id="hrTotalActivePill">0</b></span>
+          <span class="hr-pill inactive clickable" id="hrPillInactive" onclick="quickFilterHrStatus_('Inactive')">Inactive: <b id="hrTotalInactivePill">0</b></span>
+        </div>
+      </div>
+
+      <div id="activeEmployeeListPane">
       <h3 style="color:var(--theme-accent,#e5c158);" id="activeEmployeeHeading">Active Employee Data</h3>
       <div id="activeEmployeeRoleCards" class="active-role-grid">
         <article class="active-role-card" data-role-card="BA"><div class="active-role-head"><strong>BA</strong><b id="activeAllocBA">0</b></div><div class="active-role-content"><small>ALLOCATED BA</small><div class="active-role-pair"><div class="metric-card"><small>Prime BA</small><h3 id="allocatedPrimeBA">0</h3></div><div class="metric-card"><small>Campaign BA</small><h3 id="allocatedCampaignBA">0</h3></div></div><div class="active-role-inline"><small>ALLOCATED CATEGORY</small><br>Urban <strong id="allocatedUrbanBA">0</strong> · Rural <strong id="allocatedRuralBA">0</strong> · Metro <strong id="allocatedMetroBA">0</strong></div><div class="active-role-inline"><small>ACTIVE THIS PERIOD · <span id="activeThisPeriodBA">0</span></small><br>Prime <strong id="activePrimeBA">0</strong> · Campaign <strong id="activeCampaignBA">0</strong> · Urban <strong id="activeUrbanBA">0</strong> · Rural <strong id="activeRuralBA">0</strong> · Metro <strong id="activeMetroBA">0</strong></div><div class="active-role-attrition"><b id="baAttritionCount">—</b><strong>BA ATTRITION</strong><div class="attrition-rate" id="baAttritionRate">Select a period</div></div></div></article>
@@ -1610,6 +1775,159 @@
           <thead id="activeEmployeeTableHeader"><tr><th>Profile Picture</th><th>Login ID</th><th>Unique Code</th><th>Name</th><th>Phone Number</th><th>Bank/Bkash Number</th><th>Payment Method</th><th>Joining Date</th><th>NID / BC</th><th>Emergency Contact</th><th>Campaign Name</th><th>Last Login</th></tr></thead>
           <tbody id="activeEmployeeTableBody"></tbody>
         </table>
+      </div>
+      </div><!-- /activeEmployeeListPane -->
+
+      <div id="employeeHrProfilePane" class="hidden">
+        <div class="hr-profile-layout">
+          <div class="hr-card">
+            <div class="hr-card-head">
+              <div>
+                <h3>HR Profile</h3>
+                <small style="opacity:.78;">Auto-Inactive rule: Last Working Date 5+ days ago sets Status = Inactive &amp; Resign Date automatically.</small>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span id="hrProfileStatusBadge" class="hr-pill active">ACTIVE</span>
+                <span id="hrAutoResignNote" style="font-size:11.5px;color:#fbbf24;font-weight:700;" class="hidden">Auto-Resigned (5+ Days)</span>
+              </div>
+            </div>
+
+            <div class="hr-filter-row">
+              <div class="hr-filter-box">
+                <label for="hrFilterArea">Area Name</label>
+                <select id="hrFilterArea" onchange="onHrFilterChange_('area')"><option value="">All Areas</option></select>
+              </div>
+              <div class="hr-filter-box">
+                <label for="hrFilterSp">Sales Point</label>
+                <select id="hrFilterSp" onchange="onHrFilterChange_('sp')"><option value="">All Sales Points</option></select>
+              </div>
+              <div class="hr-filter-box">
+                <label for="hrFilterDesig">Designation</label>
+                <select id="hrFilterDesig" onchange="onHrFilterChange_('desig')">
+                  <option value="">All</option>
+                  <option value="BA">BA</option>
+                  <option value="SUP">SUP</option>
+                  <option value="CAC">CAC</option>
+                </select>
+              </div>
+              <div class="hr-filter-box">
+                <label for="hrFilterStatus">Status</label>
+                <select id="hrFilterStatus" onchange="onHrFilterChange_('status')">
+                  <option value="">All (Active + Inactive)</option>
+                  <option value="Active">Active Only</option>
+                  <option value="Inactive">Inactive Only</option>
+                </select>
+              </div>
+              <div class="hr-filter-box">
+                <label for="hrFilterLoginId">Login / BA ID</label>
+                <select id="hrFilterLoginId" onchange="onHrFilterChange_('login')"><option value="">All IDs</option></select>
+              </div>
+              <div class="hr-filter-box">
+                <label for="hrFilterEmployee">Unique Code</label>
+                <select id="hrFilterEmployee" onchange="renderSelectedHrProfile_()"></select>
+              </div>
+            </div>
+            <div id="hrMultiProfileBar" class="hr-multi-bar hidden"></div>
+
+            <div id="hrProfileEmptyMsg" class="hidden" style="text-align:center;padding:28px;opacity:.75;">No employee profile matches the selected filters.</div>
+
+            <div id="hrProfileDetailsWrap">
+              <div class="hr-main-grid">
+                <div class="hr-fields-grid">
+                  <div class="hr-field-box"><label>Full Name</label><div class="hr-field-val" id="hrValName">—</div></div>
+                  <div class="hr-field-box"><label>Date of Birth</label><div class="hr-field-val" id="hrValDob">—</div></div>
+                  <div class="hr-field-box"><label>Running / Login ID</label><div class="hr-field-val" id="hrValLoginId">—</div></div>
+
+                  <div class="hr-field-box"><label>Mobile Number</label><div class="hr-field-val" id="hrValPhone">—</div></div>
+                  <div class="hr-field-box"><label>NID / Birth Number</label><div class="hr-field-val" id="hrValNid">—</div></div>
+                  <div class="hr-field-box"><label>Payment Method</label><div class="hr-field-val" id="hrValPayMethod">—</div></div>
+
+                  <div class="hr-field-box"><label>Email ID</label><div class="hr-field-val" id="hrValEmail">—</div></div>
+                  <div class="hr-field-box"><label>Bank / Bkash Number</label><div class="hr-field-val" id="hrValBank">—</div></div>
+                  <div class="hr-field-box"><label>Emergency Contact</label><div class="hr-field-val" id="hrValEmergency">—</div></div>
+
+                  <div class="hr-field-box"><label>Joining Date</label><div class="hr-field-val" id="hrValJoinDate">—</div></div>
+                  <div class="hr-field-box"><label>Work Duration</label><div class="hr-field-val" id="hrValDuration">—</div></div>
+                  <div class="hr-field-box"><label>Sales Point</label><div class="hr-field-val" id="hrValSalesPoint">—</div></div>
+
+                  <div class="hr-field-box"><label>Last Working Date</label><div class="hr-field-val" id="hrValLastWork">—</div></div>
+                  <div class="hr-field-box"><label>Rejoin Date</label><div class="hr-field-val" id="hrValRejoinDate">—</div></div>
+                  <div class="hr-field-box"><label>Area / Designation</label><div class="hr-field-val" id="hrValAreaDesig">—</div></div>
+
+                  <div class="hr-field-box span-3"><label style="color:#f87171;">Permanent / Home Address</label><div class="hr-field-val" id="hrValAddress">—</div></div>
+                </div>
+
+                <div class="hr-photo-col">
+                  <div class="hr-photo-frame" id="hrValPhotoFrame"><div class="hr-photo-empty">No Profile Photo</div></div>
+                  <div style="font-size:12px;font-weight:700;opacity:.85;" id="hrValUniqueCodeBadge">—</div>
+                </div>
+              </div>
+
+              <div id="hrRejoinHistoryBox" class="hr-history-box hidden"></div>
+
+              <div class="hr-lifecycle-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+                  <strong style="font-size:13px;color:var(--theme-accent,#e5c158);">Employment Status, Resign Date &amp; Remarks (CAC / RC / Admin)</strong>
+                  <small id="hrEditModeNote" style="opacity:.78;"></small>
+                </div>
+                <div class="hr-lifecycle-grid">
+                  <div>
+                    <label for="hrEditStatus">Employment Status</label>
+                    <select id="hrEditStatus" onchange="onHrEditStatusChange_()">
+                      <option value="Active">Active</option>
+                      <option value="Inactive">Inactive</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="hrEditResignDate">Resign Date</label>
+                    <input type="date" id="hrEditResignDate">
+                  </div>
+                  <div>
+                    <label for="hrEditRemarks">Remarks (Job Leaving Reason)</label>
+                    <input type="text" id="hrEditRemarks" placeholder="e.g. Personal reason, Better opportunity, Absent 5+ days...">
+                  </div>
+                </div>
+                <div id="hrEditActionsRow" style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
+                  <button type="button" id="hrSaveBtn" class="us-btn-primary" style="width:auto;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer;" onclick="saveSelectedHrProfile_()">Save HR Status &amp; Remarks</button>
+                  <span id="hrSaveStatus" class="us-status" style="margin:0;"></span>
+                </div>
+
+                <div id="hrRejoinBar" class="hr-rejoin-bar hidden">
+                  <div>
+                    <label for="hrRejoinDateInput">Rejoin Date</label>
+                    <input type="date" id="hrRejoinDateInput" style="width:165px;">
+                  </div>
+                  <div>
+                    <label for="hrRejoinNewLoginInput">New Login ID (Optional)</label>
+                    <input type="text" id="hrRejoinNewLoginInput" placeholder="Keep current ID if blank" style="width:185px;">
+                  </div>
+                  <button type="button" id="hrRejoinBtn" class="us-btn-secondary" style="width:auto;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer;border-color:var(--theme-accent,#10d3a1);color:var(--theme-accent,#10d3a1);" onclick="rejoinSelectedHrProfile_()">Rejoin Employee</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hr-card">
+            <div class="hr-card-head" style="justify-content:center;">
+              <h3 style="font-size:15px;">Sales Point Information</h3>
+            </div>
+            <div style="text-align:center;font-size:12px;opacity:.8;margin-bottom:8px;" id="hrLeadersSpLabel">Sales Point: —</div>
+            <div class="hr-leaders-grid">
+              <div class="hr-leader-card">
+                <div class="hr-leader-role">SUP</div>
+                <div class="hr-leader-photo" id="hrSupPhoto"><div class="hr-photo-empty">No Photo</div></div>
+                <div class="hr-leader-name" id="hrSupName">Not Assigned</div>
+                <div class="hr-leader-meta" id="hrSupMeta"></div>
+              </div>
+              <div class="hr-leader-card">
+                <div class="hr-leader-role">CAC</div>
+                <div class="hr-leader-photo" id="hrCacPhoto"><div class="hr-photo-empty">No Photo</div></div>
+                <div class="hr-leader-name" id="hrCacName">Not Assigned</div>
+                <div class="hr-leader-meta" id="hrCacMeta"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1698,12 +2016,14 @@
             <div class="us-presets">
               <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('view')">View Only</button>
               <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('area_view')">Area View + Export</button>
+              <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('cac_rc')">CAC / RC (HR Edit)</button>
               <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('editor')">Editor (No User Mgmt)</button>
               <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('full')">Full Admin</button>
             </div>
             <div class="us-checks">
               <label class="us-check-item"><input type="checkbox" checked disabled> <span><b>Dashboard View</b> (Always enabled)</span></label>
               <label class="us-check-item"><input type="checkbox" id="usPermExport"> <span><b>Export Excel</b> (Active Employee Excel Download)</span></label>
+              <label class="us-check-item"><input type="checkbox" id="usPermEditHr"> <span><b>Edit: Employee HR / Resign &amp; Remarks</b> (CAC / RC)</span></label>
               <label class="us-check-item"><input type="checkbox" id="usPermUploadReport"> <span><b>Edit: Daily Excel Upload</b> (My Report Upload)</span></label>
               <label class="us-check-item"><input type="checkbox" id="usPermAnnouncement"> <span><b>Edit: Announcement Upload</b> (PDF / Image)</span></label>
               <label class="us-check-item"><input type="checkbox" id="usPermAppearance"> <span><b>Edit: Theme &amp; Font Settings</b></span></label>
@@ -2358,6 +2678,11 @@
         document.getElementById("standardFields").classList.remove("hidden");
         document.getElementById("supCacFields").classList.add("hidden");
       }
+      var leaderHrBtn = document.getElementById("fieldLeaderHrButton");
+      if (leaderHrBtn) {
+        var showLeaderHr = (desigUpper === "SUP" || desigUpper === "CAC") && !currentAdminActingAs;
+        leaderHrBtn.classList.toggle("hidden", !showLeaderHr);
+      }
     }
 
     function getPortalDeviceId_() {
@@ -2758,6 +3083,7 @@
           tabSupCac: hasTab("tabSupCac") ? !!src.tabSupCac : true,
           tabActiveEmployees: hasTab("tabActiveEmployees") ? !!src.tabActiveEmployees : true,
           exportExcel: !!src.exportExcel,
+          editEmployeeHR: !!src.editEmployeeHR,
           uploadReport: !!src.uploadReport,
           uploadAnnouncement: !!src.uploadAnnouncement,
           editAppearance: !!src.editAppearance,
@@ -2773,6 +3099,7 @@
         tabSupCac: true,
         tabActiveEmployees: true,
         exportExcel: true,
+        editEmployeeHR: !isArea,
         uploadReport: !isArea,
         uploadAnnouncement: !isArea,
         editAppearance: !isArea,
@@ -2908,16 +3235,21 @@
     function applyUserPermissionPreset_(preset) {
       var set = function(id, val) { var el = document.getElementById(id); if (el) el.checked = !!val; };
       if (preset === "view") {
-        set("usPermExport", false); set("usPermUploadReport", false); set("usPermAnnouncement", false);
+        set("usPermExport", false); set("usPermEditHr", false); set("usPermUploadReport", false); set("usPermAnnouncement", false);
         set("usPermAppearance", false); set("usPermEmployeeAccess", false); set("usPermManageUsers", false);
       } else if (preset === "area_view") {
-        set("usPermExport", true); set("usPermUploadReport", false); set("usPermAnnouncement", false);
+        set("usPermExport", true); set("usPermEditHr", false); set("usPermUploadReport", false); set("usPermAnnouncement", false);
+        set("usPermAppearance", false); set("usPermEmployeeAccess", false); set("usPermManageUsers", false);
+      } else if (preset === "cac_rc") {
+        set("usTabDaily", false); set("usTabSalesPoint", false); set("usTabSupCac", true); set("usTabActiveEmp", true);
+        set("usPermExport", true); set("usPermEditHr", true); set("usPermUploadReport", false); set("usPermAnnouncement", false);
         set("usPermAppearance", false); set("usPermEmployeeAccess", false); set("usPermManageUsers", false);
       } else if (preset === "editor") {
-        set("usPermExport", true); set("usPermUploadReport", true); set("usPermAnnouncement", true);
+        set("usPermExport", true); set("usPermEditHr", true); set("usPermUploadReport", true); set("usPermAnnouncement", true);
         set("usPermAppearance", true); set("usPermEmployeeAccess", true); set("usPermManageUsers", false);
       } else if (preset === "full") {
-        set("usPermExport", true); set("usPermUploadReport", true); set("usPermAnnouncement", true);
+        set("usTabDaily", true); set("usTabSalesPoint", true); set("usTabSupCac", true); set("usTabActiveEmp", true);
+        set("usPermExport", true); set("usPermEditHr", true); set("usPermUploadReport", true); set("usPermAnnouncement", true);
         set("usPermAppearance", true); set("usPermEmployeeAccess", true); set("usPermManageUsers", true);
       }
     }
@@ -2993,6 +3325,7 @@
       }
       var permLabels = [
         ["exportExcel", "Export"],
+        ["editEmployeeHR", "HR Edit"],
         ["uploadReport", "Daily Excel"],
         ["uploadAnnouncement", "Notice"],
         ["editAppearance", "Theme"],
@@ -3067,6 +3400,7 @@
       document.getElementById("usTabSupCac").checked = p.tabSupCac !== false;
       document.getElementById("usTabActiveEmp").checked = p.tabActiveEmployees !== false;
       document.getElementById("usPermExport").checked = !!p.exportExcel;
+      document.getElementById("usPermEditHr").checked = !!p.editEmployeeHR;
       document.getElementById("usPermUploadReport").checked = !!p.uploadReport;
       document.getElementById("usPermAnnouncement").checked = !!p.uploadAnnouncement;
       document.getElementById("usPermAppearance").checked = !!p.editAppearance;
@@ -3102,6 +3436,7 @@
         tabSupCac: !!document.getElementById("usTabSupCac").checked,
         tabActiveEmployees: !!document.getElementById("usTabActiveEmp").checked,
         exportExcel: !!document.getElementById("usPermExport").checked,
+        editEmployeeHR: !!document.getElementById("usPermEditHr").checked,
         uploadReport: !!document.getElementById("usPermUploadReport").checked,
         uploadAnnouncement: !!document.getElementById("usPermAnnouncement").checked,
         editAppearance: !!document.getElementById("usPermAppearance").checked,
@@ -3198,6 +3533,490 @@
       if (Array.from(campaignSelect.options).some(function(option) { return option.value === previousCampaign; })) campaignSelect.value = previousCampaign;
 
       filterAdminTableData();
+      initHrProfileView_();
+    }
+
+    var activeEmployeeSubtab_ = "list";
+    var fieldLeaderHrMode_ = false;
+    var fieldLeaderHrScope_ = null;
+
+    function openFieldLeaderHrView_() {
+      var btn = document.getElementById("fieldLeaderHrButton");
+      if (btn) { btn.disabled = true; btn.textContent = "Loading HR Data..."; }
+      google.script.run.withSuccessHandler(function(res) {
+        if (btn) { btn.disabled = false; btn.textContent = "HR / Employee Data"; }
+        if (!res || !res.success) {
+          alert("Could not load HR Employee Data.");
+          return;
+        }
+        fieldLeaderHrMode_ = true;
+        fieldLeaderHrScope_ = {
+          role: res.leaderRole || currentDesignation,
+          allowedSalesPoints: res.allowedSalesPoints || [],
+          allowedDesignations: res.allowedDesignations || ["BA"]
+        };
+        adminDataCache = Object.assign({}, adminDataCache || {}, {
+          hrEmployeeProfiles: res.hrEmployeeProfiles || [],
+          salesPointLeaders: res.salesPointLeaders || {}
+        });
+
+        document.getElementById("formSection").classList.add("hidden");
+        var adminSec = document.getElementById("adminSection");
+        adminSec.classList.remove("hidden");
+        [".admin-titlebar", ".admin-header-line", "#adminQuickControls", "#supCacDashboardLayout", "#salesPointSection", "#detailedSection"].forEach(function(sel) {
+          var el = adminSec.querySelector(sel);
+          if (el) el.classList.add("hidden");
+        });
+        document.getElementById("activeEmployeeSection").classList.remove("hidden");
+        var subGroup = document.getElementById("empSubtabBtnGroup");
+        if (subGroup) subGroup.style.display = "none";
+        var banner = document.getElementById("fieldLeaderHrBanner");
+        if (banner) banner.classList.remove("hidden");
+        var titleEl = document.getElementById("fieldLeaderHrTitle");
+        if (titleEl) titleEl.textContent = fieldLeaderHrScope_.role + " Team HR / Employee Data (" + currentUserID + ")";
+        var scopeEl = document.getElementById("fieldLeaderHrScopeText");
+        if (scopeEl) {
+          scopeEl.textContent = "Assigned Sales Point: " + (fieldLeaderHrScope_.allowedSalesPoints.join(", ") || "—")
+            + " · Manageable Roles: " + fieldLeaderHrScope_.allowedDesignations.join(" / ");
+        }
+        switchActiveEmployeeSubtab_("hr");
+      }).withFailureHandler(function(err) {
+        if (btn) { btn.disabled = false; btn.textContent = "HR / Employee Data"; }
+        alert("Failed to load HR data: " + (err && err.message ? err.message : err));
+      }).getFieldLeaderHrData(currentUserID, currentSessionToken);
+    }
+
+    function closeFieldLeaderHrView_() {
+      fieldLeaderHrMode_ = false;
+      fieldLeaderHrScope_ = null;
+      var adminSec = document.getElementById("adminSection");
+      adminSec.classList.add("hidden");
+      [".admin-titlebar", ".admin-header-line", "#adminQuickControls", "#supCacDashboardLayout"].forEach(function(sel) {
+        var el = adminSec.querySelector(sel);
+        if (el) el.classList.remove("hidden");
+      });
+      var banner = document.getElementById("fieldLeaderHrBanner");
+      if (banner) banner.classList.add("hidden");
+      var subGroup = document.getElementById("empSubtabBtnGroup");
+      if (subGroup) subGroup.style.display = "";
+      document.getElementById("formSection").classList.remove("hidden");
+    }
+
+    function quickFilterHrStatus_(statusVal) {
+      var sel = document.getElementById("hrFilterStatus");
+      if (sel) sel.value = statusVal || "";
+      onHrFilterChange_("status");
+    }
+
+    function syncHrStatusPills_(allCount, activeCount, inactiveCount) {
+      var allEl = document.getElementById("hrTotalAllPill");
+      var activeEl = document.getElementById("hrTotalActivePill");
+      var inactiveEl = document.getElementById("hrTotalInactivePill");
+      if (allEl) allEl.textContent = String(allCount);
+      if (activeEl) activeEl.textContent = String(activeCount);
+      if (inactiveEl) inactiveEl.textContent = String(inactiveCount);
+      var currentStatus = (document.getElementById("hrFilterStatus") || {}).value || "";
+      var pAll = document.getElementById("hrPillAll");
+      var pAct = document.getElementById("hrPillActive");
+      var pIna = document.getElementById("hrPillInactive");
+      if (pAll) pAll.classList.toggle("selected-filter", !currentStatus);
+      if (pAct) pAct.classList.toggle("selected-filter", currentStatus === "Active");
+      if (pIna) pIna.classList.toggle("selected-filter", currentStatus === "Inactive");
+    }
+
+    function switchActiveEmployeeSubtab_(tab) {
+      activeEmployeeSubtab_ = tab === "hr" ? "hr" : "list";
+      var listPane = document.getElementById("activeEmployeeListPane");
+      var hrPane = document.getElementById("employeeHrProfilePane");
+      var listBtn = document.getElementById("empSubtabListBtn");
+      var hrBtn = document.getElementById("empSubtabHrBtn");
+      if (listPane) listPane.classList.toggle("hidden", activeEmployeeSubtab_ !== "list");
+      if (hrPane) hrPane.classList.toggle("hidden", activeEmployeeSubtab_ !== "hr");
+      if (listBtn) listBtn.classList.toggle("active", activeEmployeeSubtab_ === "list");
+      if (hrBtn) hrBtn.classList.toggle("active", activeEmployeeSubtab_ === "hr");
+      if (activeEmployeeSubtab_ === "hr") initHrProfileView_();
+    }
+
+    function computeWorkDurationText_(startIso, endIso) {
+      if (!startIso || !/^\d{4}-\d{2}-\d{2}$/.test(startIso)) return "—";
+      var start = new Date(startIso + "T00:00:00");
+      var end = (endIso && /^\d{4}-\d{2}-\d{2}$/.test(endIso)) ? new Date(endIso + "T00:00:00") : new Date();
+      if (isNaN(start.getTime()) || isNaN(end.getTime()) || end < start) return "0 Years, 0 Months, 0 Days";
+      var years = end.getFullYear() - start.getFullYear();
+      var months = end.getMonth() - start.getMonth();
+      var days = end.getDate() - start.getDate();
+      if (days < 0) {
+        months -= 1;
+        var prevMonthLastDay = new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+        days += prevMonthLastDay;
+      }
+      if (months < 0) { years -= 1; months += 12; }
+      return years + " Years, " + months + " Months, " + days + " Days";
+    }
+
+    function formatDisplayDateHr_(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "—";
+      var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      var parts = iso.split("-");
+      return parseInt(parts[2], 10) + "-" + months[parseInt(parts[1], 10) - 1] + "-" + parts[0];
+    }
+
+    function initHrProfileView_() {
+      var list = (adminDataCache && Array.isArray(adminDataCache.hrEmployeeProfiles)) ? adminDataCache.hrEmployeeProfiles : [];
+      var activeCount = list.filter(function(p) { return p.status !== "Inactive"; }).length;
+      syncHrStatusPills_(list.length, activeCount, list.length - activeCount);
+
+      var areaSelect = document.getElementById("hrFilterArea");
+      if (areaSelect) {
+        var prevArea = areaSelect.value;
+        var areaSet = {};
+        list.forEach(function(p) { if (p.area) areaSet[p.area] = true; });
+        var areas = Object.keys(areaSet).sort();
+        areaSelect.innerHTML = '<option value="">All Areas</option>' + areas.map(function(a) {
+          return '<option value="' + escapeHtml_(a) + '">' + escapeHtml_(a) + '</option>';
+        }).join("");
+        if (areas.indexOf(prevArea) >= 0) areaSelect.value = prevArea;
+        else if (areas.length === 1) areaSelect.value = areas[0];
+      }
+
+      var desigSelect = document.getElementById("hrFilterDesig");
+      if (desigSelect && fieldLeaderHrMode_ && fieldLeaderHrScope_) {
+        var allowedD = fieldLeaderHrScope_.allowedDesignations || ["BA"];
+        var prevD = desigSelect.value;
+        desigSelect.innerHTML = (allowedD.length > 1 ? '<option value="">All (' + allowedD.join(" / ") + ')</option>' : '')
+          + allowedD.map(function(d) { return '<option value="' + d + '">' + d + '</option>'; }).join("");
+        if (allowedD.indexOf(prevD) >= 0) desigSelect.value = prevD;
+      } else if (desigSelect && !fieldLeaderHrMode_) {
+        var prevAdminD = desigSelect.value;
+        desigSelect.innerHTML = '<option value="">All</option><option value="BA">BA</option><option value="SUP">SUP</option><option value="CAC">CAC</option>';
+        if (["", "BA", "SUP", "CAC"].indexOf(prevAdminD) >= 0) desigSelect.value = prevAdminD;
+      }
+
+      onHrFilterChange_("init");
+    }
+
+    function onHrFilterChange_(source) {
+      var list = (adminDataCache && Array.isArray(adminDataCache.hrEmployeeProfiles)) ? adminDataCache.hrEmployeeProfiles : [];
+      var areaVal = (document.getElementById("hrFilterArea") || {}).value || "";
+      var spSelect = document.getElementById("hrFilterSp");
+      var prevSp = spSelect ? spSelect.value : "";
+
+      // 1) Area -> Sales Points
+      var areaFiltered = list.filter(function(p) { return !areaVal || p.area === areaVal; });
+      if (spSelect && source !== "sp" && source !== "desig" && source !== "status" && source !== "login") {
+        var spSet = {};
+        areaFiltered.forEach(function(p) { if (p.salesPoint) spSet[p.salesPoint] = true; });
+        var sps = Object.keys(spSet).sort();
+        spSelect.innerHTML = '<option value="">All Sales Points</option>' + sps.map(function(sp) {
+          return '<option value="' + escapeHtml_(sp) + '">' + escapeHtml_(sp) + '</option>';
+        }).join("");
+        if (sps.indexOf(prevSp) >= 0) spSelect.value = prevSp;
+        else if (sps.length === 1) spSelect.value = sps[0];
+      }
+      var spVal = spSelect ? spSelect.value : "";
+      var desigVal = (document.getElementById("hrFilterDesig") || {}).value || "";
+      var statusVal = (document.getElementById("hrFilterStatus") || {}).value || "";
+
+      // Update Active/Inactive count pills for current Area + Sales Point + Designation slice
+      var baseSlice = list.filter(function(p) {
+        if (areaVal && p.area !== areaVal) return false;
+        if (spVal && p.salesPoint !== spVal) return false;
+        if (desigVal && p.designation !== desigVal) return false;
+        return true;
+      });
+      var sliceActive = baseSlice.filter(function(p) { return p.status !== "Inactive"; }).length;
+      syncHrStatusPills_(baseSlice.length, sliceActive, baseSlice.length - sliceActive);
+
+      // 2) Area + Sales Point + Designation + Status -> Login / BA IDs
+      var statusSlice = baseSlice.filter(function(p) {
+        return !statusVal || p.status === statusVal;
+      });
+      var loginSelect = document.getElementById("hrFilterLoginId");
+      var prevLogin = loginSelect ? loginSelect.value : "";
+      if (loginSelect && source !== "login") {
+        var loginCounts = {};
+        statusSlice.forEach(function(p) {
+          var lid = p.loginID || "(No ID)";
+          loginCounts[lid] = (loginCounts[lid] || 0) + 1;
+        });
+        var loginIds = Object.keys(loginCounts).sort();
+        loginSelect.innerHTML = '<option value="">All IDs (' + loginIds.length + ')</option>' + loginIds.map(function(lid) {
+          var suffix = loginCounts[lid] > 1 ? (" (" + loginCounts[lid] + " profiles)") : "";
+          return '<option value="' + escapeHtml_(lid) + '">' + escapeHtml_(lid + suffix) + '</option>';
+        }).join("");
+        if (loginIds.indexOf(prevLogin) >= 0) loginSelect.value = prevLogin;
+      }
+      var loginVal = loginSelect ? loginSelect.value : "";
+
+      // 3) Login ID -> Unique Codes (Active first, then sorted by Unique Code)
+      var matching = statusSlice.filter(function(p) {
+        if (!loginVal) return true;
+        return (p.loginID || "(No ID)") === loginVal;
+      }).sort(function(a, b) {
+        if (a.status !== b.status) return a.status === "Active" ? -1 : 1;
+        return String(a.uniqueCode || "").localeCompare(String(b.uniqueCode || ""));
+      });
+
+      var empSelect = document.getElementById("hrFilterEmployee");
+      if (empSelect) {
+        var prevUid = empSelect.value;
+        empSelect.innerHTML = matching.map(function(p) {
+          var label = (p.uniqueCode || p.loginID) + " — " + (p.name || "Unnamed") + (p.status === "Inactive" ? " [Inactive]" : " [Active]");
+          return '<option value="' + escapeHtml_(p.uniqueCode) + '">' + escapeHtml_(label) + '</option>';
+        }).join("");
+        if (matching.some(function(p) { return p.uniqueCode === prevUid; })) empSelect.value = prevUid;
+      }
+      renderSelectedHrProfile_();
+    }
+
+    function selectHrUniqueCode_(uid) {
+      var empSelect = document.getElementById("hrFilterEmployee");
+      if (empSelect) {
+        empSelect.value = uid;
+        renderSelectedHrProfile_();
+      }
+    }
+
+    function renderSelectedHrProfile_() {
+      var list = (adminDataCache && Array.isArray(adminDataCache.hrEmployeeProfiles)) ? adminDataCache.hrEmployeeProfiles : [];
+      var selectedUid = (document.getElementById("hrFilterEmployee") || {}).value || "";
+      var emp = list.find(function(p) { return p.uniqueCode === selectedUid; });
+      var emptyMsg = document.getElementById("hrProfileEmptyMsg");
+      var wrap = document.getElementById("hrProfileDetailsWrap");
+      var multiBar = document.getElementById("hrMultiProfileBar");
+      if (!emp) {
+        if (emptyMsg) emptyMsg.classList.remove("hidden");
+        if (wrap) wrap.classList.add("hidden");
+        if (multiBar) multiBar.classList.add("hidden");
+        renderHrSalesPointLeaders_("");
+        return;
+      }
+      if (emptyMsg) emptyMsg.classList.add("hidden");
+      if (wrap) wrap.classList.remove("hidden");
+
+      // Show multi-profile switcher bar whenever multiple Unique Codes share this Login ID
+      if (multiBar) {
+        var siblings = emp.loginID ? list.filter(function(p) {
+          return String(p.loginID || "").toLowerCase() === String(emp.loginID).toLowerCase();
+        }).sort(function(a, b) {
+          if (a.status !== b.status) return a.status === "Active" ? -1 : 1;
+          return String(a.uniqueCode || "").localeCompare(String(b.uniqueCode || ""));
+        }) : [];
+        if (siblings.length > 1) {
+          multiBar.innerHTML = '<b>' + siblings.length + ' Profiles under ' + escapeHtml_(emp.loginID) + ':</b> '
+            + siblings.map(function(s) {
+              var activeCls = s.uniqueCode === emp.uniqueCode ? " active" : "";
+              var tag = s.status === "Inactive" ? "Inactive" : "Active";
+              return '<button type="button" class="hr-multi-pill' + activeCls + '" onclick="selectHrUniqueCode_(\'' + escapeHtml_(s.uniqueCode).replace(/'/g, "&#39;") + '\')">'
+                + escapeHtml_(s.uniqueCode) + ' · ' + escapeHtml_(s.name || "Unnamed") + ' (' + tag + ')</button>';
+            }).join("");
+          multiBar.classList.remove("hidden");
+        } else {
+          multiBar.classList.add("hidden");
+        }
+      }
+
+      var setText = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val || "—"; };
+      setText("hrValName", emp.name);
+      setText("hrValDob", formatDisplayDateHr_(emp.dateOfBirth));
+      setText("hrValLoginId", emp.loginID);
+      setText("hrValPhone", emp.phoneNumber);
+      setText("hrValNid", emp.nid);
+      setText("hrValPayMethod", emp.paymentMethod);
+      setText("hrValEmail", emp.email);
+      setText("hrValBank", emp.bankNumber);
+      setText("hrValEmergency", emp.emergencyContact);
+      setText("hrValJoinDate", formatDisplayDateHr_(emp.joiningDate));
+      var durationStart = emp.rejoinDate || emp.joiningDate;
+      var durationEnd = emp.status === "Inactive" ? (emp.resignDate || emp.lastWorkingDate) : "";
+      setText("hrValDuration", computeWorkDurationText_(durationStart, durationEnd));
+      setText("hrValSalesPoint", emp.salesPoint);
+      setText("hrValLastWork", emp.lastWorkingDate ? (formatDisplayDateHr_(emp.lastWorkingDate) + (emp.daysSinceLastWork >= 0 ? (" (" + emp.daysSinceLastWork + "d ago)") : "")) : "—");
+      setText("hrValRejoinDate", formatDisplayDateHr_(emp.rejoinDate));
+      setText("hrValAreaDesig", [emp.area, emp.designation].filter(Boolean).join(" · "));
+      setText("hrValAddress", emp.homeAddress);
+      setText("hrValUniqueCodeBadge", "Unique Code: " + (emp.uniqueCode || "—"));
+
+      var photoFrame = document.getElementById("hrValPhotoFrame");
+      if (photoFrame) {
+        if (emp.profilePictureUrl) {
+          var src = getDirectImageUrl(emp.profilePictureUrl);
+          photoFrame.innerHTML = '<img src="' + escapeHtml_(src) + '" alt="Employee photo" onclick="showImageZoom(this)">';
+        } else {
+          photoFrame.innerHTML = '<div class="hr-photo-empty">No Profile Photo</div>';
+        }
+      }
+
+      var statusBadge = document.getElementById("hrProfileStatusBadge");
+      if (statusBadge) {
+        statusBadge.textContent = emp.status === "Inactive" ? "INACTIVE" : "ACTIVE";
+        statusBadge.className = "hr-pill " + (emp.status === "Inactive" ? "inactive" : "active");
+      }
+      var autoNote = document.getElementById("hrAutoResignNote");
+      if (autoNote) autoNote.classList.toggle("hidden", !emp.autoResigned);
+
+      var histBox = document.getElementById("hrRejoinHistoryBox");
+      if (histBox) {
+        if (emp.rejoinHistory) {
+          histBox.innerHTML = '<b>Previous Employment / Rejoin History:</b> ' + escapeHtml_(emp.rejoinHistory);
+          histBox.classList.remove("hidden");
+        } else {
+          histBox.classList.add("hidden");
+        }
+      }
+
+      var canEdit = fieldLeaderHrMode_ ? true : !!getAdminPermissions_().editEmployeeHR;
+      var statusEl = document.getElementById("hrEditStatus");
+      var resignEl = document.getElementById("hrEditResignDate");
+      var remarksEl = document.getElementById("hrEditRemarks");
+      var actionsRow = document.getElementById("hrEditActionsRow");
+      var rejoinBar = document.getElementById("hrRejoinBar");
+      var modeNote = document.getElementById("hrEditModeNote");
+
+      if (statusEl) { statusEl.value = emp.status === "Inactive" ? "Inactive" : "Active"; statusEl.disabled = !canEdit; }
+      if (resignEl) { resignEl.value = emp.resignDate || ""; resignEl.disabled = !canEdit || emp.status !== "Inactive"; }
+      if (remarksEl) { remarksEl.value = emp.resignRemarks || ""; remarksEl.disabled = !canEdit; }
+      if (actionsRow) actionsRow.style.display = canEdit ? "flex" : "none";
+      if (modeNote) modeNote.textContent = canEdit ? (fieldLeaderHrMode_ ? ("Editable (" + fieldLeaderHrScope_.role + " Access)") : "Editable (HR Permission Active)") : "View Only";
+      var saveStatus = document.getElementById("hrSaveStatus");
+      if (saveStatus) { saveStatus.textContent = ""; saveStatus.className = "us-status"; }
+
+      if (rejoinBar) {
+        var showRejoin = canEdit && emp.status === "Inactive";
+        rejoinBar.classList.toggle("hidden", !showRejoin);
+        if (showRejoin) {
+          var todayIso = new Date().toISOString().slice(0, 10);
+          var rjDateEl = document.getElementById("hrRejoinDateInput");
+          var rjLoginEl = document.getElementById("hrRejoinNewLoginInput");
+          if (rjDateEl) rjDateEl.value = todayIso;
+          if (rjLoginEl) rjLoginEl.value = "";
+        }
+      }
+
+      renderHrSalesPointLeaders_(emp.salesPoint || "");
+    }
+
+    function onHrEditStatusChange_() {
+      var statusEl = document.getElementById("hrEditStatus");
+      var resignEl = document.getElementById("hrEditResignDate");
+      if (!statusEl || !resignEl) return;
+      var canEdit = fieldLeaderHrMode_ ? true : !!getAdminPermissions_().editEmployeeHR;
+      var isInactive = statusEl.value === "Inactive";
+      resignEl.disabled = !isInactive || !canEdit;
+      if (!isInactive) resignEl.value = "";
+      else if (!resignEl.value) {
+        var list = (adminDataCache && adminDataCache.hrEmployeeProfiles) || [];
+        var emp = list.find(function(p) { return p.uniqueCode === (document.getElementById("hrFilterEmployee") || {}).value; });
+        resignEl.value = (emp && emp.lastWorkingDate) ? emp.lastWorkingDate : new Date().toISOString().slice(0, 10);
+      }
+    }
+
+    function renderHrSalesPointLeaders_(salesPoint) {
+      var spLabel = document.getElementById("hrLeadersSpLabel");
+      if (spLabel) spLabel.textContent = "Sales Point: " + (salesPoint || "—");
+      var leadersMap = (adminDataCache && adminDataCache.salesPointLeaders) || {};
+      var pair = salesPoint ? (leadersMap[salesPoint.toLowerCase()] || {}) : {};
+      var fillSlot = function(roleKey, photoId, nameId, metaId) {
+        var leader = pair[roleKey];
+        var photoEl = document.getElementById(photoId);
+        var nameEl = document.getElementById(nameId);
+        var metaEl = document.getElementById(metaId);
+        if (!leader) {
+          if (photoEl) photoEl.innerHTML = '<div class="hr-photo-empty">No Photo</div>';
+          if (nameEl) nameEl.textContent = "Not Assigned";
+          if (metaEl) metaEl.textContent = "";
+          return;
+        }
+        if (photoEl) {
+          if (leader.profilePictureUrl) {
+            photoEl.innerHTML = '<img src="' + escapeHtml_(getDirectImageUrl(leader.profilePictureUrl)) + '" alt="' + roleKey.toUpperCase() + ' photo" onclick="showImageZoom(this)">';
+          } else {
+            photoEl.innerHTML = '<div class="hr-photo-empty">No Photo</div>';
+          }
+        }
+        if (nameEl) nameEl.textContent = leader.name || leader.loginID || "—";
+        if (metaEl) metaEl.textContent = [leader.loginID, leader.phoneNumber].filter(Boolean).join(" · ");
+      };
+      fillSlot("sup", "hrSupPhoto", "hrSupName", "hrSupMeta");
+      fillSlot("cac", "hrCacPhoto", "hrCacName", "hrCacMeta");
+    }
+
+    function saveSelectedHrProfile_() {
+      var actorID = fieldLeaderHrMode_ ? currentUserID : (sessionStorage.getItem("adminUserID") || "");
+      var actorToken = fieldLeaderHrMode_ ? currentSessionToken : (sessionStorage.getItem("adminSessionToken") || currentSessionToken || "");
+      var selectedUid = (document.getElementById("hrFilterEmployee") || {}).value || "";
+      var list = (adminDataCache && adminDataCache.hrEmployeeProfiles) || [];
+      var emp = list.find(function(p) { return p.uniqueCode === selectedUid; });
+      if (!emp) return;
+      var statusVal = document.getElementById("hrEditStatus").value;
+      var resignDateVal = document.getElementById("hrEditResignDate").value;
+      var remarksVal = document.getElementById("hrEditRemarks").value.trim();
+      var btn = document.getElementById("hrSaveBtn");
+      var st = document.getElementById("hrSaveStatus");
+      if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
+      if (st) { st.textContent = "Updating Employee Information..."; st.className = "us-status"; }
+
+      google.script.run.withSuccessHandler(function(res) {
+        if (btn) { btn.disabled = false; btn.textContent = "Save HR Status & Remarks"; }
+        if (res && res.success) {
+          emp.status = res.status;
+          emp.resignDate = res.resignDate;
+          emp.resignRemarks = res.resignRemarks;
+          emp.autoResigned = false;
+          initHrProfileView_();
+          if (st) { st.textContent = "Saved successfully!"; st.className = "us-status ok"; }
+        }
+      }).withFailureHandler(function(err) {
+        if (btn) { btn.disabled = false; btn.textContent = "Save HR Status & Remarks"; }
+        if (st) { st.textContent = err && err.message ? err.message : String(err); st.className = "us-status error"; }
+      }).saveEmployeeHrRecord(actorID, actorToken, {
+        uniqueCode: emp.uniqueCode,
+        area: emp.area,
+        salesPoint: emp.salesPoint,
+        status: statusVal,
+        resignDate: resignDateVal,
+        resignRemarks: remarksVal
+      });
+    }
+
+    function rejoinSelectedHrProfile_() {
+      var actorID = fieldLeaderHrMode_ ? currentUserID : (sessionStorage.getItem("adminUserID") || "");
+      var actorToken = fieldLeaderHrMode_ ? currentSessionToken : (sessionStorage.getItem("adminSessionToken") || currentSessionToken || "");
+      var selectedUid = (document.getElementById("hrFilterEmployee") || {}).value || "";
+      var list = (adminDataCache && adminDataCache.hrEmployeeProfiles) || [];
+      var emp = list.find(function(p) { return p.uniqueCode === selectedUid; });
+      if (!emp) return;
+      if (!confirm("Rejoin " + (emp.name || emp.uniqueCode) + "? Previous tenure & resign remarks will be saved in Rejoin History.")) return;
+      var rejoinDateVal = (document.getElementById("hrRejoinDateInput") || {}).value || "";
+      var newLoginVal = ((document.getElementById("hrRejoinNewLoginInput") || {}).value || "").trim();
+      var btn = document.getElementById("hrRejoinBtn");
+      var st = document.getElementById("hrSaveStatus");
+      if (btn) { btn.disabled = true; btn.textContent = "Processing..."; }
+      if (st) { st.textContent = "Recording Rejoin & archiving previous history..."; st.className = "us-status"; }
+
+      google.script.run.withSuccessHandler(function(res) {
+        if (btn) { btn.disabled = false; btn.textContent = "Rejoin Employee"; }
+        if (res && res.success) {
+          emp.status = "Active";
+          emp.resignDate = "";
+          emp.resignRemarks = "";
+          emp.rejoinDate = res.rejoinDate;
+          emp.rejoinHistory = res.rejoinHistory;
+          emp.loginID = res.loginID || emp.loginID;
+          emp.autoResigned = false;
+          initHrProfileView_();
+          if (st) { st.textContent = "Employee rejoined & marked Active!"; st.className = "us-status ok"; }
+        }
+      }).withFailureHandler(function(err) {
+        if (btn) { btn.disabled = false; btn.textContent = "Rejoin Employee"; }
+        if (st) { st.textContent = err && err.message ? err.message : String(err); st.className = "us-status error"; }
+      }).rejoinEmployeeHrRecord(actorID, actorToken, {
+        uniqueCode: emp.uniqueCode,
+        area: emp.area,
+        salesPoint: emp.salesPoint,
+        rejoinDate: rejoinDateVal,
+        newLoginID: newLoginVal
+      });
     }
 
     function loadAdminData(adminUserID) {
