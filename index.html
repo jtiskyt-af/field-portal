@@ -1723,7 +1723,11 @@
     body[data-theme="white"] .hr-status-search-row input,
     body[data-theme="white"] .hr-status-search-row select { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
     .hr-status-table-wrap {
-      overflow: auto; max-height: 430px; border: 1px solid var(--theme-border, rgba(255,255,255,.16)); border-radius: 8px;
+      overflow: auto; max-height: calc(100vh - 240px); min-height: 460px; border: 1px solid var(--theme-border, rgba(255,255,255,.16)); border-radius: 8px;
+    }
+    .portal-table-scroll {
+      overflow: auto; max-height: calc(100vh - 210px); min-height: 480px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.12)); border-radius: 8px;
     }
     .hr-status-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .hr-status-table th {
@@ -2220,7 +2224,7 @@
         </div>
       </div>
 
-      <div style="overflow-x: auto; max-height: 450px;">
+      <div class="portal-table-scroll">
         <table id="summaryTable">
           <thead id="summaryTableHeader"></thead>
           <tbody id="summaryTableBody"></tbody>
@@ -2277,7 +2281,7 @@
       <div style="margin:10px 0;">
         <input type="text" id="activeEmployeeSearch" onkeyup="filterAdminTableData()" placeholder="Search employee data..." style="max-width:400px;">
       </div>
-      <div style="overflow-x:auto;max-height:450px;">
+      <div class="portal-table-scroll">
         <table id="activeEmployeeTable">
           <thead id="activeEmployeeTableHeader"><tr><th>Profile Picture</th><th>Login ID</th><th>Unique Code</th><th>Name</th><th>Phone Number</th><th>Bank/Bkash Number</th><th>Payment Method</th><th>Joining Date</th><th>NID / BC</th><th>Emergency Contact</th><th>Campaign Name</th><th>Last Login</th></tr></thead>
           <tbody id="activeEmployeeTableBody"></tbody>
@@ -6308,6 +6312,27 @@
       modal.setAttribute("aria-hidden", "true");
     }
 
+    function formatSupSummaryDate_(raw) {
+      var s = String(raw || "").trim();
+      if (!s) return "";
+      var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) {
+        var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        var mi = parseInt(m[2], 10) - 1;
+        return m[3] + "-" + (months[mi] || m[2]) + "-" + m[1].slice(-2);
+      }
+      return s;
+    }
+
+    function cleanSupCacTypeLabel_(raw) {
+      var parts = String(raw || "").trim().split(/\s+/).filter(Boolean);
+      var out = [];
+      parts.forEach(function(w) {
+        if (!out.length || out[out.length - 1].toLowerCase() !== w.toLowerCase()) out.push(w);
+      });
+      return out.join(" ");
+    }
+
     function renderSupCacDateSummaryTable_() {
       var tbody = document.getElementById("supCacDateSummaryTableBody");
       var totalEl = document.getElementById("supCacSummaryTotalVisits");
@@ -6318,7 +6343,8 @@
       var rows = (supCacDateSummaryRows_ || []).filter(function(r) {
         if (desig && String(r.designation || "").toUpperCase() !== desig) return false;
         if (!q) return true;
-        var hay = [r.dateDisplay, r.dateIso, r.region, r.area, r.territory, r.salesPoint, r.supCode, r.supCacType, r.designation, r.name].join(" ").toLowerCase();
+        var dFmt = formatSupSummaryDate_(r.date || r.dateDisplay || r.dateIso);
+        var hay = [dFmt, r.date, r.dateDisplay, r.dateIso, r.region, r.area, r.territory, r.salesPoint, r.supCode, r.supCacType, r.designation, r.name].join(" ").toLowerCase();
         return hay.indexOf(q) >= 0;
       });
       supCacDateSummaryFiltered_ = rows.slice();
@@ -6330,14 +6356,16 @@
         return;
       }
       tbody.innerHTML = rows.map(function(r) {
+        var dText = formatSupSummaryDate_(r.date || r.dateDisplay || r.dateIso) || "—";
+        var typeText = cleanSupCacTypeLabel_(r.supCacType) || "—";
         return '<tr>'
-          + '<td>' + escapeHtml_(r.dateDisplay || r.dateIso || "—") + '</td>'
+          + '<td>' + escapeHtml_(dText) + '</td>'
           + '<td>' + escapeHtml_(r.region || "—") + '</td>'
           + '<td>' + escapeHtml_(r.area || "—") + '</td>'
           + '<td>' + escapeHtml_(r.territory || "—") + '</td>'
           + '<td>' + escapeHtml_(r.salesPoint || "—") + '</td>'
           + '<td><b>' + escapeHtml_(r.supCode || "—") + '</b></td>'
-          + '<td>' + escapeHtml_(r.supCacType || "—") + '</td>'
+          + '<td>' + escapeHtml_(typeText) + '</td>'
           + '<td>' + escapeHtml_(r.designation || "—") + '</td>'
           + '<td class="num">' + escapeHtml_(String(Number(r.visitCount) || 0)) + '</td>'
           + '</tr>';
@@ -6356,14 +6384,16 @@
       var esc = function(v) { return escapeHtml_(v == null ? "" : String(v)); };
       var bodyHtml = rows.map(function(r, idx) {
         var bg = idx % 2 === 0 ? "#ffffff" : "#fff7ed";
+        var dText = formatSupSummaryDate_(r.date || r.dateDisplay || r.dateIso);
+        var typeText = cleanSupCacTypeLabel_(r.supCacType);
         return '<tr style="background:' + bg + ';">'
-          + '<td>' + esc(r.dateDisplay || r.dateIso) + '</td>'
+          + '<td style="mso-number-format:\'\\@\';">' + esc(dText) + '</td>'
           + '<td>' + esc(r.region) + '</td>'
           + '<td>' + esc(r.area) + '</td>'
           + '<td>' + esc(r.territory) + '</td>'
           + '<td>' + esc(r.salesPoint) + '</td>'
           + '<td style="font-weight:bold;mso-number-format:\'\\@\';">' + esc(r.supCode) + '</td>'
-          + '<td>' + esc(r.supCacType) + '</td>'
+          + '<td>' + esc(typeText) + '</td>'
           + '<td>' + esc(r.designation) + '</td>'
           + '<td style="text-align:right;font-weight:bold;">' + esc(Number(r.visitCount) || 0) + '</td>'
           + '</tr>';
