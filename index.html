@@ -1958,6 +1958,17 @@
     #adminSection .metric-card > small .mc-ico svg {
       width: 16px !important; height: 16px !important;
     }
+
+    /* Center Login Portal vertically & horizontally in the middle of the screen */
+    #loginSection:not(.hidden) {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(440px, calc(100vw - 28px));
+      margin: 0 !important;
+      z-index: 50;
+    }
   </style>
 </head>
 <body>
@@ -1968,10 +1979,10 @@
     <h2>Login Portal</h2>
     <div id="loginError" class="error"></div>
     <label>User ID:</label>
-    <input type="text" id="userID" placeholder="ID লিখুন">
+    <input type="text" id="userID" placeholder="ID লিখুন" onkeydown="if(event.key==='Enter'){event.preventDefault();login();}">
     
     <label>Password:</label>
-    <input type="password" id="userPass" placeholder="Password লিখুন">
+    <input type="password" id="userPass" placeholder="Password লিখুন" onkeydown="if(event.key==='Enter'){event.preventDefault();login();}">
     
     <div style="margin: 5px 0 15px 0; font-size: 14px; display: flex; align-items: center;">
       <input type="checkbox" id="showPass" onclick="togglePassword()" style="width: auto; margin-right: 8px; cursor: pointer;">
