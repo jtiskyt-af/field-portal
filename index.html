@@ -1272,13 +1272,68 @@
       display: inline-grid; place-items: center; font-weight: 800; font-size: 12px;
       border: 1px solid var(--theme-border, rgba(255,255,255,.22)); cursor: zoom-in;
     }
-    .hrx-eye-btn {
+    body[data-theme] #adminSection button.hrx-eye-btn,
+    #adminSection button.hrx-eye-btn {
       width: 34px !important; height: 34px !important; padding: 0 !important; margin: 0 !important;
-      border-radius: 8px !important; border: 1px solid var(--theme-border, rgba(255,255,255,.18)) !important;
-      background: rgba(255,255,255,.06) !important; color: inherit !important;
-      display: inline-grid; place-items: center; cursor: pointer; font-size: 15px;
+      border-radius: 8px !important; border: 1px solid var(--theme-border, rgba(255,255,255,.16)) !important;
+      background: transparent !important; background-image: none !important; box-shadow: none !important;
+      color: rgba(232,243,241,0.78) !important;
+      display: inline-grid; place-items: center; cursor: pointer; transition: .15s ease;
     }
-    .hrx-eye-btn:hover { border-color: var(--theme-accent, #10d3a1) !important; color: var(--theme-accent, #10d3a1) !important; }
+    body[data-theme="white"] #adminSection button.hrx-eye-btn { color: #475569 !important; border-color: #cbd5e1 !important; }
+    body[data-theme] #adminSection button.hrx-eye-btn:hover,
+    #adminSection button.hrx-eye-btn:hover {
+      border-color: var(--theme-accent, #10d3a1) !important;
+      color: var(--theme-accent, #10d3a1) !important;
+      background: rgba(16, 211, 161, 0.12) !important;
+    }
+    body[data-theme] #adminSection button.hrx-excel-btn,
+    #adminSection button.hrx-excel-btn {
+      width: auto !important; margin: 0 !important; padding: 7px 13px !important;
+      border-radius: 8px !important; font-size: 12.5px !important; font-weight: 700 !important;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
+      background: rgba(16, 211, 161, 0.16) !important; background-image: none !important; box-shadow: none !important;
+      color: var(--theme-accent, #10d3a1) !important;
+      border: 1px solid rgba(16, 211, 161, 0.45) !important;
+    }
+    body[data-theme] #adminSection button.hrx-excel-btn:hover,
+    #adminSection button.hrx-excel-btn:hover {
+      background: var(--theme-accent, #10d3a1) !important; color: #051316 !important;
+    }
+
+    /* Employee Status Summary Cards (Metric Dual-Color + Period Movement) */
+    .hr-stat-grid-top {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px;
+    }
+    .hr-stat-grid-bottom {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;
+    }
+    @media (max-width: 1100px) {
+      .hr-stat-grid-top { grid-template-columns: repeat(2, 1fr); }
+      .hr-stat-grid-bottom { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .hr-stat-grid-top, .hr-stat-grid-bottom { grid-template-columns: 1fr 1fr; }
+    }
+    .hr-kpi-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)), #102b36;
+      border: 1px solid var(--theme-border, rgba(45,212,191,.24));
+      border-left: 3px solid var(--theme-accent, #10d3a1);
+      border-radius: 10px; padding: 11px 14px; cursor: pointer; transition: transform .12s ease, border-color .15s ease;
+    }
+    .hr-kpi-card.alt { border-left-color: #38bdf8; }
+    .hr-kpi-card.warn { border-left-color: #fbbf24; }
+    .hr-kpi-card.danger { border-left-color: #f87171; }
+    .hr-kpi-card:hover { transform: translateY(-2px); border-color: var(--theme-accent, #10d3a1); }
+    body[data-theme="white"] .hr-kpi-card { background: #ffffff; border-color: #cbd5e1; border-left-width: 3px; }
+    .hr-kpi-lbl { font-size: 11.5px; font-weight: 700; opacity: .82; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .hr-kpi-val { font-size: 23px; font-weight: 800; line-height: 1.15; letter-spacing: .2px; }
+    .hr-kpi-val .mint { color: var(--theme-accent, #10d3a1); }
+    .hr-kpi-val .sky { color: #60a5fa; }
+    .hr-kpi-val .red { color: #f87171; }
+    .hr-kpi-val .amber { color: #fbbf24; }
+    .hr-kpi-val .sep { opacity: .5; margin: 0 4px; font-weight: 600; }
+    .hr-kpi-sub { font-size: 11px; opacity: .76; margin-top: 4px; }
     .hrx-profile-topbar {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
       margin-bottom: 14px;
@@ -1710,6 +1765,7 @@
         <button type="button" data-report="sales_point_wise" onclick="switchAdminDashboard_('sales_point_wise')">Sales Point-wise</button>
         <button type="button" data-report="SUP_CAC" onclick="switchAdminDashboard_('SUP_CAC')">SUP / CAC</button>
         <button type="button" data-report="active_employees" onclick="switchAdminDashboard_('active_employees')">Active Employees</button>
+        <button type="button" data-report="employee_profile" onclick="switchAdminDashboard_('employee_profile')">Employee Profile</button>
       </nav>
     </div>
     <div class="admin-header-line">
@@ -1733,6 +1789,7 @@
             <option value="sales_point_wise">Sales Point-wise Data</option>
             <option value="SUP_CAC">SUP / CAC Visit Reports</option>
             <option value="active_employees">Active Employee Data</option>
+            <option value="employee_profile">Employee Profile</option>
           </select>
         </div>
         <div id="campaignFilterControl">
@@ -1987,11 +2044,11 @@
         </div>
         <button type="button" class="glass-filter-btn" style="width:auto;margin:0;padding:7px 14px;font-weight:700;" onclick="closeFieldLeaderHrView_()">&larr; Back to Visit Form</button>
       </div>
-      <div class="emp-subtabs">
+      <div class="emp-subtabs" id="empSubtabsBar">
         <div class="emp-subtab-group" id="empSubtabBtnGroup">
           <button type="button" id="empSubtabListBtn" class="emp-subtab-btn active" onclick="switchActiveEmployeeSubtab_('list')">Active Employee List &amp; Attrition</button>
-          <button type="button" id="empSubtabHrBtn" class="emp-subtab-btn" onclick="switchActiveEmployeeSubtab_('hr')">HR Profile</button>
           <button type="button" id="empSubtabStatusBtn" class="emp-subtab-btn" onclick="switchActiveEmployeeSubtab_('status')">Employee Status</button>
+          <button type="button" id="empSubtabHrBtn" class="emp-subtab-btn hidden" onclick="switchActiveEmployeeSubtab_('hr')">Employee Profile</button>
         </div>
         <div class="hr-summary-pills" id="hrSummaryPills">
           <span class="hr-pill clickable selected-filter" id="hrPillAll" onclick="quickFilterHrStatus_('')">All: <b id="hrTotalAllPill">0</b></span>
@@ -2027,7 +2084,6 @@
       </div>
       <div style="margin:10px 0;">
         <input type="text" id="activeEmployeeSearch" onkeyup="filterAdminTableData()" placeholder="Search employee data..." style="max-width:400px;">
-        <button id="activeEmployeeExcelBtn" type="button" onclick="downloadActiveEmployeeExcel()" style="width:auto;padding:8px 14px;margin:0 0 0 8px;">Employee List Excel Download</button>
       </div>
       <div style="overflow-x:auto;max-height:450px;">
         <table id="activeEmployeeTable">
@@ -2037,40 +2093,103 @@
       </div>
       </div><!-- /activeEmployeeListPane -->
 
-      <!-- 3rd Sub-tab: HRX-style Employee Status Directory + Employee Profile View -->
+      <!-- 2nd Sub-tab: HRX-style Employee Status Summary Cards + Directory + Profile View -->
       <div id="employeeStatusPane" class="hidden">
-        <!-- View A: Employee Directory List (Search bar right next to Total Employees in header) -->
+        <!-- Executive HR Summary Cards (Workforce Dual-Color + Period Movement) -->
+        <div id="hrStatusSummaryCards">
+          <div class="hr-stat-grid-top">
+            <div class="hr-kpi-card" onclick="quickFilterHrStatus_('')" title="Click to show all employees">
+              <div class="hr-kpi-lbl"><span>Total Employees</span><span id="kpiTotalAllBadge" style="opacity:.7;">0</span></div>
+              <div class="hr-kpi-val"><span class="mint" id="kpiTotalActive">0</span><span class="sep">-</span><span class="sky" id="kpiTotalInactive">0</span></div>
+              <div class="hr-kpi-sub">Active - Inactive</div>
+            </div>
+            <div class="hr-kpi-card alt" onclick="quickFilterStatusSearch_('BA')" title="Click to filter BA">
+              <div class="hr-kpi-lbl"><span>BA</span><span id="kpiBaTotalBadge" style="opacity:.7;">0</span></div>
+              <div class="hr-kpi-val"><span class="mint" id="kpiBaActive">0</span><span class="sep">-</span><span class="sky" id="kpiBaInactive">0</span></div>
+              <div class="hr-kpi-sub">Active BA - Inactive BA</div>
+            </div>
+            <div class="hr-kpi-card" onclick="quickFilterStatusSearch_('SUP')" title="Click to filter SUP">
+              <div class="hr-kpi-lbl"><span>SUP</span><span id="kpiSupTotalBadge" style="opacity:.7;">0</span></div>
+              <div class="hr-kpi-val"><span class="mint" id="kpiSupActive">0</span><span class="sep">-</span><span class="sky" id="kpiSupInactive">0</span></div>
+              <div class="hr-kpi-sub">Active SUP - Inactive SUP</div>
+            </div>
+            <div class="hr-kpi-card alt" onclick="quickFilterStatusSearch_('CAC')" title="Click to filter CAC">
+              <div class="hr-kpi-lbl"><span>CAC</span><span id="kpiCacTotalBadge" style="opacity:.7;">0</span></div>
+              <div class="hr-kpi-val"><span class="mint" id="kpiCacActive">0</span><span class="sep">-</span><span class="sky" id="kpiCacInactive">0</span></div>
+              <div class="hr-kpi-sub">Active CAC - Inactive CAC</div>
+            </div>
+          </div>
+          <div class="hr-stat-grid-bottom">
+            <div class="hr-kpi-card" onclick="quickFilterStatusPreset_('new_join')" title="Show New Joiners in this period">
+              <div class="hr-kpi-lbl"><span>New Joiners</span><span id="kpiPeriodTag1" style="opacity:.7;">Period</span></div>
+              <div class="hr-kpi-val"><span class="mint" id="kpiNewJoiners">0</span></div>
+              <div class="hr-kpi-sub" id="kpiNewJoinersSub">BA 0 · SUP 0 · CAC 0</div>
+            </div>
+            <div class="hr-kpi-card danger" onclick="quickFilterStatusPreset_('resigned')" title="Show Resigned / Left in this period">
+              <div class="hr-kpi-lbl"><span>Resigned / Left</span><span id="kpiPeriodTag2" style="opacity:.7;">Period</span></div>
+              <div class="hr-kpi-val"><span class="red" id="kpiResignedPeriod">0</span></div>
+              <div class="hr-kpi-sub" id="kpiResignedSub">Auto 0 · Manual 0</div>
+            </div>
+            <div class="hr-kpi-card alt" onclick="quickFilterStatusPreset_('rejoined')" title="Show Rejoined employees in this period">
+              <div class="hr-kpi-lbl"><span>Rejoined</span><span id="kpiPeriodTag3" style="opacity:.7;">Period</span></div>
+              <div class="hr-kpi-val"><span class="sky" id="kpiRejoinedPeriod">0</span></div>
+              <div class="hr-kpi-sub">Returned to Active</div>
+            </div>
+            <div class="hr-kpi-card warn" onclick="quickFilterStatusPreset_('at_risk')" title="Active employees with 3–4 days no work">
+              <div class="hr-kpi-lbl"><span>At-Risk (3–4d)</span><span style="color:#fbbf24;">Alert</span></div>
+              <div class="hr-kpi-val"><span class="amber" id="kpiAtRisk">0</span></div>
+              <div class="hr-kpi-sub">Near 5-day auto-resign</div>
+            </div>
+            <div class="hr-kpi-card" onclick="quickFilterStatusPreset_('')" title="Reset card filters">
+              <div class="hr-kpi-lbl"><span>Retention Rate</span><span style="opacity:.7;">Overall</span></div>
+              <div class="hr-kpi-val"><span class="mint" id="kpiRetentionRate">0%</span></div>
+              <div class="hr-kpi-sub" id="kpiRetentionSub">0 Active / 0 Total</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View A: Employee Directory List (Search bar + Export Excel right next to Total Employees in header) -->
         <div class="hr-card" id="hrStatusPanelCard">
           <div class="hr-card-head">
             <div>
               <h3>Employee Status</h3>
-              <small style="opacity:.75;">Click the eye icon (&#128065;) to view Employee Profile, toggle Active/Inactive status, edit details, or manage resignation.</small>
+              <small style="opacity:.75;">Click the eye icon to view Employee Profile, toggle Active/Inactive status, edit details, or manage resignation.</small>
             </div>
             <div class="hrx-head-tools">
               <span class="hrx-count-badge" id="hrStatusTableCount">0 Employees</span>
-              <input type="text" id="hrStatusSearchInput" class="hrx-head-search" oninput="renderHrStatusTable_()" placeholder="Search Name, Unique Code, Mobile, Bank, NID...">
-              <select id="hrStatusQuickFilter" class="hrx-head-select" onchange="renderHrStatusTable_()">
+              <input type="text" id="hrStatusSearchInput" class="hrx-head-search" oninput="hrStatusCardPreset_=''; renderHrStatusTable_();" placeholder="Search Name, Unique ID, Login ID, Mobile, Bank, NID...">
+              <select id="hrStatusQuickFilter" class="hrx-head-select" onchange="hrStatusCardPreset_=''; renderHrStatusTable_();">
                 <option value="">All Status</option>
                 <option value="Active">Active Only</option>
                 <option value="Inactive">Inactive Only</option>
               </select>
+              <button id="activeEmployeeExcelBtn" type="button" class="hrx-excel-btn" onclick="downloadEmployeeStatusExcel_()">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Export Excel</span>
+              </button>
             </div>
           </div>
-          <div class="hr-status-table-wrap" style="max-height:520px;">
+          <div class="hr-status-table-wrap" style="max-height:500px;">
             <table class="hr-status-table" id="hrStatusTable">
               <thead>
                 <tr>
-                  <th>ID (Unique Code)</th>
-                  <th>Employee</th>
-                  <th>Designation</th>
-                  <th>Sales Point / Area</th>
+                  <th>Login ID</th>
+                  <th>Unique ID</th>
+                  <th>Name</th>
                   <th>Mobile</th>
+                  <th>Email</th>
+                  <th>DOB</th>
+                  <th>NID</th>
+                  <th>Address</th>
+                  <th>Emergency Contact</th>
+                  <th>Payment Method</th>
+                  <th>Bank / Bkash</th>
                   <th>Status</th>
-                  <th style="text-align:center;">Actions</th>
+                  <th style="text-align:center;">Action</th>
                 </tr>
               </thead>
               <tbody id="hrStatusTableBody">
-                <tr><td colspan="7" style="text-align:center;opacity:.7;padding:18px;">No employees loaded.</td></tr>
+                <tr><td colspan="13" style="text-align:center;opacity:.7;padding:18px;">No employees loaded.</td></tr>
               </tbody>
             </table>
           </div>
@@ -2305,7 +2424,7 @@
             <div class="hr-card">
               <div class="hr-card-head">
                 <div>
-                  <h3>HR Profile</h3>
+                  <h3>Employee Profile</h3>
                   <small style="opacity:.75;">Auto-Inactive: Last Working Date 5+ days ago sets Inactive &amp; Resign Date.</small>
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -3624,7 +3743,8 @@
         daily_activities: !!perms.tabDailyActivities,
         sales_point_wise: !!perms.tabSalesPointWise,
         SUP_CAC: !!perms.tabSupCac,
-        active_employees: !!perms.tabActiveEmployees
+        active_employees: !!perms.tabActiveEmployees,
+        employee_profile: !!perms.tabActiveEmployees
       };
       var allowedTabs = Object.keys(tabPermMap).filter(function(k) { return tabPermMap[k]; });
       document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(btn) {
@@ -4059,8 +4179,12 @@
           if (el) el.classList.add("hidden");
         });
         document.getElementById("activeEmployeeSection").classList.remove("hidden");
+        var subBar = document.getElementById("empSubtabsBar");
+        if (subBar) subBar.classList.remove("hidden");
         var listBtnEl = document.getElementById("empSubtabListBtn");
         if (listBtnEl) listBtnEl.style.display = "none";
+        var hrBtnEl = document.getElementById("empSubtabHrBtn");
+        if (hrBtnEl) hrBtnEl.classList.remove("hidden");
         var subGroup = document.getElementById("empSubtabBtnGroup");
         if (subGroup) subGroup.style.display = "flex";
         var banner = document.getElementById("fieldLeaderHrBanner");
@@ -4091,6 +4215,8 @@
       });
       var listBtnEl = document.getElementById("empSubtabListBtn");
       if (listBtnEl) listBtnEl.style.display = "";
+      var hrBtnEl = document.getElementById("empSubtabHrBtn");
+      if (hrBtnEl) hrBtnEl.classList.add("hidden");
       var banner = document.getElementById("fieldLeaderHrBanner");
       if (banner) banner.classList.add("hidden");
       var subGroup = document.getElementById("empSubtabBtnGroup");
@@ -4605,20 +4731,131 @@
       });
     }
 
+    var hrStatusCardPreset_ = "";
+    var hrStatusFilteredRows_ = [];
+
+    function quickFilterStatusSearch_(kw) {
+      hrStatusCardPreset_ = "";
+      var inp = document.getElementById("hrStatusSearchInput");
+      if (inp) inp.value = (inp.value.trim().toLowerCase() === String(kw).toLowerCase()) ? "" : kw;
+      renderHrStatusTable_();
+    }
+
+    function quickFilterStatusPreset_(preset) {
+      hrStatusCardPreset_ = (hrStatusCardPreset_ === preset) ? "" : preset;
+      var inp = document.getElementById("hrStatusSearchInput");
+      var sel = document.getElementById("hrStatusQuickFilter");
+      if (inp) inp.value = "";
+      if (sel) sel.value = "";
+      renderHrStatusTable_();
+    }
+
+    function getSelectedHrPeriodRange_() {
+      var yearSel = document.getElementById("activeEmployeeYear");
+      var perSel = document.getElementById("activeEmployeePeriod");
+      var now = new Date();
+      var y = yearSel && yearSel.value ? parseInt(yearSel.value, 10) : now.getFullYear();
+      var pRaw = perSel ? perSel.value : "ALL";
+      var pIdx = (pRaw && pRaw !== "ALL") ? parseInt(pRaw, 10) : (now.getDate() < 15 ? (now.getMonth() === 0 ? 11 : now.getMonth() - 1) : now.getMonth());
+      if (pRaw === "ALL" && now.getDate() < 15 && now.getMonth() === 0) y = now.getFullYear() - 1;
+      var start = new Date(y, pIdx, 15);
+      var end = new Date(y, pIdx + 1, 14);
+      var fmt = function(d) {
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      };
+      var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      return {
+        startIso: fmt(start),
+        endIso: fmt(end),
+        label: "15-" + months[start.getMonth()] + " – 14-" + months[end.getMonth()]
+      };
+    }
+
+    function renderHrStatusSummaryCards_(list) {
+      var setT = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = String(val); };
+      var range = getSelectedHrPeriodRange_();
+      var total = list.length;
+      var active = 0, inactive = 0;
+      var byRole = { BA: { a: 0, i: 0 }, SUP: { a: 0, i: 0 }, CAC: { a: 0, i: 0 } };
+      var newJoin = { total: 0, BA: 0, SUP: 0, CAC: 0 };
+      var resigned = { total: 0, auto: 0, manual: 0 };
+      var rejoined = 0;
+      var atRisk = 0;
+
+      list.forEach(function(p) {
+        var isAct = p.status !== "Inactive";
+        var d = String(p.designation || "").toUpperCase();
+        if (isAct) active++; else inactive++;
+        if (byRole[d]) { if (isAct) byRole[d].a++; else byRole[d].i++; }
+        if (p.joiningDate && p.joiningDate >= range.startIso && p.joiningDate <= range.endIso) {
+          newJoin.total++;
+          if (newJoin[d] !== undefined) newJoin[d]++;
+        }
+        if (!isAct && p.resignDate && p.resignDate >= range.startIso && p.resignDate <= range.endIso) {
+          resigned.total++;
+          if (p.autoResigned) resigned.auto++; else resigned.manual++;
+        }
+        if (p.rejoinDate && p.rejoinDate >= range.startIso && p.rejoinDate <= range.endIso) {
+          rejoined++;
+        }
+        if (isAct && p.daysSinceLastWork >= 3 && p.daysSinceLastWork < 5) {
+          atRisk++;
+        }
+      });
+
+      setT("kpiTotalAllBadge", "Total: " + total);
+      setT("kpiTotalActive", active);
+      setT("kpiTotalInactive", inactive);
+      setT("kpiBaTotalBadge", "Total: " + (byRole.BA.a + byRole.BA.i));
+      setT("kpiBaActive", byRole.BA.a);
+      setT("kpiBaInactive", byRole.BA.i);
+      setT("kpiSupTotalBadge", "Total: " + (byRole.SUP.a + byRole.SUP.i));
+      setT("kpiSupActive", byRole.SUP.a);
+      setT("kpiSupInactive", byRole.SUP.i);
+      setT("kpiCacTotalBadge", "Total: " + (byRole.CAC.a + byRole.CAC.i));
+      setT("kpiCacActive", byRole.CAC.a);
+      setT("kpiCacInactive", byRole.CAC.i);
+
+      setT("kpiPeriodTag1", range.label);
+      setT("kpiPeriodTag2", range.label);
+      setT("kpiPeriodTag3", range.label);
+      setT("kpiNewJoiners", newJoin.total);
+      setT("kpiNewJoinersSub", "BA " + newJoin.BA + " · SUP " + newJoin.SUP + " · CAC " + newJoin.CAC);
+      setT("kpiResignedPeriod", resigned.total);
+      setT("kpiResignedSub", "Auto " + resigned.auto + " · Manual " + resigned.manual);
+      setT("kpiRejoinedPeriod", rejoined);
+      setT("kpiAtRisk", atRisk);
+      var retPct = total ? ((active / total) * 100).toFixed(1) : "0.0";
+      setT("kpiRetentionRate", retPct + "%");
+      setT("kpiRetentionSub", active + " Active / " + total + " Total");
+    }
+
     function renderHrStatusTable_() {
       var tbody = document.getElementById("hrStatusTableBody");
       var countEl = document.getElementById("hrStatusTableCount");
       if (!tbody) return;
       var list = (adminDataCache && Array.isArray(adminDataCache.hrEmployeeProfiles)) ? adminDataCache.hrEmployeeProfiles : [];
+      renderHrStatusSummaryCards_(list);
+      var range = getSelectedHrPeriodRange_();
       var q = String((document.getElementById("hrStatusSearchInput") || {}).value || "").trim().toLowerCase();
       var quickStatus = String((document.getElementById("hrStatusQuickFilter") || {}).value || "");
 
       var rows = list.filter(function(p) {
         if (quickStatus && p.status !== quickStatus) return false;
+        if (hrStatusCardPreset_ === "new_join") {
+          if (!(p.joiningDate && p.joiningDate >= range.startIso && p.joiningDate <= range.endIso)) return false;
+        } else if (hrStatusCardPreset_ === "resigned") {
+          if (!(p.status === "Inactive" && p.resignDate && p.resignDate >= range.startIso && p.resignDate <= range.endIso)) return false;
+        } else if (hrStatusCardPreset_ === "rejoined") {
+          if (!(p.rejoinDate && p.rejoinDate >= range.startIso && p.rejoinDate <= range.endIso)) return false;
+        } else if (hrStatusCardPreset_ === "at_risk") {
+          if (!(p.status !== "Inactive" && p.daysSinceLastWork >= 3 && p.daysSinceLastWork < 5)) return false;
+        }
         if (!q) return true;
         var hay = [
-          p.name, p.uniqueCode, p.loginID, p.phoneNumber, p.bankNumber, p.nid,
-          p.status, p.salesPoint, p.area, p.designation, p.resignRemarks, p.resignDate, p.email
+          p.name, p.uniqueCode, p.loginID, p.phoneNumber, p.bankNumber, p.nid, p.paymentMethod,
+          p.homeAddress, p.emergencyContact, p.dateOfBirth, p.status, p.salesPoint, p.area,
+          p.designation, p.resignRemarks, p.resignDate, p.email
         ].join(" ").toLowerCase();
         return hay.indexOf(q) >= 0;
       }).sort(function(a, b) {
@@ -4626,11 +4863,13 @@
         return String(a.name || a.uniqueCode || "").localeCompare(String(b.name || b.uniqueCode || ""));
       });
 
+      hrStatusFilteredRows_ = rows.slice();
       if (countEl) countEl.textContent = rows.length + " Employee" + (rows.length === 1 ? "" : "s");
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;opacity:.7;padding:18px;">No matching employees found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;opacity:.7;padding:18px;">No matching employees found.</td></tr>';
         return;
       }
+      var eyeSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
       tbody.innerHTML = rows.map(function(p) {
         var uidEsc = escapeHtml_(p.uniqueCode).replace(/'/g, "&#39;");
         var pill = p.status === "Inactive"
@@ -4639,17 +4878,93 @@
         var avHtml = p.profilePictureUrl
           ? '<img class="hrx-av-circle" src="' + escapeHtml_(getDirectImageUrl(p.profilePictureUrl)) + '" alt="" onclick="event.stopPropagation();showImageZoom(this)">'
           : '<span class="hrx-av-circle">' + escapeHtml_(hrxInitials_(p.name)) + '</span>';
-        var subMeta = [p.loginID, p.email].filter(Boolean).join(" · ");
         return '<tr onclick="openHrxProfileView_(\'' + uidEsc + '\')">'
+          + '<td>' + escapeHtml_(p.loginID || "—") + '</td>'
           + '<td><b>' + escapeHtml_(p.uniqueCode || "—") + '</b></td>'
-          + '<td><div class="hrx-emp-cell">' + avHtml + '<div><b>' + escapeHtml_(p.name || "—") + '</b><div style="font-size:11.5px;opacity:.72;">' + escapeHtml_(subMeta || "—") + '</div></div></div></td>'
-          + '<td>' + escapeHtml_(p.designation || "—") + '</td>'
-          + '<td>' + escapeHtml_(p.salesPoint || "—") + (p.area ? (' <span style="opacity:.7;font-size:11.5px;">(' + escapeHtml_(p.area) + ')</span>') : '') + '</td>'
+          + '<td><div class="hrx-emp-cell">' + avHtml + '<div><b>' + escapeHtml_(p.name || "—") + '</b><div style="font-size:11px;opacity:.7;">' + escapeHtml_([p.designation, p.salesPoint].filter(Boolean).join(" · ") || "—") + '</div></div></div></td>'
           + '<td>' + escapeHtml_(p.phoneNumber || "—") + '</td>'
+          + '<td>' + escapeHtml_(p.email || "—") + '</td>'
+          + '<td>' + escapeHtml_(formatDisplayDateHr_(p.dateOfBirth)) + '</td>'
+          + '<td>' + escapeHtml_(p.nid || "—") + '</td>'
+          + '<td style="max-width:190px;overflow:hidden;text-overflow:ellipsis;" title="' + escapeHtml_(p.homeAddress || "") + '">' + escapeHtml_(p.homeAddress || "—") + '</td>'
+          + '<td>' + escapeHtml_(p.emergencyContact || "—") + '</td>'
+          + '<td>' + escapeHtml_(p.paymentMethod || "—") + '</td>'
+          + '<td>' + escapeHtml_(p.bankNumber || "—") + '</td>'
           + '<td>' + pill + '</td>'
-          + '<td style="text-align:center;"><button type="button" class="hrx-eye-btn" title="View Employee Profile" onclick="event.stopPropagation();openHrxProfileView_(\'' + uidEsc + '\')">&#128065;</button></td>'
+          + '<td style="text-align:center;"><button type="button" class="hrx-eye-btn" title="View Employee Profile" onclick="event.stopPropagation();openHrxProfileView_(\'' + uidEsc + '\')">' + eyeSvg + '</button></td>'
           + '</tr>';
       }).join("");
+    }
+
+    function downloadEmployeeStatusExcel_() {
+      var rows = (hrStatusFilteredRows_ && hrStatusFilteredRows_.length)
+        ? hrStatusFilteredRows_
+        : ((adminDataCache && adminDataCache.hrEmployeeProfiles) || []);
+      if (!rows.length) { alert("No employee rows to export."); return; }
+      var activeCount = rows.filter(function(r) { return r.status !== "Inactive"; }).length;
+      var inactiveCount = rows.length - activeCount;
+      var todayStr = new Date().toISOString().slice(0, 10);
+      var esc = function(v) { return escapeHtml_(v == null ? "" : String(v)); };
+      var headers = [
+        "SL", "Login ID", "Unique ID", "Full Name", "Designation", "Area", "Sales Point",
+        "Mobile", "Email", "Date of Birth", "NID / BC", "Address", "Emergency Contact",
+        "Payment Method", "Bank / Bkash", "Joining Date", "Last Working Date",
+        "Status", "Resign Date", "Resign Remarks", "Rejoin Date"
+      ];
+      var bodyHtml = rows.map(function(p, idx) {
+        var bg = idx % 2 === 0 ? "#ffffff" : "#f4f9fa";
+        var stStyle = p.status === "Inactive"
+          ? "background:#fee2e2;color:#b91c1c;font-weight:bold;text-align:center;"
+          : "background:#dcfce7;color:#15803d;font-weight:bold;text-align:center;";
+        var txt = "mso-number-format:'\\@';";
+        return '<tr style="background:' + bg + ';">'
+          + '<td style="text-align:center;">' + (idx + 1) + '</td>'
+          + '<td style="' + txt + '">' + esc(p.loginID) + '</td>'
+          + '<td style="' + txt + 'font-weight:bold;">' + esc(p.uniqueCode) + '</td>'
+          + '<td style="font-weight:bold;">' + esc(p.name) + '</td>'
+          + '<td style="text-align:center;">' + esc(p.designation) + '</td>'
+          + '<td>' + esc(p.area) + '</td>'
+          + '<td>' + esc(p.salesPoint) + '</td>'
+          + '<td style="' + txt + '">' + esc(p.phoneNumber) + '</td>'
+          + '<td>' + esc(p.email) + '</td>'
+          + '<td style="' + txt + 'text-align:center;">' + esc(p.dateOfBirth) + '</td>'
+          + '<td style="' + txt + '">' + esc(p.nid) + '</td>'
+          + '<td>' + esc(p.homeAddress) + '</td>'
+          + '<td style="' + txt + '">' + esc(p.emergencyContact) + '</td>'
+          + '<td style="text-align:center;">' + esc(p.paymentMethod) + '</td>'
+          + '<td style="' + txt + '">' + esc(p.bankNumber) + '</td>'
+          + '<td style="' + txt + 'text-align:center;">' + esc(p.joiningDate) + '</td>'
+          + '<td style="' + txt + 'text-align:center;">' + esc(p.lastWorkingDate) + '</td>'
+          + '<td style="' + stStyle + '">' + esc(p.status || "Active") + '</td>'
+          + '<td style="' + txt + 'text-align:center;">' + esc(p.resignDate) + '</td>'
+          + '<td>' + esc(p.resignRemarks) + '</td>'
+          + '<td style="' + txt + 'text-align:center;">' + esc(p.rejoinDate) + '</td>'
+          + '</tr>';
+      }).join("");
+
+      var workbook = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">'
+        + '<head><meta charset="utf-8"><style>'
+        + 'body{font-family:Calibri,Arial,sans-serif;font-size:11pt;}'
+        + 'table{border-collapse:collapse;width:100%;}'
+        + 'th,td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:middle;}'
+        + 'th{background:#126c79;color:#ffffff;font-weight:bold;text-align:center;font-size:10.5pt;}'
+        + '</style></head><body>'
+        + '<table>'
+        + '<tr><td colspan="' + headers.length + '" style="background:#0b2e33;color:#ffffff;font-size:15pt;font-weight:bold;padding:12px;border:0;">Field Activity Portal — Employee Status Report</td></tr>'
+        + '<tr><td colspan="' + headers.length + '" style="background:#e6f4f1;color:#0f172a;font-size:10.5pt;font-weight:bold;padding:8px;border:1px solid #cbd5e1;">Generated: ' + todayStr + ' &nbsp;|&nbsp; Total Exported: ' + rows.length + ' &nbsp;|&nbsp; Active: ' + activeCount + ' &nbsp;|&nbsp; Inactive: ' + inactiveCount + '</td></tr>'
+        + '<tr>' + headers.map(function(h) { return '<th>' + h + '</th>'; }).join("") + '</tr>'
+        + bodyHtml
+        + '</table></body></html>';
+
+      var blob = new Blob(["\uFEFF" + workbook], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "Employee_Status_Report_" + todayStr + ".xls";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
     }
 
     function renderSelectedHrProfile_() {
@@ -5297,7 +5612,8 @@
         daily_activities: !!perms.tabDailyActivities,
         sales_point_wise: !!perms.tabSalesPointWise,
         SUP_CAC: !!perms.tabSupCac,
-        active_employees: !!perms.tabActiveEmployees
+        active_employees: !!perms.tabActiveEmployees,
+        employee_profile: !!perms.tabActiveEmployees
       };
       if (!tabAllowed[reportType]) {
         var fallbackTab = Object.keys(tabAllowed).find(function(k) { return tabAllowed[k]; });
@@ -5438,7 +5754,8 @@
       var selectedType = document.getElementById("adminReportFilter").value;
       normalizeSupSummaryCards_();
       var isDailyActivityReport = selectedType === "daily_activities";
-      var isActiveEmployeeReport = selectedType === "active_employees";
+      var isEmployeeProfileReport = selectedType === "employee_profile";
+      var isActiveEmployeeReport = selectedType === "active_employees" || isEmployeeProfileReport;
       document.getElementById("supCacDashboardLayout").classList.toggle("sup-cac-mode", selectedType === "SUP_CAC");
       document.getElementById("supCacDashboardLayout").classList.toggle("sales-point-mode", selectedType === "sales_point_wise");
       document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(button) { button.classList.toggle("active", button.getAttribute("data-report") === selectedType); });
@@ -5464,7 +5781,20 @@
         document.getElementById("salesPointSection").classList.add("hidden");
         document.getElementById("detailedSection").classList.add("hidden");
         document.getElementById("activeEmployeeSection").classList.remove("hidden");
-        renderActiveEmployeeTable();
+        var subBar = document.getElementById("empSubtabsBar");
+        if (isEmployeeProfileReport) {
+          if (subBar) subBar.classList.add("hidden");
+          document.getElementById("activeEmployeeListPane").classList.add("hidden");
+          document.getElementById("employeeStatusPane").classList.add("hidden");
+          document.getElementById("employeeHrProfilePane").classList.remove("hidden");
+          initHrProfileView_();
+        } else {
+          if (subBar) subBar.classList.remove("hidden");
+          if (activeEmployeeSubtab_ === "hr") activeEmployeeSubtab_ = "list";
+          switchActiveEmployeeSubtab_(activeEmployeeSubtab_);
+          renderActiveEmployeeTable();
+          renderHrStatusTable_();
+        }
         return;
       }
       document.getElementById("detailedSection").classList.remove("hidden");
