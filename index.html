@@ -1107,19 +1107,137 @@
     }
     .us-mini-btn.danger { border-color: rgba(248,113,113,.45); color: #f87171; }
 
-    /* Active Employee Sub-tabs & HR Profile (Employee Data) */
+    /* Active Employee Underline Sub-tabs & Pro Header Polish */
     .emp-subtabs {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      margin: 4px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.15));
+      margin: 4px 0 12px; padding: 0 2px; border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.15));
     }
-    .emp-subtab-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .emp-subtab-group { display: flex; gap: 4px; flex-wrap: wrap; }
     .emp-subtab-btn {
-      width: auto; margin: 0; padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 700;
-      cursor: pointer; background: rgba(255,255,255,.06); color: inherit;
-      border: 1px solid var(--theme-border, rgba(255,255,255,.18));
+      width: auto !important; margin: 0 !important; padding: 10px 14px !important;
+      border-radius: 0 !important; font-size: 13px !important; font-weight: 600 !important;
+      cursor: pointer; background: transparent !important; color: rgba(232,243,241,0.68) !important;
+      border: 0 !important; border-bottom: 2px solid transparent !important;
+      box-shadow: none !important; transition: color .15s ease, border-color .15s ease;
     }
+    body[data-theme="white"] .emp-subtab-btn { color: #64748b !important; }
+    .emp-subtab-btn:hover { color: var(--theme-text, #ffffff) !important; }
+    body[data-theme="white"] .emp-subtab-btn:hover { color: #0f172a !important; }
     .emp-subtab-btn.active {
-      background: var(--theme-accent, #10d3a1); color: #071316; border-color: var(--theme-accent, #10d3a1);
+      color: var(--theme-accent, #10d3a1) !important;
+      border-bottom-color: var(--theme-accent, #10d3a1) !important;
+      font-weight: 700 !important;
+    }
+    #adminSection .admin-header-line {
+      justify-content: space-between !important;
+      padding: 6px 2px !important;
+      border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.12));
+      margin-bottom: 8px !important;
+    }
+    #adminQuickToolsModal .qt-section {
+      padding: 12px; border-radius: 9px; margin-bottom: 10px;
+      background: rgba(255,255,255,.04); border: 1px solid var(--theme-border, rgba(255,255,255,.14));
+    }
+    body[data-theme="white"] #adminQuickToolsModal .qt-section { background: #f8fafc; border-color: #cbd5e1; }
+    #adminQuickToolsModal #adminQuickControls {
+      display: flex !important; flex-direction: column !important; align-items: stretch !important;
+      gap: 12px !important; margin: 0 !important; padding: 0 !important; border: 0 !important;
+      background: transparent !important; width: 100% !important; white-space: normal !important; overflow: visible !important;
+    }
+    #adminQuickToolsModal #adminQuickControls > div {
+      padding: 12px !important; border-radius: 9px;
+      background: rgba(255,255,255,.04); border: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      flex-wrap: wrap !important; gap: 8px !important;
+    }
+    body[data-theme="white"] #adminQuickToolsModal #adminQuickControls > div { background: #f8fafc; border-color: #cbd5e1; }
+
+    /* HRX-style Employee Status Directory & Profile View */
+    .hrx-head-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hrx-count-badge {
+      font-size: 12px; font-weight: 700; color: var(--theme-accent, #10d3a1);
+      background: rgba(16, 211, 161, 0.14); padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .hrx-head-search {
+      width: 280px !important; max-width: 100%; margin: 0 !important; padding: 7px 11px !important;
+      font-size: 12.5px !important; border-radius: 8px !important;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)) !important;
+      background: rgba(0,0,0,.22) !important; color: inherit !important;
+    }
+    .hrx-head-select {
+      width: auto !important; margin: 0 !important; padding: 7px 10px !important;
+      font-size: 12.5px !important; border-radius: 8px !important;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)) !important;
+      background: rgba(0,0,0,.22) !important; color: inherit !important;
+    }
+    body[data-theme="white"] .hrx-head-search, body[data-theme="white"] .hrx-head-select {
+      background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important;
+    }
+    .hrx-emp-cell { display: flex; align-items: center; gap: 10px; }
+    .hrx-av-circle {
+      width: 36px; height: 36px; border-radius: 50%; flex: none; object-fit: cover;
+      background: linear-gradient(135deg,#0f766e,#0284c7); color: #fff;
+      display: inline-grid; place-items: center; font-weight: 800; font-size: 12px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)); cursor: zoom-in;
+    }
+    .hrx-eye-btn {
+      width: 34px !important; height: 34px !important; padding: 0 !important; margin: 0 !important;
+      border-radius: 8px !important; border: 1px solid var(--theme-border, rgba(255,255,255,.18)) !important;
+      background: rgba(255,255,255,.06) !important; color: inherit !important;
+      display: inline-grid; place-items: center; cursor: pointer; font-size: 15px;
+    }
+    .hrx-eye-btn:hover { border-color: var(--theme-accent, #10d3a1) !important; color: var(--theme-accent, #10d3a1) !important; }
+    .hrx-profile-topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .hrx-hero-card {
+      background: rgba(255,255,255,.03); border: 1px solid var(--theme-border, rgba(255,255,255,.16));
+      border-radius: 12px; padding: 16px 18px;
+      display: grid; grid-template-columns: 1.35fr 1fr 1fr auto; gap: 16px; align-items: center;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) { .hrx-hero-card { grid-template-columns: 1fr 1fr; } }
+    body[data-theme="white"] .hrx-hero-card { background: #f8fafc; border-color: #cbd5e1; }
+    .hrx-hero-avatar {
+      width: 66px; height: 66px; border-radius: 50%; flex: none; object-fit: cover;
+      background: linear-gradient(135deg,#10d3a1,#0284c7); color: #051316;
+      display: inline-grid; place-items: center; font-weight: 900; font-size: 22px;
+      border: 2px solid var(--theme-accent, #10d3a1); overflow: hidden; cursor: zoom-in;
+    }
+    .hrx-hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .hrx-kv small { display: block; font-size: 11px; opacity: .72; }
+    .hrx-kv b { font-size: 13.5px; word-break: break-word; }
+    .hrx-toggle {
+      position: relative; width: 48px !important; height: 25px !important; border-radius: 999px !important;
+      border: 0 !important; background: #475569 !important; cursor: pointer; padding: 0 !important; margin: 0 !important;
+      transition: background .2s ease;
+    }
+    .hrx-toggle.on { background: #10b981 !important; }
+    .hrx-toggle::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px;
+      border-radius: 50%; background: #ffffff; transition: left .2s ease;
+    }
+    .hrx-toggle.on::after { left: 26px; }
+    .hrx-toggle:disabled { opacity: .55; cursor: not-allowed; }
+    .hrx-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    @media (max-width: 820px) { .hrx-info-grid { grid-template-columns: 1fr; } }
+    .hrx-info-card {
+      background: rgba(255,255,255,.03); border: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      border-radius: 10px; padding: 14px 16px;
+    }
+    body[data-theme="white"] .hrx-info-card { background: #f8fafc; border-color: #cbd5e1; }
+    .hrx-info-card h4 { margin: 0 0 12px; font-size: 14px; color: var(--theme-accent, #e5c158); }
+    .hrx-info-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hrx-info-list .full { grid-column: 1 / -1; }
+    .hrx-edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px) { .hrx-edit-grid { grid-template-columns: 1fr; } }
+    .hrx-edit-field label { display: block; font-size: 12px; font-weight: 600; opacity: .82; margin-bottom: 4px; }
+    .hrx-edit-field input, .hrx-edit-field select {
+      width: 100%; box-sizing: border-box; margin: 0; padding: 8px 10px; font-size: 13px; border-radius: 7px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(0,0,0,.22); color: inherit;
+    }
+    body[data-theme="white"] .hrx-edit-field input, body[data-theme="white"] .hrx-edit-field select {
+      background: #ffffff; color: #0f172a; border-color: #cbd5e1;
     }
     .hr-summary-pills { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
     .hr-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.15); }
@@ -1502,7 +1620,7 @@
       </nav>
     </div>
     <div class="admin-header-line">
-      <span>Welcome, <b id="adminWelcomeName">Admin</b> <span id="adminRoleBadge" class="admin-role-pill hidden"></span><button id="adminUserSettingsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminUserSettingsModal()" title="Create & Manage Admin / Area Admin / Viewer Users"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Users &amp; Access</span></button><a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a></span>
+      <span>Welcome, <b id="adminWelcomeName">Admin</b> <span id="adminRoleBadge" class="admin-role-pill hidden"></span><button id="adminQuickToolsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminQuickToolsModal_()" title="Daily Excel, Announcement & Employee Lookup">&#9889; Quick Tools</button><button id="adminUserSettingsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminUserSettingsModal()" title="Create & Manage Admin / Area Admin / Viewer Users"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Users &amp; Access</span></button><a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a></span>
       <div class="admin-filter-controls">
         <div id="activityDateControls">
           <label>Select Date:</label>
@@ -1826,88 +1944,264 @@
       </div>
       </div><!-- /activeEmployeeListPane -->
 
-      <!-- 3rd Sub-tab: Standalone Full-width Employee Status Tab (no HR column) -->
+      <!-- 3rd Sub-tab: HRX-style Employee Status Directory + Employee Profile View -->
       <div id="employeeStatusPane" class="hidden">
+        <!-- View A: Employee Directory List (Search bar right next to Total Employees in header) -->
         <div class="hr-card" id="hrStatusPanelCard">
           <div class="hr-card-head">
             <div>
               <h3>Employee Status</h3>
-              <small style="opacity:.75;">Click any employee row below to update Employment Status, Resign Date, Remarks, or Rejoin.</small>
+              <small style="opacity:.75;">Click the eye icon (&#128065;) to view Employee Profile, toggle Active/Inactive status, edit details, or manage resignation.</small>
             </div>
-            <span style="font-size:12.5px;opacity:.85;font-weight:700;" id="hrStatusTableCount">0 Employees</span>
+            <div class="hrx-head-tools">
+              <span class="hrx-count-badge" id="hrStatusTableCount">0 Employees</span>
+              <input type="text" id="hrStatusSearchInput" class="hrx-head-search" oninput="renderHrStatusTable_()" placeholder="Search Name, Unique Code, Mobile, Bank, NID...">
+              <select id="hrStatusQuickFilter" class="hrx-head-select" onchange="renderHrStatusTable_()">
+                <option value="">All Status</option>
+                <option value="Active">Active Only</option>
+                <option value="Inactive">Inactive Only</option>
+              </select>
+            </div>
           </div>
-          <div class="hr-status-search-row">
-            <input type="text" id="hrStatusSearchInput" oninput="renderHrStatusTable_()" placeholder="Search Name, Unique Code, Login ID, Mobile, Bank, NID, Sales Point, Status...">
-            <select id="hrStatusQuickFilter" onchange="renderHrStatusTable_()">
-              <option value="">All Status</option>
-              <option value="Active">Active Only</option>
-              <option value="Inactive">Inactive Only</option>
-            </select>
-          </div>
-          <div class="hr-status-table-wrap">
+          <div class="hr-status-table-wrap" style="max-height:520px;">
             <table class="hr-status-table" id="hrStatusTable">
               <thead>
                 <tr>
-                  <th>Photo</th>
-                  <th>Login ID</th>
-                  <th>Unique Code</th>
-                  <th>Name</th>
+                  <th>ID (Unique Code)</th>
+                  <th>Employee</th>
+                  <th>Designation</th>
+                  <th>Sales Point / Area</th>
                   <th>Mobile</th>
-                  <th>Bank / Bkash</th>
-                  <th>NID / BC</th>
-                  <th>Joining Date</th>
-                  <th>Last Working</th>
                   <th>Status</th>
-                  <th>Resign Date</th>
-                  <th>Remarks</th>
+                  <th style="text-align:center;">Actions</th>
                 </tr>
               </thead>
               <tbody id="hrStatusTableBody">
-                <tr><td colspan="12" style="text-align:center;opacity:.7;padding:18px;">No employees loaded.</td></tr>
+                <tr><td colspan="7" style="text-align:center;opacity:.7;padding:18px;">No employees loaded.</td></tr>
               </tbody>
             </table>
           </div>
+        </div>
 
-          <div class="hr-lifecycle-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
-              <strong style="font-size:13px;color:var(--theme-accent,#e5c158);">Employment Status, Resign Date &amp; Remarks (CAC / RC / Admin)</strong>
-              <small id="hrEditModeNote" style="opacity:.78;"></small>
+        <!-- View B: HRX Employee Profile View (Opens on Eye icon click) -->
+        <div class="hr-card hidden" id="hrxProfileView">
+          <div class="hrx-profile-topbar">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <button type="button" class="us-mini-btn" style="padding:6px 11px;font-size:12.5px;" onclick="closeHrxProfileView_()">&larr; Back</button>
+                <h3 style="margin:0;font-size:18px;color:var(--theme-accent,#e5c158);">Employee Profile</h3>
+              </div>
+              <div style="font-size:12px;opacity:.75;margin-top:3px;">Active Employees / Employee Status / <b id="hrxBreadcrumb" style="color:var(--theme-accent,#10d3a1);">Profile</b></div>
             </div>
-            <div style="font-size:12px;opacity:.88;margin-bottom:8px;" id="hrEditTargetLabel">Selected: —</div>
-            <div class="hr-lifecycle-grid">
-              <div>
-                <label for="hrEditStatus">Employment Status</label>
-                <select id="hrEditStatus" onchange="onHrEditStatusChange_()">
-                  <option value="Active">Active</option>
-                  <option value="Inactive">Inactive</option>
-                </select>
-              </div>
-              <div>
-                <label for="hrEditResignDate">Resign Date</label>
-                <input type="date" id="hrEditResignDate">
-              </div>
-              <div>
-                <label for="hrEditRemarks">Remarks (Job Leaving Reason)</label>
-                <input type="text" id="hrEditRemarks" placeholder="e.g. Personal reason, Better opportunity, Absent 5+ days...">
-              </div>
+            <div id="hrxViewActionBtns" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="us-mini-btn" style="padding:7px 12px;font-size:12.5px;" onclick="openHrxResignModal_()">&#128196; Resignation Details</button>
+              <button type="button" id="hrxEditProfileBtn" class="us-btn-primary" style="width:auto;margin:0;padding:7px 14px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer;" onclick="enterHrxEditMode_()">&#9998; Edit Profile</button>
             </div>
-            <div id="hrEditActionsRow" style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
-              <button type="button" id="hrSaveBtn" class="us-btn-primary" style="width:auto;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer;" onclick="saveSelectedHrProfile_()">Save HR Status &amp; Remarks</button>
-              <span id="hrSaveStatus" class="us-status" style="margin:0;"></span>
-            </div>
-
-            <div id="hrRejoinBar" class="hr-rejoin-bar hidden">
-              <div>
-                <label for="hrRejoinDateInput">Rejoin Date</label>
-                <input type="date" id="hrRejoinDateInput" style="width:165px;">
-              </div>
-              <div>
-                <label for="hrRejoinNewLoginInput">New Login ID (Optional)</label>
-                <input type="text" id="hrRejoinNewLoginInput" placeholder="Keep current ID if blank" style="width:185px;">
-              </div>
-              <button type="button" id="hrRejoinBtn" class="us-btn-secondary" style="width:auto;padding:8px 14px;border-radius:6px;font-weight:700;cursor:pointer;border-color:var(--theme-accent,#10d3a1);color:var(--theme-accent,#10d3a1);" onclick="rejoinSelectedHrProfile_()">Rejoin Employee</button>
+            <div id="hrxEditActionBtns" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="us-btn-secondary" style="width:auto;margin:0;padding:7px 14px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer;" onclick="cancelHrxEditMode_()">Cancel</button>
+              <button type="button" id="hrxSaveProfileBtn" class="us-btn-primary" style="width:auto;margin:0;padding:7px 14px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer;" onclick="saveHrxProfileEdits_()">&#10003; Save &amp; Update</button>
             </div>
           </div>
+          <div id="hrxProfileSaveMsg" class="us-status" style="margin:0 0 8px;"></div>
+
+          <div id="hrxReadOnlyBody">
+            <div class="hrx-hero-card">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="hrx-hero-avatar" id="hrxHeroAvatar">?</div>
+                <div>
+                  <div style="font-size:18px;font-weight:800;" id="hrxHeroName">—</div>
+                  <div style="font-size:13px;color:var(--theme-accent,#10d3a1);font-weight:700;" id="hrxHeroDesig">—</div>
+                  <div style="font-size:12px;opacity:.75;" id="hrxHeroArea">—</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="hrx-kv"><small>Unique Code</small><b id="hrxHeroUid">—</b></div>
+                <div class="hrx-kv"><small>Running / Login ID</small><b id="hrxHeroLogin">—</b></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="hrx-kv"><small>Joined</small><b id="hrxHeroJoined">—</b></div>
+                <div class="hrx-kv"><small>Assigned SUP / CAC</small><b id="hrxHeroSupCac">—</b></div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                <small style="font-size:11px;font-weight:700;opacity:.8;" id="hrxHeroStatusLbl">Active</small>
+                <button type="button" id="hrxStatusToggle" class="hrx-toggle on" onclick="openHrxStatusConfirmModal_()" title="Toggle Active / Inactive Status"></button>
+              </div>
+            </div>
+
+            <div class="emp-subtab-group" style="border-bottom:1px solid var(--theme-border,rgba(255,255,255,.14));">
+              <button type="button" id="hrxTabPersonal" class="emp-subtab-btn active" onclick="switchHrxInnerTab_('personal')">Personal Info</button>
+              <button type="button" id="hrxTabJob" class="emp-subtab-btn" onclick="switchHrxInnerTab_('job')">Job Info</button>
+              <button type="button" id="hrxTabPayroll" class="emp-subtab-btn" onclick="switchHrxInnerTab_('payroll')">Payroll Info</button>
+            </div>
+
+            <div id="hrxInnerPersonal" class="hrx-info-grid">
+              <div class="hrx-info-card">
+                <h4>Contact Information</h4>
+                <div class="hrx-info-list">
+                  <div class="hrx-kv"><small>Phone</small><b id="hrxVPhone">—</b></div>
+                  <div class="hrx-kv"><small>Email</small><b id="hrxVEmail">—</b></div>
+                  <div class="hrx-kv full"><small>Home Address</small><b id="hrxVAddress">—</b></div>
+                </div>
+              </div>
+              <div class="hrx-info-card">
+                <h4>Personal Details</h4>
+                <div class="hrx-info-list">
+                  <div class="hrx-kv"><small>Date of Birth</small><b id="hrxVDob">—</b></div>
+                  <div class="hrx-kv"><small>National ID / BC</small><b id="hrxVNid">—</b></div>
+                  <div class="hrx-kv full"><small>Emergency Contact</small><b id="hrxVEmergency">—</b></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="hrxInnerJob" class="hrx-info-grid hidden">
+              <div class="hrx-info-card">
+                <h4>Assignment &amp; Tenure</h4>
+                <div class="hrx-info-list">
+                  <div class="hrx-kv"><small>Area</small><b id="hrxVArea">—</b></div>
+                  <div class="hrx-kv"><small>Sales Point</small><b id="hrxVSp">—</b></div>
+                  <div class="hrx-kv"><small>Joining Date</small><b id="hrxVJoin">—</b></div>
+                  <div class="hrx-kv"><small>Work Duration</small><b id="hrxVDuration">—</b></div>
+                  <div class="hrx-kv"><small>Last Working Date</small><b id="hrxVLastWork">—</b></div>
+                  <div class="hrx-kv"><small>Rejoin Date</small><b id="hrxVRejoinDate">—</b></div>
+                  <div class="hrx-kv full"><small>Rejoin History</small><b id="hrxVHistory">—</b></div>
+                </div>
+              </div>
+              <div class="hrx-info-card">
+                <h4>Supervision &amp; Status</h4>
+                <div class="hrx-info-list">
+                  <div class="hrx-kv"><small>SUP</small><b id="hrxVSup">—</b></div>
+                  <div class="hrx-kv"><small>CAC</small><b id="hrxVCac">—</b></div>
+                  <div class="hrx-kv"><small>Resign Date</small><b id="hrxVResignDate">—</b></div>
+                  <div class="hrx-kv"><small>Resign Remarks</small><b id="hrxVRemarks">—</b></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="hrxInnerPayroll" class="hrx-info-grid hidden">
+              <div class="hrx-info-card">
+                <h4>Payroll &amp; Payment Details</h4>
+                <div class="hrx-info-list">
+                  <div class="hrx-kv"><small>Payment Method</small><b id="hrxVPayMethod">—</b></div>
+                  <div class="hrx-kv"><small>Bank / Bkash Number</small><b id="hrxVBank">—</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Edit Profile Mode -->
+          <div id="hrxProfEditBody" class="hidden">
+            <div class="hrx-info-card" style="margin-bottom:14px;">
+              <h4>Personal Information</h4>
+              <div class="hrx-edit-grid">
+                <div class="hrx-edit-field"><label for="hrxEName">Full Name *</label><input type="text" id="hrxEName"></div>
+                <div class="hrx-edit-field"><label for="hrxEPhone">Phone Number</label><input type="text" id="hrxEPhone"></div>
+                <div class="hrx-edit-field"><label for="hrxEEmail">Email Address</label><input type="text" id="hrxEEmail"></div>
+                <div class="hrx-edit-field"><label for="hrxEDob">Date of Birth</label><input type="date" id="hrxEDob"></div>
+                <div class="hrx-edit-field"><label for="hrxENid">National ID / BC</label><input type="text" id="hrxENid"></div>
+                <div class="hrx-edit-field"><label for="hrxEEmergency">Emergency Contact</label><input type="text" id="hrxEEmergency"></div>
+                <div class="hrx-edit-field" style="grid-column:1/-1;"><label for="hrxEAddress">Home Address</label><input type="text" id="hrxEAddress"></div>
+              </div>
+            </div>
+            <div class="hrx-info-card">
+              <h4>Payroll Information</h4>
+              <div class="hrx-edit-grid">
+                <div class="hrx-edit-field">
+                  <label for="hrxEPayMethod">Payment Method</label>
+                  <select id="hrxEPayMethod"><option value="DBBL Bank">DBBL Bank</option><option value="Bkash">Bkash</option></select>
+                </div>
+                <div class="hrx-edit-field"><label for="hrxEBank">Bank / Bkash Number</label><input type="text" id="hrxEBank"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HRX Status Change Confirmation Modal -->
+      <div id="hrxStatusConfirmModal" class="user-settings-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="user-settings-modal" style="width:min(460px,100%);padding:20px;text-align:center;">
+          <h3 style="margin:0 0 6px;color:var(--theme-accent,#e5c158);">Are you sure?</h3>
+          <p id="hrxConfirmStatusText" style="margin:0 0 14px;font-size:13.5px;opacity:.85;">You want to change this status</p>
+          <div id="hrxConfirmResignFields" style="text-align:left;" class="hidden">
+            <div class="hrx-edit-field" style="margin-bottom:10px;">
+              <label for="hrxCResignDate">Resign Date (defaults to Last Working Date)</label>
+              <input type="date" id="hrxCResignDate">
+            </div>
+            <div class="hrx-edit-field">
+              <label for="hrxCRemarks">Remarks (Job Leaving Reason)</label>
+              <input type="text" id="hrxCRemarks" placeholder="e.g. Personal reason, Absent 5+ days...">
+            </div>
+          </div>
+          <div id="hrxConfirmRejoinFields" style="text-align:left;" class="hidden">
+            <div class="hrx-edit-field" style="margin-bottom:10px;">
+              <label for="hrxCRejoinDate">Rejoin Date</label>
+              <input type="date" id="hrxCRejoinDate">
+            </div>
+            <div class="hrx-edit-field">
+              <label for="hrxCRejoinLogin">New Login ID (Optional)</label>
+              <input type="text" id="hrxCRejoinLogin" placeholder="Leave blank to keep current Login ID">
+            </div>
+          </div>
+          <div id="hrxConfirmStatusMsg" class="us-status"></div>
+          <div style="display:flex;justify-content:center;gap:10px;margin-top:14px;">
+            <button type="button" class="us-btn-secondary" style="width:auto;margin:0;padding:8px 16px;border-radius:7px;font-weight:700;cursor:pointer;" onclick="closeHrxModal_('hrxStatusConfirmModal')">Cancel</button>
+            <button type="button" id="hrxConfirmStatusBtn" class="us-btn-primary" style="width:auto;margin:0;padding:8px 16px;border-radius:7px;font-weight:700;cursor:pointer;" onclick="confirmHrxToggleStatus_()">Confirm</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HRX Resignation Details Modal -->
+      <div id="hrxResignModal" class="user-settings-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="user-settings-modal" style="width:min(500px,100%);padding:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="margin:0;color:var(--theme-accent,#e5c158);">Resignation &amp; Rejoin Details</h3>
+            <button type="button" class="user-settings-close" onclick="closeHrxModal_('hrxResignModal')">&times;</button>
+          </div>
+          <p style="margin:0 0 12px;font-size:12px;opacity:.78;">Auto-Inactive rule: Last Working Date 5+ days ago sets Status = Inactive automatically.</p>
+          <div class="hrx-edit-field" style="margin-bottom:10px;">
+            <label for="hrEditStatus">Employment Status</label>
+            <select id="hrEditStatus" onchange="onHrEditStatusChange_()">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+          <div class="hrx-edit-field" style="margin-bottom:10px;">
+            <label for="hrEditResignDate">Resign Date</label>
+            <input type="date" id="hrEditResignDate">
+          </div>
+          <div class="hrx-edit-field" style="margin-bottom:10px;">
+            <label for="hrEditRemarks">Remarks (Job Leaving Reason)</label>
+            <input type="text" id="hrEditRemarks" placeholder="e.g. Personal reason, Better opportunity, Absent 5+ days...">
+          </div>
+          <div id="hrSaveStatus" class="us-status" style="margin:4px 0 8px;"></div>
+          <div id="hrEditActionsRow" style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+            <button type="button" class="us-btn-secondary" style="width:auto;margin:0;padding:8px 14px;border-radius:7px;font-weight:700;cursor:pointer;" onclick="closeHrxModal_('hrxResignModal')">Close</button>
+            <button type="button" id="hrSaveBtn" class="us-btn-primary" style="width:auto;margin:0;padding:8px 16px;border-radius:7px;font-weight:700;cursor:pointer;" onclick="saveSelectedHrProfile_()">Save Details</button>
+          </div>
+          <div id="hrRejoinBar" class="hr-rejoin-bar hidden">
+            <div>
+              <label for="hrRejoinDateInput">Rejoin Date</label>
+              <input type="date" id="hrRejoinDateInput" style="width:155px;">
+            </div>
+            <div>
+              <label for="hrRejoinNewLoginInput">New Login ID (Optional)</label>
+              <input type="text" id="hrRejoinNewLoginInput" placeholder="Keep current ID" style="width:165px;">
+            </div>
+            <button type="button" id="hrRejoinBtn" class="us-btn-secondary" style="width:auto;padding:7px 12px;border-radius:6px;font-weight:700;cursor:pointer;border-color:var(--theme-accent,#10d3a1);color:var(--theme-accent,#10d3a1);" onclick="rejoinSelectedHrProfile_()">Rejoin Employee</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Admin Tools Modal (Hosts Daily Excel, Announcement & Employee Lookup) -->
+      <div id="adminQuickToolsModal" class="user-settings-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="user-settings-modal" style="width:min(680px,100%);">
+          <div class="user-settings-header">
+            <div>
+              <h3>&#9889; Quick Admin Tools</h3>
+              <p>Upload Daily Excel, update BA / SUP / CAC Announcements, or check Employee 7-Day Report / Active Submit.</p>
+            </div>
+            <button type="button" class="user-settings-close" onclick="closeAdminQuickToolsModal_()" aria-label="Close">&times;</button>
+          </div>
+          <div id="adminQuickToolsModalBody" style="padding:16px 18px;overflow-y:auto;"></div>
         </div>
       </div>
 
@@ -3221,10 +3515,10 @@
       var employeeAccess = document.getElementById("adminEmployeeAccessControl");
       if (employeeAccess) employeeAccess.style.display = perms.employeeAccess ? "flex" : "none";
       var quickBar = document.getElementById("adminQuickControls");
-      if (quickBar) {
-        var anyQuickVisible = !!(perms.uploadReport || perms.uploadAnnouncement || perms.employeeAccess);
-        quickBar.style.display = anyQuickVisible ? "flex" : "none";
-      }
+      var anyQuickVisible = !!(perms.uploadReport || perms.uploadAnnouncement || perms.employeeAccess);
+      if (quickBar) quickBar.style.display = anyQuickVisible ? "flex" : "none";
+      var quickToolsBtn = document.getElementById("adminQuickToolsBtn");
+      if (quickToolsBtn) quickToolsBtn.classList.toggle("hidden", !anyQuickVisible);
       var appearanceTools = document.getElementById("appearanceTools");
       if (appearanceTools) appearanceTools.classList.toggle("hidden", !perms.editAppearance);
       var userSettingsBtn = document.getElementById("adminUserSettingsBtn");
@@ -3911,10 +4205,311 @@
       }
     }
 
-    function openHrProfileFromTable_(uid, event) {
-      if (event && event.stopPropagation) event.stopPropagation();
-      selectHrUniqueCode_(uid);
-      switchActiveEmployeeSubtab_("hr");
+    function openAdminQuickToolsModal_() {
+      var modal = document.getElementById("adminQuickToolsModal");
+      if (modal) modal.classList.remove("hidden");
+    }
+    function closeAdminQuickToolsModal_() {
+      var modal = document.getElementById("adminQuickToolsModal");
+      if (modal) modal.classList.add("hidden");
+    }
+    function closeHrxModal_(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    }
+    function hrxInitials_(name) {
+      return String(name || "?").trim().split(/\s+/).slice(0, 2).map(function(w) { return w ? w[0] : ""; }).join("").toUpperCase() || "?";
+    }
+
+    var hrxSelectedUid_ = "";
+
+    function openHrxProfileView_(uid) {
+      hrxSelectedUid_ = uid;
+      var empSelect = document.getElementById("hrFilterEmployee");
+      if (empSelect && Array.from(empSelect.options).some(function(o) { return o.value === uid; })) {
+        empSelect.value = uid;
+      }
+      var listCard = document.getElementById("hrStatusPanelCard");
+      var profView = document.getElementById("hrxProfileView");
+      if (listCard) listCard.classList.add("hidden");
+      if (profView) profView.classList.remove("hidden");
+      cancelHrxEditMode_();
+      renderHrxProfileView_();
+    }
+
+    function closeHrxProfileView_() {
+      var listCard = document.getElementById("hrStatusPanelCard");
+      var profView = document.getElementById("hrxProfileView");
+      if (profView) profView.classList.add("hidden");
+      if (listCard) listCard.classList.remove("hidden");
+      renderHrStatusTable_();
+    }
+
+    function getCurrentHrxEmployee_() {
+      var list = (adminDataCache && Array.isArray(adminDataCache.hrEmployeeProfiles)) ? adminDataCache.hrEmployeeProfiles : [];
+      var uid = hrxSelectedUid_ || (document.getElementById("hrFilterEmployee") || {}).value || "";
+      return list.find(function(p) { return p.uniqueCode === uid; }) || null;
+    }
+
+    function renderHrxProfileView_() {
+      var emp = getCurrentHrxEmployee_();
+      if (!emp) return;
+      var canEdit = fieldLeaderHrMode_ ? true : !!getAdminPermissions_().editEmployeeHR;
+      var setT = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val || "—"; };
+
+      setT("hrxBreadcrumb", (emp.name || emp.uniqueCode) + " (" + emp.uniqueCode + ")");
+      var avEl = document.getElementById("hrxHeroAvatar");
+      if (avEl) {
+        if (emp.profilePictureUrl) {
+          avEl.innerHTML = '<img src="' + escapeHtml_(getDirectImageUrl(emp.profilePictureUrl)) + '" alt="" onclick="showImageZoom(this)">';
+        } else {
+          avEl.textContent = hrxInitials_(emp.name);
+        }
+      }
+      setT("hrxHeroName", emp.name);
+      setT("hrxHeroDesig", [emp.designation, emp.salesPoint].filter(Boolean).join(" · "));
+      setT("hrxHeroArea", emp.area);
+      setT("hrxHeroUid", emp.uniqueCode);
+      setT("hrxHeroLogin", emp.loginID);
+      setT("hrxHeroJoined", formatDisplayDateHr_(emp.joiningDate));
+
+      var leadersMap = (adminDataCache && adminDataCache.salesPointLeaders) || {};
+      var pair = emp.salesPoint ? (leadersMap[emp.salesPoint.toLowerCase()] || {}) : {};
+      var supName = pair.sup ? (pair.sup.name || pair.sup.loginID) : "Not Assigned";
+      var cacName = pair.cac ? (pair.cac.name || pair.cac.loginID) : "Not Assigned";
+      setT("hrxHeroSupCac", supName + " / " + cacName);
+
+      var isActive = emp.status !== "Inactive";
+      setT("hrxHeroStatusLbl", isActive ? "Active" : "Inactive");
+      var tog = document.getElementById("hrxStatusToggle");
+      if (tog) {
+        tog.classList.toggle("on", isActive);
+        tog.disabled = !canEdit;
+      }
+      var editBtn = document.getElementById("hrxEditProfileBtn");
+      if (editBtn) editBtn.style.display = canEdit ? "" : "none";
+
+      setT("hrxVPhone", emp.phoneNumber);
+      setT("hrxVEmail", emp.email);
+      setT("hrxVAddress", emp.homeAddress);
+      setT("hrxVDob", formatDisplayDateHr_(emp.dateOfBirth));
+      setT("hrxVNid", emp.nid);
+      setT("hrxVEmergency", emp.emergencyContact);
+      setT("hrxVArea", emp.area);
+      setT("hrxVSp", emp.salesPoint);
+      setT("hrxVJoin", formatDisplayDateHr_(emp.joiningDate));
+      var dStart = emp.rejoinDate || emp.joiningDate;
+      var dEnd = emp.status === "Inactive" ? (emp.resignDate || emp.lastWorkingDate) : "";
+      setT("hrxVDuration", computeWorkDurationText_(dStart, dEnd));
+      setT("hrxVLastWork", emp.lastWorkingDate ? formatDisplayDateHr_(emp.lastWorkingDate) : "—");
+      setT("hrxVRejoinDate", formatDisplayDateHr_(emp.rejoinDate));
+      setT("hrxVHistory", emp.rejoinHistory || "No previous resign/rejoin history");
+      setT("hrxVSup", supName);
+      setT("hrxVCac", cacName);
+      setT("hrxVResignDate", formatDisplayDateHr_(emp.resignDate));
+      setT("hrxVRemarks", emp.resignRemarks || "—");
+      setT("hrxVPayMethod", emp.paymentMethod);
+      setT("hrxVBank", emp.bankNumber);
+    }
+
+    function switchHrxInnerTab_(tab) {
+      ["hrxTabPersonal", "hrxTabJob", "hrxTabPayroll"].forEach(function(id) {
+        var b = document.getElementById(id); if (b) b.classList.remove("active");
+      });
+      ["hrxInnerPersonal", "hrxInnerJob", "hrxInnerPayroll"].forEach(function(id) {
+        var p = document.getElementById(id); if (p) p.classList.add("hidden");
+      });
+      var btnId = tab === "job" ? "hrxTabJob" : tab === "payroll" ? "hrxTabPayroll" : "hrxTabPersonal";
+      var paneId = tab === "job" ? "hrxInnerJob" : tab === "payroll" ? "hrxInnerPayroll" : "hrxInnerPersonal";
+      var bEl = document.getElementById(btnId); if (bEl) bEl.classList.add("active");
+      var pEl = document.getElementById(paneId); if (pEl) pEl.classList.remove("hidden");
+    }
+
+    function openHrxStatusConfirmModal_() {
+      var emp = getCurrentHrxEmployee_();
+      if (!emp) return;
+      var nextStatus = emp.status === "Inactive" ? "Active" : "Inactive";
+      var txt = document.getElementById("hrxConfirmStatusText");
+      if (txt) {
+        txt.textContent = nextStatus === "Inactive"
+          ? ("You want to change " + (emp.name || emp.uniqueCode) + "'s status to Inactive (Resigned)?")
+          : ("You want to Rejoin " + (emp.name || emp.uniqueCode) + " and set status back to Active?");
+      }
+      var resFields = document.getElementById("hrxConfirmResignFields");
+      var rejFields = document.getElementById("hrxConfirmRejoinFields");
+      if (resFields) resFields.classList.toggle("hidden", nextStatus !== "Inactive");
+      if (rejFields) rejFields.classList.toggle("hidden", nextStatus !== "Active");
+      var todayIso = new Date().toISOString().slice(0, 10);
+      if (nextStatus === "Inactive") {
+        var dEl = document.getElementById("hrxCResignDate");
+        var rEl = document.getElementById("hrxCRemarks");
+        if (dEl) dEl.value = emp.resignDate || emp.lastWorkingDate || todayIso;
+        if (rEl) rEl.value = emp.resignRemarks || "";
+      } else {
+        var rjD = document.getElementById("hrxCRejoinDate");
+        var rjL = document.getElementById("hrxCRejoinLogin");
+        if (rjD) rjD.value = todayIso;
+        if (rjL) rjL.value = "";
+      }
+      var msg = document.getElementById("hrxConfirmStatusMsg");
+      if (msg) { msg.textContent = ""; msg.className = "us-status"; }
+      var modal = document.getElementById("hrxStatusConfirmModal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function confirmHrxToggleStatus_() {
+      var emp = getCurrentHrxEmployee_();
+      if (!emp) return;
+      var actorID = fieldLeaderHrMode_ ? currentUserID : (sessionStorage.getItem("adminUserID") || "");
+      var actorToken = fieldLeaderHrMode_ ? currentSessionToken : (sessionStorage.getItem("adminSessionToken") || currentSessionToken || "");
+      var btn = document.getElementById("hrxConfirmStatusBtn");
+      var msg = document.getElementById("hrxConfirmStatusMsg");
+      if (btn) { btn.disabled = true; btn.textContent = "Updating..."; }
+      if (msg) { msg.textContent = "Saving to Employee Information..."; msg.className = "us-status"; }
+
+      if (emp.status !== "Inactive") {
+        var rDate = (document.getElementById("hrxCResignDate") || {}).value || "";
+        var rRem = ((document.getElementById("hrxCRemarks") || {}).value || "").trim();
+        google.script.run.withSuccessHandler(function(res) {
+          if (btn) { btn.disabled = false; btn.textContent = "Confirm"; }
+          if (res && res.success) {
+            emp.status = "Inactive"; emp.resignDate = res.resignDate; emp.resignRemarks = res.resignRemarks; emp.autoResigned = false;
+            closeHrxModal_("hrxStatusConfirmModal");
+            initHrProfileView_();
+            renderHrxProfileView_();
+          }
+        }).withFailureHandler(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = "Confirm"; }
+          if (msg) { msg.textContent = err && err.message ? err.message : String(err); msg.className = "us-status error"; }
+        }).saveEmployeeHrRecord(actorID, actorToken, {
+          uniqueCode: emp.uniqueCode, area: emp.area, salesPoint: emp.salesPoint,
+          status: "Inactive", resignDate: rDate, resignRemarks: rRem
+        });
+      } else {
+        var rjDate = (document.getElementById("hrxCRejoinDate") || {}).value || "";
+        var rjLogin = ((document.getElementById("hrxCRejoinLogin") || {}).value || "").trim();
+        google.script.run.withSuccessHandler(function(res) {
+          if (btn) { btn.disabled = false; btn.textContent = "Confirm"; }
+          if (res && res.success) {
+            emp.status = "Active"; emp.resignDate = ""; emp.resignRemarks = "";
+            emp.rejoinDate = res.rejoinDate; emp.rejoinHistory = res.rejoinHistory;
+            emp.loginID = res.loginID || emp.loginID; emp.autoResigned = false;
+            closeHrxModal_("hrxStatusConfirmModal");
+            initHrProfileView_();
+            renderHrxProfileView_();
+          }
+        }).withFailureHandler(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = "Confirm"; }
+          if (msg) { msg.textContent = err && err.message ? err.message : String(err); msg.className = "us-status error"; }
+        }).rejoinEmployeeHrRecord(actorID, actorToken, {
+          uniqueCode: emp.uniqueCode, area: emp.area, salesPoint: emp.salesPoint,
+          rejoinDate: rjDate, newLoginID: rjLogin
+        });
+      }
+    }
+
+    function openHrxResignModal_() {
+      var emp = getCurrentHrxEmployee_();
+      if (!emp) return;
+      var canEdit = fieldLeaderHrMode_ ? true : !!getAdminPermissions_().editEmployeeHR;
+      var stEl = document.getElementById("hrEditStatus");
+      var dtEl = document.getElementById("hrEditResignDate");
+      var rmEl = document.getElementById("hrEditRemarks");
+      var actRow = document.getElementById("hrEditActionsRow");
+      var rjBar = document.getElementById("hrRejoinBar");
+      if (stEl) { stEl.value = emp.status === "Inactive" ? "Inactive" : "Active"; stEl.disabled = !canEdit; }
+      if (dtEl) { dtEl.value = emp.resignDate || ""; dtEl.disabled = !canEdit || emp.status !== "Inactive"; }
+      if (rmEl) { rmEl.value = emp.resignRemarks || ""; rmEl.disabled = !canEdit; }
+      if (actRow) actRow.style.display = canEdit ? "flex" : "none";
+      if (rjBar) {
+        var showRj = canEdit && emp.status === "Inactive";
+        rjBar.classList.toggle("hidden", !showRj);
+        if (showRj) {
+          var rjD = document.getElementById("hrRejoinDateInput");
+          if (rjD) rjD.value = new Date().toISOString().slice(0, 10);
+        }
+      }
+      var saveSt = document.getElementById("hrSaveStatus");
+      if (saveSt) { saveSt.textContent = ""; saveSt.className = "us-status"; }
+      var modal = document.getElementById("hrxResignModal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function enterHrxEditMode_() {
+      var emp = getCurrentHrxEmployee_();
+      if (!emp) return;
+      document.getElementById("hrxReadOnlyBody").classList.add("hidden");
+      document.getElementById("hrxProfEditBody").classList.remove("hidden");
+      document.getElementById("hrxViewActionBtns").classList.add("hidden");
+      document.getElementById("hrxEditActionBtns").classList.remove("hidden");
+      document.getElementById("hrxEName").value = emp.name || "";
+      document.getElementById("hrxEPhone").value = emp.phoneNumber || "";
+      document.getElementById("hrxEEmail").value = emp.email || "";
+      document.getElementById("hrxEDob").value = emp.dateOfBirth || "";
+      document.getElementById("hrxENid").value = emp.nid || "";
+      document.getElementById("hrxEEmergency").value = emp.emergencyContact || "";
+      document.getElementById("hrxEAddress").value = emp.homeAddress || "";
+      document.getElementById("hrxEPayMethod").value = emp.paymentMethod || "DBBL Bank";
+      document.getElementById("hrxEBank").value = emp.bankNumber || "";
+      var msg = document.getElementById("hrxProfileSaveMsg");
+      if (msg) { msg.textContent = ""; msg.className = "us-status"; }
+    }
+
+    function cancelHrxEditMode_() {
+      var ro = document.getElementById("hrxReadOnlyBody");
+      var ed = document.getElementById("hrxProfEditBody");
+      var vb = document.getElementById("hrxViewActionBtns");
+      var eb = document.getElementById("hrxEditActionBtns");
+      if (ed) ed.classList.add("hidden");
+      if (ro) ro.classList.remove("hidden");
+      if (eb) eb.classList.add("hidden");
+      if (vb) vb.classList.remove("hidden");
+    }
+
+    function saveHrxProfileEdits_() {
+      var emp = getCurrentHrxEmployee_();
+      if (!emp) return;
+      var actorID = fieldLeaderHrMode_ ? currentUserID : (sessionStorage.getItem("adminUserID") || "");
+      var actorToken = fieldLeaderHrMode_ ? currentSessionToken : (sessionStorage.getItem("adminSessionToken") || currentSessionToken || "");
+      var btn = document.getElementById("hrxSaveProfileBtn");
+      var msg = document.getElementById("hrxProfileSaveMsg");
+      if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
+      if (msg) { msg.textContent = "Updating Employee Information..."; msg.className = "us-status"; }
+
+      google.script.run.withSuccessHandler(function(res) {
+        if (btn) { btn.disabled = false; btn.textContent = "✓ Save & Update"; }
+        if (res && res.success) {
+          emp.name = res.name;
+          emp.phoneNumber = res.phoneNumber;
+          emp.email = res.email;
+          emp.dateOfBirth = res.dateOfBirth;
+          emp.nid = res.nid;
+          emp.emergencyContact = res.emergencyContact;
+          emp.homeAddress = res.homeAddress;
+          emp.paymentMethod = res.paymentMethod;
+          emp.bankNumber = res.bankNumber;
+          cancelHrxEditMode_();
+          initHrProfileView_();
+          renderHrxProfileView_();
+          if (msg) { msg.textContent = "Profile updated successfully!"; msg.className = "us-status ok"; }
+        }
+      }).withFailureHandler(function(err) {
+        if (btn) { btn.disabled = false; btn.textContent = "✓ Save & Update"; }
+        if (msg) { msg.textContent = err && err.message ? err.message : String(err); msg.className = "us-status error"; }
+      }).saveEmployeeProfileDetails(actorID, actorToken, {
+        uniqueCode: emp.uniqueCode,
+        area: emp.area,
+        salesPoint: emp.salesPoint,
+        name: document.getElementById("hrxEName").value.trim(),
+        phoneNumber: document.getElementById("hrxEPhone").value.trim(),
+        email: document.getElementById("hrxEEmail").value.trim(),
+        dateOfBirth: document.getElementById("hrxEDob").value,
+        nid: document.getElementById("hrxENid").value.trim(),
+        emergencyContact: document.getElementById("hrxEEmergency").value.trim(),
+        homeAddress: document.getElementById("hrxEAddress").value.trim(),
+        paymentMethod: document.getElementById("hrxEPayMethod").value,
+        bankNumber: document.getElementById("hrxEBank").value.trim()
+      });
     }
 
     function renderHrStatusTable_() {
@@ -3924,14 +4519,13 @@
       var list = (adminDataCache && Array.isArray(adminDataCache.hrEmployeeProfiles)) ? adminDataCache.hrEmployeeProfiles : [];
       var q = String((document.getElementById("hrStatusSearchInput") || {}).value || "").trim().toLowerCase();
       var quickStatus = String((document.getElementById("hrStatusQuickFilter") || {}).value || "");
-      var selectedUid = (document.getElementById("hrFilterEmployee") || {}).value || "";
 
       var rows = list.filter(function(p) {
         if (quickStatus && p.status !== quickStatus) return false;
         if (!q) return true;
         var hay = [
           p.name, p.uniqueCode, p.loginID, p.phoneNumber, p.bankNumber, p.nid,
-          p.status, p.salesPoint, p.area, p.designation, p.resignRemarks, p.resignDate
+          p.status, p.salesPoint, p.area, p.designation, p.resignRemarks, p.resignDate, p.email
         ].join(" ").toLowerCase();
         return hay.indexOf(q) >= 0;
       }).sort(function(a, b) {
@@ -3941,31 +4535,26 @@
 
       if (countEl) countEl.textContent = rows.length + " Employee" + (rows.length === 1 ? "" : "s");
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;opacity:.7;padding:18px;">No matching employees found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;opacity:.7;padding:18px;">No matching employees found.</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(function(p) {
-        var isSel = p.uniqueCode === selectedUid;
         var uidEsc = escapeHtml_(p.uniqueCode).replace(/'/g, "&#39;");
         var pill = p.status === "Inactive"
-          ? '<span class="hr-pill inactive" style="padding:2px 8px;font-size:11px;">Inactive</span>'
-          : '<span class="hr-pill active" style="padding:2px 8px;font-size:11px;">Active</span>';
-        var photoHtml = p.profilePictureUrl
-          ? '<img class="hr-table-thumb" src="' + escapeHtml_(getDirectImageUrl(p.profilePictureUrl)) + '" alt="" onclick="event.stopPropagation();showImageZoom(this)">'
-          : '<span style="opacity:.5;font-size:11px;">—</span>';
-        return '<tr class="' + (isSel ? 'selected-row' : '') + '" onclick="selectHrUniqueCode_(\'' + uidEsc + '\')">'
-          + '<td>' + photoHtml + '</td>'
-          + '<td>' + escapeHtml_(p.loginID || "—") + '</td>'
+          ? '<span class="hr-pill inactive" style="padding:3px 10px;font-size:11px;">Inactive</span>'
+          : '<span class="hr-pill active" style="padding:3px 10px;font-size:11px;">Active</span>';
+        var avHtml = p.profilePictureUrl
+          ? '<img class="hrx-av-circle" src="' + escapeHtml_(getDirectImageUrl(p.profilePictureUrl)) + '" alt="" onclick="event.stopPropagation();showImageZoom(this)">'
+          : '<span class="hrx-av-circle">' + escapeHtml_(hrxInitials_(p.name)) + '</span>';
+        var subMeta = [p.loginID, p.email].filter(Boolean).join(" · ");
+        return '<tr onclick="openHrxProfileView_(\'' + uidEsc + '\')">'
           + '<td><b>' + escapeHtml_(p.uniqueCode || "—") + '</b></td>'
-          + '<td><b>' + escapeHtml_(p.name || "—") + '</b></td>'
+          + '<td><div class="hrx-emp-cell">' + avHtml + '<div><b>' + escapeHtml_(p.name || "—") + '</b><div style="font-size:11.5px;opacity:.72;">' + escapeHtml_(subMeta || "—") + '</div></div></div></td>'
+          + '<td>' + escapeHtml_(p.designation || "—") + '</td>'
+          + '<td>' + escapeHtml_(p.salesPoint || "—") + (p.area ? (' <span style="opacity:.7;font-size:11.5px;">(' + escapeHtml_(p.area) + ')</span>') : '') + '</td>'
           + '<td>' + escapeHtml_(p.phoneNumber || "—") + '</td>'
-          + '<td>' + escapeHtml_(p.bankNumber || "—") + '</td>'
-          + '<td>' + escapeHtml_(p.nid || "—") + '</td>'
-          + '<td>' + escapeHtml_(p.joiningDate || "—") + '</td>'
-          + '<td>' + escapeHtml_(p.lastWorkingDate || "—") + '</td>'
           + '<td>' + pill + '</td>'
-          + '<td>' + escapeHtml_(p.resignDate || "—") + '</td>'
-          + '<td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;" title="' + escapeHtml_(p.resignRemarks || "") + '">' + escapeHtml_(p.resignRemarks || "—") + '</td>'
+          + '<td style="text-align:center;"><button type="button" class="hrx-eye-btn" title="View Employee Profile" onclick="event.stopPropagation();openHrxProfileView_(\'' + uidEsc + '\')">&#128065;</button></td>'
           + '</tr>';
       }).join("");
     }
@@ -4220,9 +4809,7 @@
     function saveSelectedHrProfile_() {
       var actorID = fieldLeaderHrMode_ ? currentUserID : (sessionStorage.getItem("adminUserID") || "");
       var actorToken = fieldLeaderHrMode_ ? currentSessionToken : (sessionStorage.getItem("adminSessionToken") || currentSessionToken || "");
-      var selectedUid = (document.getElementById("hrFilterEmployee") || {}).value || "";
-      var list = (adminDataCache && adminDataCache.hrEmployeeProfiles) || [];
-      var emp = list.find(function(p) { return p.uniqueCode === selectedUid; });
+      var emp = getCurrentHrxEmployee_();
       if (!emp) return;
       var statusVal = document.getElementById("hrEditStatus").value;
       var resignDateVal = document.getElementById("hrEditResignDate").value;
@@ -4233,17 +4820,18 @@
       if (st) { st.textContent = "Updating Employee Information..."; st.className = "us-status"; }
 
       google.script.run.withSuccessHandler(function(res) {
-        if (btn) { btn.disabled = false; btn.textContent = "Save HR Status & Remarks"; }
+        if (btn) { btn.disabled = false; btn.textContent = "Save Details"; }
         if (res && res.success) {
           emp.status = res.status;
           emp.resignDate = res.resignDate;
           emp.resignRemarks = res.resignRemarks;
           emp.autoResigned = false;
           initHrProfileView_();
+          renderHrxProfileView_();
           if (st) { st.textContent = "Saved successfully!"; st.className = "us-status ok"; }
         }
       }).withFailureHandler(function(err) {
-        if (btn) { btn.disabled = false; btn.textContent = "Save HR Status & Remarks"; }
+        if (btn) { btn.disabled = false; btn.textContent = "Save Details"; }
         if (st) { st.textContent = err && err.message ? err.message : String(err); st.className = "us-status error"; }
       }).saveEmployeeHrRecord(actorID, actorToken, {
         uniqueCode: emp.uniqueCode,
@@ -4258,9 +4846,7 @@
     function rejoinSelectedHrProfile_() {
       var actorID = fieldLeaderHrMode_ ? currentUserID : (sessionStorage.getItem("adminUserID") || "");
       var actorToken = fieldLeaderHrMode_ ? currentSessionToken : (sessionStorage.getItem("adminSessionToken") || currentSessionToken || "");
-      var selectedUid = (document.getElementById("hrFilterEmployee") || {}).value || "";
-      var list = (adminDataCache && adminDataCache.hrEmployeeProfiles) || [];
-      var emp = list.find(function(p) { return p.uniqueCode === selectedUid; });
+      var emp = getCurrentHrxEmployee_();
       if (!emp) return;
       if (!confirm("Rejoin " + (emp.name || emp.uniqueCode) + "? Previous tenure & resign remarks will be saved in Rejoin History.")) return;
       var rejoinDateVal = (document.getElementById("hrRejoinDateInput") || {}).value || "";
@@ -4281,6 +4867,7 @@
           emp.loginID = res.loginID || emp.loginID;
           emp.autoResigned = false;
           initHrProfileView_();
+          renderHrxProfileView_();
           if (st) { st.textContent = "Employee rejoined & marked Active!"; st.className = "us-status ok"; }
         }
       }).withFailureHandler(function(err) {
@@ -5856,18 +6443,12 @@
       var appearance = document.getElementById("appearanceTools");
       var filters = document.querySelector("#adminSection .admin-filter-controls");
       var quickControls = document.getElementById("adminQuickControls");
+      var quickModalBody = document.getElementById("adminQuickToolsModalBody");
       if (nav && filters) titlebar.insertBefore(filters, nav.nextSibling);
       if (titlebar && appearance) titlebar.appendChild(appearance);
-      if (filters && quickControls) filters.appendChild(quickControls);
+      if (quickModalBody && quickControls) quickModalBody.appendChild(quickControls);
     })();
   </script>
-<script>
-(function(){
-  var header=document.querySelector('#adminSection .admin-header-line');
-  var tools=document.getElementById('adminQuickControls');
-  if(header&&tools){tools.classList.add('admin-quick-inline');header.appendChild(tools);}
-})();
-</script>
 </body>
 </html>
 
