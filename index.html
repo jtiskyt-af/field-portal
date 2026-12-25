@@ -973,6 +973,139 @@
       #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] { grid-template-columns: 1fr !important; }
       #adminSection #dailySummarySections > .summary-panel[aria-label="BA Submission Summary"] > .submission-split { grid-template-columns: 1fr 1fr !important; }
     }
+
+    /* Admin Role Badge & User Management Settings Modal */
+    .admin-role-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--theme-border, rgba(212,175,55,.45));
+      background: rgba(16, 211, 161, 0.14); color: var(--theme-accent, #e5c158);
+      letter-spacing: 0.2px; white-space: nowrap;
+    }
+    .admin-role-pill.view-only {
+      background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45);
+    }
+    body[data-theme="white"] .admin-role-pill.view-only {
+      background: #e0f2fe; color: #0369a1; border-color: #7dd3fc;
+    }
+    .admin-users-trigger {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--theme-accent, #e5c158);
+      background: rgba(255,255,255,.07); color: var(--theme-accent, #e5c158);
+      cursor: pointer; width: auto; margin: 0; white-space: nowrap;
+      transition: background .15s ease, transform .12s ease;
+    }
+    .admin-users-trigger:hover { background: rgba(255,255,255,.15); transform: translateY(-1px); }
+    .admin-users-trigger.hidden { display: none !important; }
+    .admin-users-trigger svg { width: 14px; height: 14px; flex: none; }
+
+    .user-settings-backdrop {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(4, 10, 14, 0.78); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .user-settings-backdrop.hidden { display: none !important; }
+    .user-settings-modal {
+      width: min(1120px, 100%); max-height: 92vh; overflow: hidden;
+      display: flex; flex-direction: column;
+      background: var(--theme-panel, #111c21); color: var(--theme-text, #edf2f4);
+      border: 1px solid var(--theme-border, rgba(212,175,55,.4));
+      border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    }
+    body[data-theme="white"] .user-settings-modal { background: #ffffff; color: #1f2937; border-color: #cbd5e1; }
+    .user-settings-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px; border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.14));
+    }
+    .user-settings-header h3 { margin: 0; font-size: 16px; color: var(--theme-accent, #e5c158); display: flex; align-items: center; gap: 8px; }
+    .user-settings-header p { margin: 2px 0 0; font-size: 12px; opacity: 0.78; }
+    .user-settings-close {
+      width: 32px; height: 32px; padding: 0; margin: 0; border-radius: 8px;
+      background: rgba(255,255,255,.08); color: inherit; border: 1px solid var(--theme-border, rgba(255,255,255,.2));
+      font-size: 18px; line-height: 1; cursor: pointer;
+    }
+    .user-settings-body {
+      padding: 16px 18px; overflow-y: auto;
+      display: grid; grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .user-settings-body { grid-template-columns: 1fr; }
+    }
+    .us-panel {
+      background: rgba(255,255,255,.03); border: 1px solid var(--theme-border, rgba(255,255,255,.12));
+      border-radius: 10px; padding: 14px;
+    }
+    body[data-theme="white"] .us-panel { background: #f8fafc; border-color: #e2e8f0; }
+    .us-panel h4 { margin: 0 0 10px; font-size: 14px; color: var(--theme-accent, #e5c158); }
+    .us-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .us-field { margin-bottom: 10px; }
+    .us-field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; opacity: 0.9; }
+    .us-field input[type="text"], .us-field input[type="password"], .us-field select {
+      width: 100%; box-sizing: border-box; padding: 7px 9px; font-size: 13px; border-radius: 6px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.2)); background: rgba(0,0,0,.22); color: inherit; margin: 0;
+    }
+    body[data-theme="white"] .us-field input[type="text"],
+    body[data-theme="white"] .us-field input[type="password"],
+    body[data-theme="white"] .us-field select { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+    .us-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+    .us-preset-btn {
+      width: auto; margin: 0; padding: 4px 9px; font-size: 11px; font-weight: 700; border-radius: 999px;
+      background: rgba(255,255,255,.08); color: inherit; border: 1px solid var(--theme-border, rgba(255,255,255,.22));
+      cursor: pointer;
+    }
+    .us-preset-btn:hover { border-color: var(--theme-accent, #e5c158); color: var(--theme-accent, #e5c158); }
+    .us-checks { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 6px; }
+    .us-check-item {
+      display: flex; align-items: center; gap: 8px; font-size: 12.5px; cursor: pointer;
+      padding: 5px 8px; border-radius: 6px; background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+    }
+    body[data-theme="white"] .us-check-item { background: #ffffff; border-color: #e2e8f0; }
+    .us-check-item input[type="checkbox"] { width: auto; margin: 0; accent-color: var(--theme-accent, #10d3a1); }
+    .us-area-box {
+      max-height: 115px; overflow-y: auto; padding: 6px; border-radius: 6px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.16)); background: rgba(0,0,0,.18);
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+    }
+    body[data-theme="white"] .us-area-box { background: #ffffff; border-color: #cbd5e1; }
+    .us-area-chip {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 12px;
+      padding: 3px 7px; border-radius: 5px; background: rgba(255,255,255,.06); cursor: pointer;
+    }
+    body[data-theme="white"] .us-area-chip { background: #f1f5f9; }
+    .us-area-chip input { width: auto; margin: 0; }
+    .us-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .us-actions button { width: auto; margin: 0; padding: 8px 14px; font-size: 13px; font-weight: 700; border-radius: 7px; cursor: pointer; }
+    .us-btn-primary { background: var(--theme-accent, #10d3a1); color: #091316; border: 0; }
+    .us-btn-secondary { background: rgba(255,255,255,.08); color: inherit; border: 1px solid var(--theme-border, rgba(255,255,255,.2)); }
+    .us-status { margin-top: 8px; font-size: 12.5px; min-height: 18px; }
+    .us-status.error { color: #f87171; }
+    .us-status.ok { color: #34d399; }
+    .us-table-wrap { overflow-x: auto; max-height: 520px; }
+    .us-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .us-table th, .us-table td { padding: 8px 7px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.1); vertical-align: top; }
+    body[data-theme="white"] .us-table th, body[data-theme="white"] .us-table td { border-bottom-color: #e2e8f0; }
+    .us-perm-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .us-perm-tag {
+      font-size: 10.5px; padding: 2px 6px; border-radius: 4px;
+      background: rgba(16, 211, 161, 0.14); color: var(--theme-accent, #4ce2c1);
+      border: 1px solid rgba(16, 211, 161, 0.28); white-space: nowrap;
+    }
+    body[data-theme="white"] .us-perm-tag { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .us-badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+    .us-badge.edit { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .us-badge.view { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .us-badge.inactive { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    body[data-theme="white"] .us-badge.edit { background: #fef3c7; color: #b45309; }
+    body[data-theme="white"] .us-badge.view { background: #e0f2fe; color: #0369a1; }
+    body[data-theme="white"] .us-badge.inactive { background: #fee2e2; color: #b91c1c; }
+    .us-row-btns { display: flex; gap: 5px; }
+    .us-mini-btn {
+      width: auto; margin: 0; padding: 4px 8px; font-size: 11px; font-weight: 700; border-radius: 5px;
+      cursor: pointer; border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(255,255,255,.07); color: inherit;
+    }
+    .us-mini-btn.danger { border-color: rgba(248,113,113,.45); color: #f87171; }
   </style>
 </head>
 <body>
@@ -1177,7 +1310,7 @@
       </nav>
     </div>
     <div class="admin-header-line">
-      <span>Welcome, <b>Admin</b><a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a></span>
+      <span>Welcome, <b id="adminWelcomeName">Admin</b> <span id="adminRoleBadge" class="admin-role-pill hidden"></span><button id="adminUserSettingsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminUserSettingsModal()" title="Create & Manage Admin / Area Admin / Viewer Users"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Users &amp; Access</span></button><a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a></span>
       <div class="admin-filter-controls">
         <div id="activityDateControls">
           <label>Select Date:</label>
@@ -1470,13 +1603,146 @@
       </div>
       <div style="margin:10px 0;">
         <input type="text" id="activeEmployeeSearch" onkeyup="filterAdminTableData()" placeholder="Search employee data..." style="max-width:400px;">
-        <button type="button" onclick="downloadActiveEmployeeExcel()" style="width:auto;padding:8px 14px;margin:0 0 0 8px;">Employee List Excel Download</button>
+        <button id="activeEmployeeExcelBtn" type="button" onclick="downloadActiveEmployeeExcel()" style="width:auto;padding:8px 14px;margin:0 0 0 8px;">Employee List Excel Download</button>
       </div>
       <div style="overflow-x:auto;max-height:450px;">
         <table id="activeEmployeeTable">
           <thead id="activeEmployeeTableHeader"><tr><th>Profile Picture</th><th>Login ID</th><th>Unique Code</th><th>Name</th><th>Phone Number</th><th>Bank/Bkash Number</th><th>Payment Method</th><th>Joining Date</th><th>NID / BC</th><th>Emergency Contact</th><th>Campaign Name</th><th>Last Login</th></tr></thead>
           <tbody id="activeEmployeeTableBody"></tbody>
         </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin User & Permission Settings Modal -->
+  <div id="adminUserSettingsModal" class="user-settings-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="userSettingsModalTitle">
+    <div class="user-settings-modal">
+      <div class="user-settings-header">
+        <div>
+          <h3 id="userSettingsModalTitle">Users &amp; Access Control (Admin Users Sheet)</h3>
+          <p>Create separate Admin, Area Admin, or View-Only accounts outside BA / SUP / CAC logins with granular permissions.</p>
+        </div>
+        <button type="button" class="user-settings-close" onclick="closeAdminUserSettingsModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="user-settings-body">
+        <div class="us-panel">
+          <h4 id="usFormTitle">Create New Dashboard User</h4>
+          <input type="hidden" id="usOriginalUserID" value="">
+          <div class="us-grid-2">
+            <div class="us-field">
+              <label for="usUserID">User ID *</label>
+              <input type="text" id="usUserID" autocomplete="off" placeholder="e.g. dhaka_admin">
+            </div>
+            <div class="us-field">
+              <label for="usPassword">Password <span id="usPassHint">*</span></label>
+              <input type="text" id="usPassword" autocomplete="off" placeholder="Enter password">
+            </div>
+          </div>
+          <div class="us-grid-2">
+            <div class="us-field">
+              <label for="usFullName">Display Name</label>
+              <input type="text" id="usFullName" autocomplete="off" placeholder="e.g. Rahim (Dhaka)">
+            </div>
+            <div class="us-field">
+              <label for="usStatus">Status</label>
+              <select id="usStatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive (Blocked)</option>
+              </select>
+            </div>
+          </div>
+          <div class="us-grid-2">
+            <div class="us-field">
+              <label for="usRolePreset">Role</label>
+              <select id="usRolePreset" onchange="onUsRolePresetChange_()">
+                <option value="Viewer">Viewer (View Only)</option>
+                <option value="Area Admin">Area Admin</option>
+                <option value="Admin">Admin</option>
+                <option value="Super Admin">Super Admin</option>
+                <option value="Custom">Custom Role...</option>
+              </select>
+            </div>
+            <div class="us-field" id="usCustomRoleWrap" style="display:none;">
+              <label for="usCustomRole">Custom Role Name</label>
+              <input type="text" id="usCustomRole" autocomplete="off" placeholder="e.g. Regional Manager">
+            </div>
+          </div>
+
+          <div class="us-field">
+            <label>Area Access Scope</label>
+            <div style="display:flex;gap:12px;font-size:12.5px;margin-top:3px;">
+              <label style="display:inline-flex;align-items:center;gap:5px;font-weight:normal;cursor:pointer;margin:0;">
+                <input type="radio" name="usAreaScope" value="all" checked onchange="toggleUserAreaScope_()" style="width:auto;margin:0;"> All Areas
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-weight:normal;cursor:pointer;margin:0;">
+                <input type="radio" name="usAreaScope" value="specific" onchange="toggleUserAreaScope_()" style="width:auto;margin:0;"> Specific Area(s)
+              </label>
+            </div>
+            <div id="usAreaListWrap" class="hidden">
+              <div id="usAreaCheckboxes" class="us-area-box"></div>
+            </div>
+          </div>
+
+          <div class="us-field">
+            <label>Allowed Dashboard Tabs</label>
+            <div class="us-checks" style="grid-template-columns:1fr 1fr;">
+              <label class="us-check-item"><input type="checkbox" id="usTabDaily" checked> <span>Daily Activities</span></label>
+              <label class="us-check-item"><input type="checkbox" id="usTabSalesPoint" checked> <span>Sales Point-wise</span></label>
+              <label class="us-check-item"><input type="checkbox" id="usTabSupCac" checked> <span>SUP / CAC</span></label>
+              <label class="us-check-item"><input type="checkbox" id="usTabActiveEmp" checked> <span>Active Employees</span></label>
+            </div>
+          </div>
+
+          <div class="us-field">
+            <label>Action Permissions (Quick Presets)</label>
+            <div class="us-presets">
+              <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('view')">View Only</button>
+              <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('area_view')">Area View + Export</button>
+              <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('editor')">Editor (No User Mgmt)</button>
+              <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('full')">Full Admin</button>
+            </div>
+            <div class="us-checks">
+              <label class="us-check-item"><input type="checkbox" checked disabled> <span><b>Dashboard View</b> (Always enabled)</span></label>
+              <label class="us-check-item"><input type="checkbox" id="usPermExport"> <span><b>Export Excel</b> (Active Employee Excel Download)</span></label>
+              <label class="us-check-item"><input type="checkbox" id="usPermUploadReport"> <span><b>Edit: Daily Excel Upload</b> (My Report Upload)</span></label>
+              <label class="us-check-item"><input type="checkbox" id="usPermAnnouncement"> <span><b>Edit: Announcement Upload</b> (PDF / Image)</span></label>
+              <label class="us-check-item"><input type="checkbox" id="usPermAppearance"> <span><b>Edit: Theme &amp; Font Settings</b></span></label>
+              <label class="us-check-item"><input type="checkbox" id="usPermEmployeeAccess"> <span><b>Edit: Employee 7-Day Report &amp; Active Submit</b></span></label>
+              <label class="us-check-item"><input type="checkbox" id="usPermManageUsers"> <span><b>Admin: Manage Users &amp; Permissions</b></span></label>
+            </div>
+          </div>
+
+          <div class="us-actions">
+            <button type="button" id="usSaveBtn" class="us-btn-primary" onclick="submitAdminUserForm_()">Save User</button>
+            <button type="button" class="us-btn-secondary" onclick="resetAdminUserForm_()">Clear / New</button>
+          </div>
+          <div id="usFormStatus" class="us-status" aria-live="polite"></div>
+        </div>
+
+        <div class="us-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <h4 style="margin:0;">Existing Admin Users (<span id="usUserCount">0</span>)</h4>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="text" id="usSearchInput" oninput="renderAdminUsersTable_()" placeholder="Search user, role, area..." style="width:185px;padding:5px 8px;font-size:12px;margin:0;">
+              <button type="button" class="us-mini-btn" onclick="loadAdminUsersList_()">Refresh</button>
+            </div>
+          </div>
+          <div class="us-table-wrap">
+            <table class="us-table">
+              <thead>
+                <tr>
+                  <th>User ID / Name</th>
+                  <th>Role &amp; Area</th>
+                  <th>Access &amp; Permissions</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usUsersTableBody">
+                <tr><td colspan="4" style="text-align:center;opacity:.75;padding:18px;">Click Refresh to load users...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1758,7 +2024,7 @@
       var oldAdminToken = sessionStorage.getItem("adminSessionToken") || "";
       try { if (oldAdminID) localStorage.removeItem("portal_admin_summary_v1_" + oldAdminID.toLowerCase()); } catch (ignored) {}
       if (oldAdminID && oldAdminToken) google.script.run.revokeAdminSession(oldAdminID, oldAdminToken);
-      ["isAdminLoggedIn", "adminUserID", "adminSessionToken", "isAreaAdmin", "adminArea"].forEach(function(key) { sessionStorage.removeItem(key); });
+      ["isAdminLoggedIn", "adminUserID", "adminSessionToken", "isAreaAdmin", "adminArea", "adminPermissions", "adminRole", "adminName", "adminAccessMode"].forEach(function(key) { sessionStorage.removeItem(key); });
       document.getElementById("adminSection").classList.add("hidden");
       document.getElementById("loginSection").classList.remove("hidden");
       document.getElementById("loginError").textContent = message || "Admin session expired. Please log in again.";
@@ -1768,7 +2034,7 @@
       var oldAdminToken = sessionStorage.getItem("adminSessionToken") || "";
       try { if (oldAdminID) localStorage.removeItem("portal_admin_summary_v1_" + oldAdminID.toLowerCase()); } catch (ignored) {}
       if (oldAdminID && oldAdminToken) google.script.run.revokeAdminSession(oldAdminID, oldAdminToken);
-      ["isAdminLoggedIn", "adminUserID", "adminSessionToken", "isAreaAdmin", "adminArea"].forEach(function(key) {
+      ["isAdminLoggedIn", "adminUserID", "adminSessionToken", "isAreaAdmin", "adminArea", "adminPermissions", "adminRole", "adminName", "adminAccessMode"].forEach(function(key) {
         sessionStorage.removeItem(key);
       });
       setPortalAnnouncementButtonsVisible_(false);
@@ -2160,6 +2426,10 @@
             sessionStorage.setItem("adminSessionToken", res.sessionToken || "");
             sessionStorage.setItem("isAreaAdmin", res.isAreaAdmin ? "true" : "false");
             sessionStorage.setItem("adminArea", res.adminArea || "");
+            if (res.adminPermissions) sessionStorage.setItem("adminPermissions", JSON.stringify(res.adminPermissions));
+            if (res.adminRole) sessionStorage.setItem("adminRole", res.adminRole);
+            if (res.adminName) sessionStorage.setItem("adminName", res.adminName);
+            if (res.adminAccessMode) sessionStorage.setItem("adminAccessMode", res.adminAccessMode);
             document.getElementById("adminSection").classList.remove("hidden");
             loadAdminData(res.adminUserID || u);
           } else if (res.isTest) {
@@ -2474,17 +2744,430 @@
       } else saveWithPicture("");
     }
 
+    function getAdminPermissions_(res) {
+      var src = (res && res.adminPermissions) || (adminDataCache && adminDataCache.adminPermissions) || null;
+      if (!src) {
+        try { src = JSON.parse(sessionStorage.getItem("adminPermissions") || "null"); } catch (ignored) {}
+      }
+      if (src && typeof src === "object") {
+        var hasTab = function(k) { return Object.prototype.hasOwnProperty.call(src, k); };
+        return {
+          viewDashboard: true,
+          tabDailyActivities: hasTab("tabDailyActivities") ? !!src.tabDailyActivities : true,
+          tabSalesPointWise: hasTab("tabSalesPointWise") ? !!src.tabSalesPointWise : true,
+          tabSupCac: hasTab("tabSupCac") ? !!src.tabSupCac : true,
+          tabActiveEmployees: hasTab("tabActiveEmployees") ? !!src.tabActiveEmployees : true,
+          exportExcel: !!src.exportExcel,
+          uploadReport: !!src.uploadReport,
+          uploadAnnouncement: !!src.uploadAnnouncement,
+          editAppearance: !!src.editAppearance,
+          employeeAccess: !!src.employeeAccess,
+          manageUsers: !!src.manageUsers
+        };
+      }
+      var isArea = !!(res ? res.isAreaAdmin : (adminDataCache && adminDataCache.isAreaAdmin));
+      return {
+        viewDashboard: true,
+        tabDailyActivities: true,
+        tabSalesPointWise: true,
+        tabSupCac: true,
+        tabActiveEmployees: true,
+        exportExcel: true,
+        uploadReport: !isArea,
+        uploadAnnouncement: !isArea,
+        editAppearance: !isArea,
+        employeeAccess: !isArea,
+        manageUsers: !isArea
+      };
+    }
+
+    function applyAdminPermissionsUI_(res) {
+      var perms = getAdminPermissions_(res);
+      var uploadControl = document.getElementById("myReportUploadControl");
+      if (uploadControl) uploadControl.style.display = perms.uploadReport ? "flex" : "none";
+      var announcementControl = document.getElementById("adminAnnouncementControl");
+      if (announcementControl) announcementControl.style.display = perms.uploadAnnouncement ? "flex" : "none";
+      var employeeAccess = document.getElementById("adminEmployeeAccessControl");
+      if (employeeAccess) employeeAccess.style.display = perms.employeeAccess ? "flex" : "none";
+      var quickBar = document.getElementById("adminQuickControls");
+      if (quickBar) {
+        var anyQuickVisible = !!(perms.uploadReport || perms.uploadAnnouncement || perms.employeeAccess);
+        quickBar.style.display = anyQuickVisible ? "flex" : "none";
+      }
+      var appearanceTools = document.getElementById("appearanceTools");
+      if (appearanceTools) appearanceTools.classList.toggle("hidden", !perms.editAppearance);
+      var userSettingsBtn = document.getElementById("adminUserSettingsBtn");
+      if (userSettingsBtn) userSettingsBtn.classList.toggle("hidden", !perms.manageUsers);
+      var excelBtn = document.getElementById("activeEmployeeExcelBtn");
+      if (excelBtn) excelBtn.style.display = perms.exportExcel ? "" : "none";
+
+      // Apply per-tab dashboard permissions
+      var tabPermMap = {
+        daily_activities: !!perms.tabDailyActivities,
+        sales_point_wise: !!perms.tabSalesPointWise,
+        SUP_CAC: !!perms.tabSupCac,
+        active_employees: !!perms.tabActiveEmployees
+      };
+      var allowedTabs = Object.keys(tabPermMap).filter(function(k) { return tabPermMap[k]; });
+      document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(btn) {
+        var r = btn.getAttribute("data-report");
+        btn.style.display = tabPermMap[r] ? "" : "none";
+      });
+      var reportSelect = document.getElementById("adminReportFilter");
+      if (reportSelect) {
+        Array.from(reportSelect.options).forEach(function(opt) {
+          var allowed = !!tabPermMap[opt.value];
+          opt.hidden = !allowed;
+          opt.disabled = !allowed;
+        });
+        if (allowedTabs.length && !tabPermMap[reportSelect.value]) {
+          reportSelect.value = allowedTabs[0];
+          document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-report") === allowedTabs[0]);
+          });
+        }
+      }
+
+      var welcomeName = document.getElementById("adminWelcomeName");
+      var displayName = (res && res.adminName) || sessionStorage.getItem("adminName") || sessionStorage.getItem("adminUserID") || "Admin";
+      if (welcomeName) welcomeName.textContent = displayName;
+      var roleBadge = document.getElementById("adminRoleBadge");
+      var roleText = (res && res.adminRole) || sessionStorage.getItem("adminRole") || (res && res.isAreaAdmin ? "Area Admin" : "Admin");
+      var accessMode = (res && res.adminAccessMode) || sessionStorage.getItem("adminAccessMode") || ((perms.uploadReport || perms.uploadAnnouncement || perms.editAppearance || perms.employeeAccess || perms.manageUsers) ? "Edit" : "View Only");
+      if (roleBadge) {
+        roleBadge.textContent = roleText + " · " + accessMode;
+        roleBadge.classList.toggle("view-only", accessMode === "View Only");
+        roleBadge.classList.remove("hidden");
+      }
+    }
+
+    var adminUsersListCache_ = [];
+    var adminAvailableAreasCache_ = [];
+
+    function openAdminUserSettingsModal() {
+      var perms = getAdminPermissions_();
+      if (!perms.manageUsers) return;
+      var modal = document.getElementById("adminUserSettingsModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      resetAdminUserForm_();
+      if (adminDataCache && Array.isArray(adminDataCache.availableAreas)) {
+        adminAvailableAreasCache_ = adminDataCache.availableAreas.slice();
+        renderUserAreaCheckboxes_([]);
+      }
+      loadAdminUsersList_();
+    }
+
+    function closeAdminUserSettingsModal() {
+      var modal = document.getElementById("adminUserSettingsModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function onUsRolePresetChange_() {
+      var sel = document.getElementById("usRolePreset");
+      var customWrap = document.getElementById("usCustomRoleWrap");
+      if (!sel || !customWrap) return;
+      customWrap.style.display = sel.value === "Custom" ? "block" : "none";
+      if (!document.getElementById("usOriginalUserID").value) {
+        if (sel.value === "Viewer") applyUserPermissionPreset_("view");
+        else if (sel.value === "Area Admin") {
+          applyUserPermissionPreset_("area_view");
+          var specRadio = document.querySelector('input[name="usAreaScope"][value="specific"]');
+          if (specRadio) { specRadio.checked = true; toggleUserAreaScope_(); }
+        } else if (sel.value === "Admin") applyUserPermissionPreset_("editor");
+        else if (sel.value === "Super Admin") applyUserPermissionPreset_("full");
+      }
+    }
+
+    function toggleUserAreaScope_() {
+      var checked = document.querySelector('input[name="usAreaScope"]:checked');
+      var wrap = document.getElementById("usAreaListWrap");
+      if (wrap) wrap.classList.toggle("hidden", !checked || checked.value !== "specific");
+    }
+
+    function renderUserAreaCheckboxes_(selectedAreas) {
+      var box = document.getElementById("usAreaCheckboxes");
+      if (!box) return;
+      var selectedSet = {};
+      (selectedAreas || []).forEach(function(a) { selectedSet[String(a || "").trim().toLowerCase()] = true; });
+      var areas = adminAvailableAreasCache_.slice();
+      (selectedAreas || []).forEach(function(a) {
+        var cleanA = String(a || "").trim();
+        if (cleanA && !areas.some(function(x) { return x.toLowerCase() === cleanA.toLowerCase(); })) areas.push(cleanA);
+      });
+      if (!areas.length) {
+        box.innerHTML = '<span style="font-size:12px;opacity:.75;">No areas found in MasterData yet.</span>';
+        return;
+      }
+      box.innerHTML = areas.map(function(area) {
+        var isChecked = !!selectedSet[area.toLowerCase()];
+        return '<label class="us-area-chip"><input type="checkbox" class="us-area-checkbox" value="' + escapeHtml_(area) + '"' + (isChecked ? ' checked' : '') + '><span>' + escapeHtml_(area) + '</span></label>';
+      }).join("");
+    }
+
+    function applyUserPermissionPreset_(preset) {
+      var set = function(id, val) { var el = document.getElementById(id); if (el) el.checked = !!val; };
+      if (preset === "view") {
+        set("usPermExport", false); set("usPermUploadReport", false); set("usPermAnnouncement", false);
+        set("usPermAppearance", false); set("usPermEmployeeAccess", false); set("usPermManageUsers", false);
+      } else if (preset === "area_view") {
+        set("usPermExport", true); set("usPermUploadReport", false); set("usPermAnnouncement", false);
+        set("usPermAppearance", false); set("usPermEmployeeAccess", false); set("usPermManageUsers", false);
+      } else if (preset === "editor") {
+        set("usPermExport", true); set("usPermUploadReport", true); set("usPermAnnouncement", true);
+        set("usPermAppearance", true); set("usPermEmployeeAccess", true); set("usPermManageUsers", false);
+      } else if (preset === "full") {
+        set("usPermExport", true); set("usPermUploadReport", true); set("usPermAnnouncement", true);
+        set("usPermAppearance", true); set("usPermEmployeeAccess", true); set("usPermManageUsers", true);
+      }
+    }
+
+    function resetAdminUserForm_() {
+      document.getElementById("usFormTitle").textContent = "Create New Dashboard User";
+      document.getElementById("usOriginalUserID").value = "";
+      document.getElementById("usUserID").value = "";
+      document.getElementById("usPassword").value = "";
+      document.getElementById("usPassword").placeholder = "Enter password";
+      document.getElementById("usPassHint").textContent = "*";
+      document.getElementById("usFullName").value = "";
+      document.getElementById("usStatus").value = "active";
+      document.getElementById("usRolePreset").value = "Viewer";
+      document.getElementById("usCustomRole").value = "";
+      document.getElementById("usCustomRoleWrap").style.display = "none";
+      var allRadio = document.querySelector('input[name="usAreaScope"][value="all"]');
+      if (allRadio) allRadio.checked = true;
+      toggleUserAreaScope_();
+      renderUserAreaCheckboxes_([]);
+      document.getElementById("usTabDaily").checked = true;
+      document.getElementById("usTabSalesPoint").checked = true;
+      document.getElementById("usTabSupCac").checked = true;
+      document.getElementById("usTabActiveEmp").checked = true;
+      applyUserPermissionPreset_("view");
+      setUsFormStatus_("", "");
+    }
+
+    function setUsFormStatus_(msg, type) {
+      var el = document.getElementById("usFormStatus");
+      if (!el) return;
+      el.textContent = msg || "";
+      el.className = "us-status" + (type ? (" " + type) : "");
+    }
+
+    function loadAdminUsersList_() {
+      var adminID = sessionStorage.getItem("adminUserID") || "";
+      var adminToken = sessionStorage.getItem("adminSessionToken") || currentSessionToken || "";
+      var tbody = document.getElementById("usUsersTableBody");
+      if (tbody) tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;opacity:.75;padding:18px;">Loading users...</td></tr>';
+      google.script.run.withSuccessHandler(function(res) {
+        if (!res || !res.success) {
+          if (tbody) tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#f87171;padding:18px;">Could not load users.</td></tr>';
+          return;
+        }
+        adminUsersListCache_ = Array.isArray(res.users) ? res.users : [];
+        if (Array.isArray(res.areas) && res.areas.length) {
+          adminAvailableAreasCache_ = res.areas.slice();
+          var checkedAreas = Array.from(document.querySelectorAll(".us-area-checkbox:checked")).map(function(cb) { return cb.value; });
+          renderUserAreaCheckboxes_(checkedAreas);
+        }
+        renderAdminUsersTable_();
+      }).withFailureHandler(function(err) {
+        if (tbody) tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#f87171;padding:18px;">' + escapeHtml_(err && err.message ? err.message : String(err)) + '</td></tr>';
+      }).getAdminUsers(adminID, adminToken);
+    }
+
+    function renderAdminUsersTable_() {
+      var tbody = document.getElementById("usUsersTableBody");
+      var countEl = document.getElementById("usUserCount");
+      var q = String((document.getElementById("usSearchInput") || {}).value || "").trim().toLowerCase();
+      var currentAdminID = String(sessionStorage.getItem("adminUserID") || "").toLowerCase();
+      var rows = adminUsersListCache_.filter(function(u) {
+        if (!q) return true;
+        var hay = [u.userID, u.name, u.role, (u.allowedAreas || []).join(" "), u.accessMode, u.status].join(" ").toLowerCase();
+        return hay.indexOf(q) >= 0;
+      });
+      if (countEl) countEl.textContent = String(rows.length);
+      if (!tbody) return;
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;opacity:.75;padding:18px;">No matching users found.</td></tr>';
+        return;
+      }
+      var permLabels = [
+        ["exportExcel", "Export"],
+        ["uploadReport", "Daily Excel"],
+        ["uploadAnnouncement", "Notice"],
+        ["editAppearance", "Theme"],
+        ["employeeAccess", "Emp Access"],
+        ["manageUsers", "Manage Users"]
+      ];
+      tbody.innerHTML = rows.map(function(u) {
+        var isSelf = String(u.userID || "").toLowerCase() === currentAdminID;
+        var areaText = (u.allowedAreas && u.allowedAreas.length) ? u.allowedAreas.join(", ") : "All Areas";
+        var p = u.permissions || {};
+        var tabItems = [
+          [p.tabDailyActivities !== false, "Daily"],
+          [p.tabSalesPointWise !== false, "Sales Pt"],
+          [p.tabSupCac !== false, "SUP/CAC"],
+          [p.tabActiveEmployees !== false, "Active Emp"]
+        ];
+        var enabledTabNames = tabItems.filter(function(t) { return t[0]; }).map(function(t) { return t[1]; });
+        var tabLabel = enabledTabNames.length === 4 ? "All Tabs" : (enabledTabNames.length ? enabledTabNames.join(", ") : "None");
+        var tags = ['<span class="us-perm-tag">Tabs: ' + escapeHtml_(tabLabel) + '</span>'];
+        permLabels.forEach(function(pair) {
+          if (p[pair[0]]) tags.push('<span class="us-perm-tag">' + pair[1] + '</span>');
+        });
+        var modeBadge = u.accessMode === "Edit"
+          ? '<span class="us-badge edit">Edit</span>'
+          : '<span class="us-badge view">View Only</span>';
+        var statusBadge = u.status === "inactive" ? ' <span class="us-badge inactive">Inactive</span>' : '';
+        var selfTag = isSelf ? ' <span class="us-badge edit">You</span>' : '';
+        return '<tr>'
+          + '<td><b>' + escapeHtml_(u.userID) + '</b>' + selfTag + '<div style="font-size:11.5px;opacity:.78;">' + escapeHtml_(u.name) + '</div></td>'
+          + '<td><div><b>' + escapeHtml_(u.role) + '</b></div><div style="font-size:11.5px;opacity:.8;">Area: ' + escapeHtml_(areaText) + '</div></td>'
+          + '<td><div style="margin-bottom:4px;">' + modeBadge + statusBadge + '</div><div class="us-perm-tags">' + tags.join("") + '</div></td>'
+          + '<td><div class="us-row-btns">'
+          + '<button type="button" class="us-mini-btn" onclick="editAdminUser_(\'' + escapeHtml_(u.userID).replace(/'/g, "&#39;") + '\')">Edit</button>'
+          + (isSelf ? '' : '<button type="button" class="us-mini-btn danger" onclick="confirmDeleteAdminUser_(\'' + escapeHtml_(u.userID).replace(/'/g, "&#39;") + '\')">Delete</button>')
+          + '</div></td>'
+          + '</tr>';
+      }).join("");
+    }
+
+    function editAdminUser_(userID) {
+      var target = adminUsersListCache_.find(function(u) { return String(u.userID || "").toLowerCase() === String(userID || "").toLowerCase(); });
+      if (!target) return;
+      document.getElementById("usFormTitle").textContent = "Edit User: " + target.userID;
+      document.getElementById("usOriginalUserID").value = target.userID;
+      document.getElementById("usUserID").value = target.userID;
+      document.getElementById("usPassword").value = "";
+      document.getElementById("usPassword").placeholder = "Leave blank to keep current password";
+      document.getElementById("usPassHint").textContent = "(optional)";
+      document.getElementById("usFullName").value = target.name || "";
+      document.getElementById("usStatus").value = target.status === "inactive" ? "inactive" : "active";
+
+      var presetOptions = ["Viewer", "Area Admin", "Admin", "Super Admin"];
+      if (presetOptions.indexOf(target.role) >= 0) {
+        document.getElementById("usRolePreset").value = target.role;
+        document.getElementById("usCustomRoleWrap").style.display = "none";
+        document.getElementById("usCustomRole").value = "";
+      } else {
+        document.getElementById("usRolePreset").value = "Custom";
+        document.getElementById("usCustomRoleWrap").style.display = "block";
+        document.getElementById("usCustomRole").value = target.role || "";
+      }
+
+      var hasAreas = Array.isArray(target.allowedAreas) && target.allowedAreas.length > 0;
+      var scopeRadio = document.querySelector('input[name="usAreaScope"][value="' + (hasAreas ? "specific" : "all") + '"]');
+      if (scopeRadio) scopeRadio.checked = true;
+      toggleUserAreaScope_();
+      renderUserAreaCheckboxes_(target.allowedAreas || []);
+
+      var p = target.permissions || {};
+      document.getElementById("usTabDaily").checked = p.tabDailyActivities !== false;
+      document.getElementById("usTabSalesPoint").checked = p.tabSalesPointWise !== false;
+      document.getElementById("usTabSupCac").checked = p.tabSupCac !== false;
+      document.getElementById("usTabActiveEmp").checked = p.tabActiveEmployees !== false;
+      document.getElementById("usPermExport").checked = !!p.exportExcel;
+      document.getElementById("usPermUploadReport").checked = !!p.uploadReport;
+      document.getElementById("usPermAnnouncement").checked = !!p.uploadAnnouncement;
+      document.getElementById("usPermAppearance").checked = !!p.editAppearance;
+      document.getElementById("usPermEmployeeAccess").checked = !!p.employeeAccess;
+      document.getElementById("usPermManageUsers").checked = !!p.manageUsers;
+      setUsFormStatus_("Editing " + target.userID + ". Update fields and click Save User.", "");
+    }
+
+    function submitAdminUserForm_() {
+      var adminID = sessionStorage.getItem("adminUserID") || "";
+      var adminToken = sessionStorage.getItem("adminSessionToken") || currentSessionToken || "";
+      var originalUserID = document.getElementById("usOriginalUserID").value.trim();
+      var userID = document.getElementById("usUserID").value.trim();
+      var password = document.getElementById("usPassword").value.trim();
+      var name = document.getElementById("usFullName").value.trim();
+      var status = document.getElementById("usStatus").value;
+      var rolePreset = document.getElementById("usRolePreset").value;
+      var role = rolePreset === "Custom" ? (document.getElementById("usCustomRole").value.trim() || "Custom User") : rolePreset;
+      var scope = (document.querySelector('input[name="usAreaScope"]:checked') || {}).value || "all";
+      var allowedAreas = scope === "specific"
+        ? Array.from(document.querySelectorAll(".us-area-checkbox:checked")).map(function(cb) { return cb.value; })
+        : [];
+      if (!userID) { setUsFormStatus_("User ID is required.", "error"); return; }
+      if (!originalUserID && !password) { setUsFormStatus_("Password is required for a new user.", "error"); return; }
+      if (scope === "specific" && !allowedAreas.length) {
+        setUsFormStatus_("Select at least one Area or switch Area Scope to All Areas.", "error");
+        return;
+      }
+      var permissions = {
+        viewDashboard: true,
+        tabDailyActivities: !!document.getElementById("usTabDaily").checked,
+        tabSalesPointWise: !!document.getElementById("usTabSalesPoint").checked,
+        tabSupCac: !!document.getElementById("usTabSupCac").checked,
+        tabActiveEmployees: !!document.getElementById("usTabActiveEmp").checked,
+        exportExcel: !!document.getElementById("usPermExport").checked,
+        uploadReport: !!document.getElementById("usPermUploadReport").checked,
+        uploadAnnouncement: !!document.getElementById("usPermAnnouncement").checked,
+        editAppearance: !!document.getElementById("usPermAppearance").checked,
+        employeeAccess: !!document.getElementById("usPermEmployeeAccess").checked,
+        manageUsers: !!document.getElementById("usPermManageUsers").checked
+      };
+      if (!permissions.tabDailyActivities && !permissions.tabSalesPointWise && !permissions.tabSupCac && !permissions.tabActiveEmployees) {
+        setUsFormStatus_("Select at least one Dashboard Tab for this user.", "error");
+        return;
+      }
+      var btn = document.getElementById("usSaveBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
+      setUsFormStatus_("Saving to Admin Users sheet...", "");
+      google.script.run.withSuccessHandler(function(res) {
+        if (btn) { btn.disabled = false; btn.textContent = "Save User"; }
+        if (res && res.success) {
+          adminUsersListCache_ = Array.isArray(res.users) ? res.users : [];
+          renderAdminUsersTable_();
+          resetAdminUserForm_();
+          setUsFormStatus_("User '" + userID + "' saved successfully!", "ok");
+        } else {
+          setUsFormStatus_("Could not save user.", "error");
+        }
+      }).withFailureHandler(function(err) {
+        if (btn) { btn.disabled = false; btn.textContent = "Save User"; }
+        setUsFormStatus_(err && err.message ? err.message : String(err), "error");
+      }).saveAdminUser(adminID, adminToken, {
+        originalUserID: originalUserID,
+        userID: userID,
+        password: password,
+        name: name,
+        role: role,
+        status: status,
+        allowedAreas: allowedAreas,
+        permissions: permissions
+      });
+    }
+
+    function confirmDeleteAdminUser_(userID) {
+      if (!confirm("Delete Admin User '" + userID + "'? They will no longer be able to log in.")) return;
+      var adminID = sessionStorage.getItem("adminUserID") || "";
+      var adminToken = sessionStorage.getItem("adminSessionToken") || currentSessionToken || "";
+      setUsFormStatus_("Deleting '" + userID + "'...", "");
+      google.script.run.withSuccessHandler(function(res) {
+        if (res && res.success) {
+          adminUsersListCache_ = Array.isArray(res.users) ? res.users : [];
+          renderAdminUsersTable_();
+          if (document.getElementById("usOriginalUserID").value.toLowerCase() === String(userID).toLowerCase()) {
+            resetAdminUserForm_();
+          }
+          setUsFormStatus_("Deleted user '" + userID + "'.", "ok");
+        }
+      }).withFailureHandler(function(err) {
+        setUsFormStatus_(err && err.message ? err.message : String(err), "error");
+      }).deleteAdminUser(adminID, adminToken, userID);
+    }
+
     function renderAdminData_(res) {
       adminDataCache = res;
-      var uploadControl = document.getElementById("myReportUploadControl");
-      if (uploadControl) uploadControl.style.display = res.isAreaAdmin ? "none" : "flex";
-      var announcementControl = document.getElementById("adminAnnouncementControl");
-      if (announcementControl) announcementControl.style.display = res.isAreaAdmin ? "none" : "flex";
-      var employeeAccess = document.getElementById("adminEmployeeAccessControl");
-      if (employeeAccess) employeeAccess.style.display = res.isAreaAdmin ? "none" : "flex";
+      if (res && res.adminPermissions) sessionStorage.setItem("adminPermissions", JSON.stringify(res.adminPermissions));
+      if (res && res.adminRole) sessionStorage.setItem("adminRole", res.adminRole);
+      if (res && res.adminName) sessionStorage.setItem("adminName", res.adminName);
+      if (res && res.adminAccessMode) sessionStorage.setItem("adminAccessMode", res.adminAccessMode);
+      applyAdminPermissionsUI_(res);
       if (res.portalConfig) applyPortalConfig_(res.portalConfig);
       renderVaoSummaryCards(res.vaoTypes || []);
-      document.getElementById("appearanceTools").classList.toggle("hidden", !!res.isAreaAdmin);
       var title = document.querySelector("#adminSection h2");
       if (title) title.innerText = (portalConfig.adminHeader || "Admin Dashboard & Reports Portal") + (res.isAreaAdmin && res.adminArea ? (" — " + res.adminArea) : "");
 
@@ -2834,6 +3517,18 @@
     }
 
     function switchAdminDashboard_(reportType) {
+      var perms = getAdminPermissions_();
+      var tabAllowed = {
+        daily_activities: !!perms.tabDailyActivities,
+        sales_point_wise: !!perms.tabSalesPointWise,
+        SUP_CAC: !!perms.tabSupCac,
+        active_employees: !!perms.tabActiveEmployees
+      };
+      if (!tabAllowed[reportType]) {
+        var fallbackTab = Object.keys(tabAllowed).find(function(k) { return tabAllowed[k]; });
+        if (!fallbackTab) return;
+        reportType = fallbackTab;
+      }
       var report = document.getElementById("adminReportFilter");
       if (!report) return;
       report.value = reportType;
@@ -2988,7 +3683,7 @@
       setReportControlHidden("activeEmployeeFilters", !isActiveEmployeeReport);
       setReportControlHidden("allEmployeePeriodsButton", !isActiveEmployeeReport);
       setReportControlHidden("dataRefreshButton", isActiveEmployeeReport);
-      document.getElementById("appearanceTools").classList.toggle("hidden", !!adminDataCache.isAreaAdmin);
+      document.getElementById("appearanceTools").classList.toggle("hidden", !getAdminPermissions_().editAppearance);
       document.getElementById("activeEmployeeSection").classList.toggle("hidden", !isActiveEmployeeReport);
       if (isActiveEmployeeReport) {
         document.getElementById("salesPointSection").classList.add("hidden");
