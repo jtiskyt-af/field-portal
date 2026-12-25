@@ -1129,35 +1129,35 @@
     body[data-theme="white"] .hr-pill.inactive { background: #fee2e2; color: #b91c1c; }
 
     .hr-profile-layout {
-      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(390px, 0.96fr); gap: 14px; align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; align-items: start;
     }
-    @media (max-width: 1120px) { .hr-profile-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 1020px) { .hr-profile-layout { grid-template-columns: 1fr; } }
     .hr-left-col, .hr-right-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
     .hr-card {
       background: var(--theme-panel, rgba(16, 30, 36, 0.92));
       border: 1px solid var(--theme-border, rgba(212,175,55,.32));
-      border-radius: 10px; padding: 12px 14px;
+      border-radius: 10px; padding: 15px 16px;
     }
     body[data-theme="white"] .hr-card { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
     .hr-card-head {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-      padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.14));
     }
-    .hr-card-head h3 { margin: 0; font-size: 16px; color: var(--theme-accent, #e5c158); letter-spacing: .3px; }
+    .hr-card-head h3 { margin: 0; font-size: 17px; color: var(--theme-accent, #e5c158); letter-spacing: .3px; }
     .hr-filter-row {
-      display: grid; grid-template-columns: repeat(6, minmax(88px, 1fr)); gap: 6px; margin-bottom: 10px;
+      display: grid; grid-template-columns: repeat(6, minmax(110px, 1fr)); gap: 8px; margin-bottom: 12px;
     }
-    @media (max-width: 1320px) { .hr-filter-row { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1100px) { .hr-filter-row { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 650px) { .hr-filter-row { grid-template-columns: 1fr 1fr; } }
     .hr-multi-bar {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
-      margin: 0 0 10px; padding: 7px 9px; border-radius: 7px;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+      margin: 0 0 12px; padding: 8px 10px; border-radius: 7px;
       background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
-      font-size: 11.5px;
+      font-size: 12px;
     }
     .hr-multi-bar.hidden { display: none !important; }
     .hr-multi-pill {
-      width: auto; margin: 0; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      width: auto; margin: 0; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
       cursor: pointer; border: 1px solid var(--theme-border, rgba(255,255,255,.25));
       background: rgba(255,255,255,.08); color: inherit;
     }
@@ -1174,52 +1174,52 @@
     }
     .field-leader-hr-banner.hidden { display: none !important; }
     .hr-filter-box label {
-      display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
-      padding: 3px 6px; border-radius: 5px 5px 0 0; margin: 0;
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      padding: 4px 8px; border-radius: 5px 5px 0 0; margin: 0;
       background: rgba(18, 108, 121, 0.85); color: #ffffff; text-align: center;
     }
     .hr-filter-box select {
-      width: 100%; margin: 0; padding: 5px 6px; font-size: 12px; border-radius: 0 0 5px 5px;
+      width: 100%; margin: 0; padding: 6px 8px; font-size: 12.5px; border-radius: 0 0 5px 5px;
       border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(0,0,0,.22); color: inherit;
     }
     body[data-theme="white"] .hr-filter-box select { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
     .hr-main-grid {
-      display: grid; grid-template-columns: minmax(0, 1fr) 142px; gap: 12px; align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1fr) 172px; gap: 16px; align-items: start;
     }
     @media (max-width: 720px) { .hr-main-grid { grid-template-columns: 1fr; } }
     .hr-fields-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
     }
     @media (max-width: 720px) { .hr-fields-grid { grid-template-columns: 1fr 1fr; } }
-    .hr-field-box { display: flex; flex-direction: column; gap: 2px; }
+    .hr-field-box { display: flex; flex-direction: column; gap: 3px; }
     .hr-field-box.span-3 { grid-column: 1 / -1; }
-    .hr-field-box label { font-size: 11px; font-weight: 700; opacity: .82; margin: 0; text-align: center; }
+    .hr-field-box label { font-size: 11.5px; font-weight: 700; opacity: .82; margin: 0; text-align: center; }
     .hr-field-val {
-      padding: 5px 7px; border-radius: 5px; font-size: 12px; font-weight: 600; text-align: center;
+      padding: 7px 9px; border-radius: 6px; font-size: 13px; font-weight: 600; text-align: center;
       border: 1px solid var(--theme-border, rgba(255,255,255,.18)); background: rgba(255,255,255,.04);
-      min-height: 16px; word-break: break-word;
+      min-height: 18px; word-break: break-word;
     }
     body[data-theme="white"] .hr-field-val { background: #f8fafc; border-color: #cbd5e1; }
-    .hr-photo-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .hr-photo-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .hr-photo-frame {
-      width: 136px; height: 162px; border-radius: 8px; overflow: hidden;
+      width: 165px; height: 195px; border-radius: 8px; overflow: hidden;
       border: 2px solid var(--theme-accent, #10d3a1); background: rgba(0,0,0,.28);
       display: flex; align-items: center; justify-content: center;
     }
     .hr-photo-frame img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
-    .hr-photo-empty { font-size: 11.5px; opacity: .65; text-align: center; padding: 10px; }
+    .hr-photo-empty { font-size: 12px; opacity: .65; text-align: center; padding: 12px; }
     .hr-lifecycle-box {
-      margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+      margin-top: 12px; padding: 12px 14px; border-radius: 8px;
       border: 1px solid var(--theme-border, rgba(255,255,255,.16)); background: rgba(255,255,255,.03);
     }
     body[data-theme="white"] .hr-lifecycle-box { background: #f8fafc; border-color: #cbd5e1; }
     .hr-lifecycle-grid {
-      display: grid; grid-template-columns: 120px 148px minmax(0, 1fr); gap: 8px; align-items: end;
+      display: grid; grid-template-columns: 160px 180px minmax(0, 1fr); gap: 10px; align-items: end;
     }
     @media (max-width: 780px) { .hr-lifecycle-grid { grid-template-columns: 1fr; } }
-    .hr-lifecycle-box label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; }
+    .hr-lifecycle-box label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
     .hr-lifecycle-box input, .hr-lifecycle-box select {
-      width: 100%; box-sizing: border-box; margin: 0; padding: 6px 8px; font-size: 12.5px; border-radius: 6px;
+      width: 100%; box-sizing: border-box; margin: 0; padding: 7px 9px; font-size: 13px; border-radius: 6px;
       border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(0,0,0,.22); color: inherit;
     }
     body[data-theme="white"] .hr-lifecycle-box input, body[data-theme="white"] .hr-lifecycle-box select {
@@ -1227,57 +1227,62 @@
     }
     .hr-rejoin-bar {
       margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--theme-border, rgba(255,255,255,.18));
-      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px;
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px;
     }
     .hr-rejoin-bar.hidden { display: none !important; }
     .hr-history-box {
-      margin-top: 8px; padding: 7px 9px; border-radius: 6px; font-size: 11.5px;
+      margin-top: 10px; padding: 8px 10px; border-radius: 6px; font-size: 12px;
       background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28);
     }
-    .hr-leaders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    .hr-leaders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
     .hr-leader-card {
-      display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; border-radius: 8px;
+      text-align: center; padding: 10px 8px; border-radius: 8px;
       border: 1px solid var(--theme-border, rgba(255,255,255,.14)); background: rgba(255,255,255,.03);
     }
     body[data-theme="white"] .hr-leader-card { background: #f8fafc; border-color: #e2e8f0; }
-    .hr-leader-role { font-size: 11.5px; font-weight: 800; color: var(--theme-accent, #e5c158); margin-bottom: 2px; }
+    .hr-leader-role { font-size: 12.5px; font-weight: 800; color: var(--theme-accent, #e5c158); margin-bottom: 6px; }
     .hr-leader-photo {
-      width: 68px; height: 80px; flex: 0 0 68px; border-radius: 6px; overflow: hidden;
+      width: 104px; height: 122px; margin: 0 auto 8px; border-radius: 7px; overflow: hidden;
       border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(0,0,0,.22);
       display: flex; align-items: center; justify-content: center;
     }
     .hr-leader-photo img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
-    .hr-leader-name { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .hr-leader-name { font-size: 13px; font-weight: 700; line-height: 1.3; }
     .hr-leader-meta { font-size: 11px; opacity: .78; margin-top: 2px; }
-    .hr-team-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .hr-team-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .hr-team-stat-pill {
-      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;
+      padding: 6px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700;
       background: rgba(16, 211, 161, 0.12); border: 1px solid rgba(16, 211, 161, 0.35);
       color: var(--theme-accent, #4ce2c1);
     }
-    .hr-team-chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 125px; overflow-y: auto; }
+    .hr-team-chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 280px; overflow-y: auto; }
     .hr-team-chip {
-      padding: 4px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+      padding: 5px 9px; border-radius: 6px; font-size: 12px; font-weight: 600;
       background: rgba(255,255,255,.06); border: 1px solid var(--theme-border, rgba(255,255,255,.18));
       color: inherit; cursor: pointer; width: auto; margin: 0;
     }
     .hr-team-chip:hover { border-color: var(--theme-accent, #10d3a1); color: var(--theme-accent, #10d3a1); }
-    .hr-status-search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .hr-status-search-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
     .hr-status-search-row input {
-      width: 100%; margin: 0; padding: 7px 10px; font-size: 12.5px; border-radius: 6px;
+      flex: 1 1 280px; max-width: 440px; margin: 0; padding: 8px 11px; font-size: 13px; border-radius: 6px;
       border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(0,0,0,.22); color: inherit;
     }
-    body[data-theme="white"] .hr-status-search-row input { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
-    .hr-status-table-wrap {
-      overflow: auto; max-height: 310px; border: 1px solid var(--theme-border, rgba(255,255,255,.14)); border-radius: 7px;
+    .hr-status-search-row select {
+      width: auto; margin: 0; padding: 8px 10px; font-size: 13px; border-radius: 6px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(0,0,0,.22); color: inherit;
     }
-    .hr-status-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    body[data-theme="white"] .hr-status-search-row input,
+    body[data-theme="white"] .hr-status-search-row select { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .hr-status-table-wrap {
+      overflow: auto; max-height: 430px; border: 1px solid var(--theme-border, rgba(255,255,255,.16)); border-radius: 8px;
+    }
+    .hr-status-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .hr-status-table th {
-      position: sticky; top: 0; z-index: 2; padding: 7px 7px; text-align: left; font-size: 11px;
-      background: rgba(18, 108, 121, 0.95); color: #ffffff; white-space: nowrap;
+      position: sticky; top: 0; z-index: 2; padding: 9px 10px; text-align: left; font-size: 12px;
+      background: rgba(18, 108, 121, 0.96); color: #ffffff; white-space: nowrap;
     }
     .hr-status-table td {
-      padding: 6px 7px; border-bottom: 1px solid rgba(255,255,255,.08); white-space: nowrap;
+      padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.09); white-space: nowrap; vertical-align: middle;
     }
     body[data-theme="white"] .hr-status-table td { border-bottom-color: #e2e8f0; }
     .hr-status-table tbody tr { cursor: pointer; transition: background .12s ease; }
@@ -1286,6 +1291,10 @@
       background: rgba(16, 211, 161, 0.22); outline: 1px solid var(--theme-accent, #10d3a1);
     }
     body[data-theme="white"] .hr-status-table tbody tr.selected-row { background: #dcfce7; }
+    .hr-table-thumb {
+      width: 38px; height: 38px; border-radius: 6px; object-fit: cover; display: block;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)); cursor: zoom-in;
+    }
   </style>
 </head>
 <body>
@@ -1769,8 +1778,8 @@
       </div>
       <div class="emp-subtabs">
         <div class="emp-subtab-group" id="empSubtabBtnGroup">
-          <button type="button" id="empSubtabListBtn" class="emp-subtab-btn active" onclick="switchActiveEmployeeSubtab_('list')">Active Employee List &amp; Attrition</button>
-          <button type="button" id="empSubtabHrBtn" class="emp-subtab-btn" onclick="switchActiveEmployeeSubtab_('hr')">Employee Data (HR Profile)</button>
+          <button type="button" id="empSubtabListBtn" class="emp-subtab-btn active" onclick="switchActiveEmployeeSubtab_('list')">Active Employee &amp; Status</button>
+          <button type="button" id="empSubtabHrBtn" class="emp-subtab-btn" onclick="switchActiveEmployeeSubtab_('hr')">HR Profile</button>
         </div>
         <div class="hr-summary-pills" id="hrSummaryPills">
           <span class="hr-pill clickable selected-filter" id="hrPillAll" onclick="quickFilterHrStatus_('')">All: <b id="hrTotalAllPill">0</b></span>
@@ -1804,21 +1813,105 @@
           <span class="attrition-legend-item"><i class="attrition-legend-line"></i>Attrition %</span>
         </div>
       </div>
-      <div style="margin:10px 0;">
+      <div style="margin:10px 0;display:none;">
         <input type="text" id="activeEmployeeSearch" onkeyup="filterAdminTableData()" placeholder="Search employee data..." style="max-width:400px;">
-        <button id="activeEmployeeExcelBtn" type="button" onclick="downloadActiveEmployeeExcel()" style="width:auto;padding:8px 14px;margin:0 0 0 8px;">Employee List Excel Download</button>
       </div>
-      <div style="overflow-x:auto;max-height:450px;">
+      <div style="display:none;">
         <table id="activeEmployeeTable">
           <thead id="activeEmployeeTableHeader"><tr><th>Profile Picture</th><th>Login ID</th><th>Unique Code</th><th>Name</th><th>Phone Number</th><th>Bank/Bkash Number</th><th>Payment Method</th><th>Joining Date</th><th>NID / BC</th><th>Emergency Contact</th><th>Campaign Name</th><th>Last Login</th></tr></thead>
           <tbody id="activeEmployeeTableBody"></tbody>
         </table>
       </div>
+
+      <!-- Full-width Employee Status Table + Resign/Remarks Editor -->
+      <div class="hr-card" id="hrStatusPanelCard" style="margin-top:12px;">
+        <div class="hr-card-head">
+          <div>
+            <h3>Employee Status &amp; Directory</h3>
+            <small style="opacity:.75;">Click any employee row to update Status, Resign Date, Remarks or Rejoin, or click View HR to open their full HR Profile.</small>
+          </div>
+          <span style="font-size:12.5px;opacity:.85;font-weight:700;" id="hrStatusTableCount">0 Employees</span>
+        </div>
+        <div class="hr-status-search-row">
+          <input type="text" id="hrStatusSearchInput" oninput="renderHrStatusTable_()" placeholder="Search Name, Unique Code, Login ID, Mobile, Bank, NID, Sales Point, Status...">
+          <select id="hrStatusQuickFilter" onchange="renderHrStatusTable_()">
+            <option value="">All Status</option>
+            <option value="Active">Active Only</option>
+            <option value="Inactive">Inactive Only</option>
+          </select>
+          <button id="activeEmployeeExcelBtn" type="button" onclick="downloadActiveEmployeeExcel()" style="width:auto;padding:8px 14px;margin:0;">Employee List Excel Download</button>
+        </div>
+        <div class="hr-status-table-wrap">
+          <table class="hr-status-table" id="hrStatusTable">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Login ID</th>
+                <th>Unique Code</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Bank / Bkash</th>
+                <th>NID / BC</th>
+                <th>Joining Date</th>
+                <th>Last Working</th>
+                <th>Status</th>
+                <th>Resign Date</th>
+                <th>Remarks</th>
+                <th>HR</th>
+              </tr>
+            </thead>
+            <tbody id="hrStatusTableBody">
+              <tr><td colspan="13" style="text-align:center;opacity:.7;padding:18px;">No employees loaded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hr-lifecycle-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <strong style="font-size:13px;color:var(--theme-accent,#e5c158);">Employment Status, Resign Date &amp; Remarks (CAC / RC / Admin)</strong>
+            <small id="hrEditModeNote" style="opacity:.78;"></small>
+          </div>
+          <div style="font-size:12px;opacity:.88;margin-bottom:8px;" id="hrEditTargetLabel">Selected: —</div>
+          <div class="hr-lifecycle-grid">
+            <div>
+              <label for="hrEditStatus">Employment Status</label>
+              <select id="hrEditStatus" onchange="onHrEditStatusChange_()">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+            <div>
+              <label for="hrEditResignDate">Resign Date</label>
+              <input type="date" id="hrEditResignDate">
+            </div>
+            <div>
+              <label for="hrEditRemarks">Remarks (Job Leaving Reason)</label>
+              <input type="text" id="hrEditRemarks" placeholder="e.g. Personal reason, Better opportunity, Absent 5+ days...">
+            </div>
+          </div>
+          <div id="hrEditActionsRow" style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
+            <button type="button" id="hrSaveBtn" class="us-btn-primary" style="width:auto;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer;" onclick="saveSelectedHrProfile_()">Save HR Status &amp; Remarks</button>
+            <span id="hrSaveStatus" class="us-status" style="margin:0;"></span>
+          </div>
+
+          <div id="hrRejoinBar" class="hr-rejoin-bar hidden">
+            <div>
+              <label for="hrRejoinDateInput">Rejoin Date</label>
+              <input type="date" id="hrRejoinDateInput" style="width:165px;">
+            </div>
+            <div>
+              <label for="hrRejoinNewLoginInput">New Login ID (Optional)</label>
+              <input type="text" id="hrRejoinNewLoginInput" placeholder="Keep current ID if blank" style="width:185px;">
+            </div>
+            <button type="button" id="hrRejoinBtn" class="us-btn-secondary" style="width:auto;padding:8px 14px;border-radius:6px;font-weight:700;cursor:pointer;border-color:var(--theme-accent,#10d3a1);color:var(--theme-accent,#10d3a1);" onclick="rejoinSelectedHrProfile_()">Rejoin Employee</button>
+          </div>
+        </div>
+      </div>
       </div><!-- /activeEmployeeListPane -->
 
       <div id="employeeHrProfilePane" class="hidden">
         <div class="hr-profile-layout">
-          <!-- LEFT COLUMN: Compact HR Profile + Dynamic Sales Point / Team Information -->
+          <!-- LEFT COLUMN: Full Spacious HR Profile -->
           <div class="hr-left-col">
             <div class="hr-card">
               <div class="hr-card-head">
@@ -1828,7 +1921,7 @@
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                   <span id="hrProfileStatusBadge" class="hr-pill active">ACTIVE</span>
-                  <span id="hrAutoResignNote" style="font-size:11px;color:#fbbf24;font-weight:700;" class="hidden">Auto-Resigned (5+ Days)</span>
+                  <span id="hrAutoResignNote" style="font-size:11.5px;color:#fbbf24;font-weight:700;" class="hidden">Auto-Resigned (5+ Days)</span>
                 </div>
               </div>
 
@@ -1869,7 +1962,7 @@
               </div>
               <div id="hrMultiProfileBar" class="hr-multi-bar hidden"></div>
 
-              <div id="hrProfileEmptyMsg" class="hidden" style="text-align:center;padding:24px;opacity:.75;">No employee profile matches the selected filters.</div>
+              <div id="hrProfileEmptyMsg" class="hidden" style="text-align:center;padding:28px;opacity:.75;">No employee profile matches the selected filters.</div>
 
               <div id="hrProfileDetailsWrap">
                 <div class="hr-main-grid">
@@ -1899,115 +1992,40 @@
 
                   <div class="hr-photo-col">
                     <div class="hr-photo-frame" id="hrValPhotoFrame"><div class="hr-photo-empty">No Profile Photo</div></div>
-                    <div style="font-size:11.5px;font-weight:700;opacity:.85;text-align:center;" id="hrValUniqueCodeBadge">—</div>
+                    <div style="font-size:12px;font-weight:700;opacity:.85;text-align:center;" id="hrValUniqueCodeBadge">—</div>
                   </div>
                 </div>
                 <div id="hrRejoinHistoryBox" class="hr-history-box hidden"></div>
               </div>
             </div>
+          </div>
 
-            <!-- Dynamic Sales Point / Team Info Box underneath HR Profile -->
+          <!-- RIGHT COLUMN: Dynamic Sales Point / Team Information -->
+          <div class="hr-right-col">
             <div class="hr-card" id="hrTeamInfoCard">
-              <div class="hr-card-head" style="margin-bottom:8px;padding-bottom:6px;">
-                <h3 style="font-size:14px;" id="hrTeamInfoTitle">Sales Point Information</h3>
+              <div class="hr-card-head" style="justify-content:center;flex-direction:column;gap:4px;">
+                <h3 style="font-size:15px;text-align:center;" id="hrTeamInfoTitle">Sales Point Information</h3>
                 <span style="font-size:12px;opacity:.82;font-weight:700;" id="hrLeadersSpLabel">Sales Point: —</span>
               </div>
-              <!-- Shown when selected employee is BA -->
               <div id="hrBaLeadersWrap">
                 <div class="hr-leaders-grid">
                   <div class="hr-leader-card">
+                    <div class="hr-leader-role">SUP</div>
                     <div class="hr-leader-photo" id="hrSupPhoto"><div class="hr-photo-empty">No Photo</div></div>
-                    <div>
-                      <div class="hr-leader-role">SUP</div>
-                      <div class="hr-leader-name" id="hrSupName">Not Assigned</div>
-                      <div class="hr-leader-meta" id="hrSupMeta"></div>
-                    </div>
+                    <div class="hr-leader-name" id="hrSupName">Not Assigned</div>
+                    <div class="hr-leader-meta" id="hrSupMeta"></div>
                   </div>
                   <div class="hr-leader-card">
+                    <div class="hr-leader-role">CAC</div>
                     <div class="hr-leader-photo" id="hrCacPhoto"><div class="hr-photo-empty">No Photo</div></div>
-                    <div>
-                      <div class="hr-leader-role">CAC</div>
-                      <div class="hr-leader-name" id="hrCacName">Not Assigned</div>
-                      <div class="hr-leader-meta" id="hrCacMeta"></div>
-                    </div>
+                    <div class="hr-leader-name" id="hrCacName">Not Assigned</div>
+                    <div class="hr-leader-meta" id="hrCacMeta"></div>
                   </div>
                 </div>
               </div>
-              <!-- Shown when selected employee is SUP or CAC -->
               <div id="hrLeaderTeamWrap" class="hidden">
                 <div class="hr-team-stats" id="hrLeaderTeamStats"></div>
                 <div class="hr-team-chips" id="hrLeaderTeamChips"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- RIGHT COLUMN: Employee Status Table (with Universal Search) + Status/Resign Editor -->
-          <div class="hr-right-col">
-            <div class="hr-card" id="hrStatusPanelCard">
-              <div class="hr-card-head">
-                <h3>Employee Status</h3>
-                <span style="font-size:12px;opacity:.82;font-weight:700;" id="hrStatusTableCount">0 Employees</span>
-              </div>
-              <div class="hr-status-search-row">
-                <input type="text" id="hrStatusSearchInput" oninput="renderHrStatusTable_()" placeholder="Search Name, Unique Code, Mobile, Bank, NID, Status...">
-              </div>
-              <div class="hr-status-table-wrap">
-                <table class="hr-status-table" id="hrStatusTable">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Unique Code</th>
-                      <th>Mobile</th>
-                      <th>Bank</th>
-                      <th>NID</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody id="hrStatusTableBody">
-                    <tr><td colspan="6" style="text-align:center;opacity:.7;padding:18px;">No employees loaded.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="hr-lifecycle-box">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
-                  <strong style="font-size:12.5px;color:var(--theme-accent,#e5c158);">Employment Status, Resign Date &amp; Remarks (CAC / RC / Admin)</strong>
-                  <small id="hrEditModeNote" style="opacity:.78;"></small>
-                </div>
-                <div style="font-size:11.5px;opacity:.85;margin-bottom:6px;" id="hrEditTargetLabel">Selected: —</div>
-                <div class="hr-lifecycle-grid">
-                  <div>
-                    <label for="hrEditStatus">Employment Status</label>
-                    <select id="hrEditStatus" onchange="onHrEditStatusChange_()">
-                      <option value="Active">Active</option>
-                      <option value="Inactive">Inactive</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="hrEditResignDate">Resign Date</label>
-                    <input type="date" id="hrEditResignDate">
-                  </div>
-                  <div>
-                    <label for="hrEditRemarks">Remarks (Job Leaving Reason)</label>
-                    <input type="text" id="hrEditRemarks" placeholder="e.g. Personal reason, Absent 5+ days...">
-                  </div>
-                </div>
-                <div id="hrEditActionsRow" style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
-                  <button type="button" id="hrSaveBtn" class="us-btn-primary" style="width:auto;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer;" onclick="saveSelectedHrProfile_()">Save HR Status &amp; Remarks</button>
-                  <span id="hrSaveStatus" class="us-status" style="margin:0;"></span>
-                </div>
-
-                <div id="hrRejoinBar" class="hr-rejoin-bar hidden">
-                  <div>
-                    <label for="hrRejoinDateInput">Rejoin Date</label>
-                    <input type="date" id="hrRejoinDateInput" style="width:150px;">
-                  </div>
-                  <div>
-                    <label for="hrRejoinNewLoginInput">New Login ID (Optional)</label>
-                    <input type="text" id="hrRejoinNewLoginInput" placeholder="Keep current ID" style="width:155px;">
-                  </div>
-                  <button type="button" id="hrRejoinBtn" class="us-btn-secondary" style="width:auto;padding:7px 12px;border-radius:6px;font-weight:700;cursor:pointer;border-color:var(--theme-accent,#10d3a1);color:var(--theme-accent,#10d3a1);" onclick="rejoinSelectedHrProfile_()">Rejoin Employee</button>
-                </div>
               </div>
             </div>
           </div>
@@ -3652,8 +3670,12 @@
           if (el) el.classList.add("hidden");
         });
         document.getElementById("activeEmployeeSection").classList.remove("hidden");
+        ["#activeEmployeeHeading", "#activeEmployeeRoleCards", "#activeEmployeeSummary", "#activeAttritionChartBox"].forEach(function(sel) {
+          var el = document.querySelector(sel);
+          if (el) el.classList.add("hidden");
+        });
         var subGroup = document.getElementById("empSubtabBtnGroup");
-        if (subGroup) subGroup.style.display = "none";
+        if (subGroup) subGroup.style.display = "flex";
         var banner = document.getElementById("fieldLeaderHrBanner");
         if (banner) banner.classList.remove("hidden");
         var titleEl = document.getElementById("fieldLeaderHrTitle");
@@ -3663,7 +3685,8 @@
           scopeEl.textContent = "Assigned Sales Point: " + (fieldLeaderHrScope_.allowedSalesPoints.join(", ") || "—")
             + " · Manageable Roles: " + fieldLeaderHrScope_.allowedDesignations.join(" / ");
         }
-        switchActiveEmployeeSubtab_("hr");
+        initHrProfileView_();
+        switchActiveEmployeeSubtab_("list");
       }).withFailureHandler(function(err) {
         if (btn) { btn.disabled = false; btn.textContent = "HR / Employee Data"; }
         alert("Failed to load HR data: " + (err && err.message ? err.message : err));
@@ -3679,6 +3702,10 @@
         var el = adminSec.querySelector(sel);
         if (el) el.classList.remove("hidden");
       });
+      ["#activeEmployeeHeading", "#activeEmployeeRoleCards", "#activeAttritionChartBox"].forEach(function(sel) {
+        var el = document.querySelector(sel);
+        if (el) el.classList.remove("hidden");
+      });
       var banner = document.getElementById("fieldLeaderHrBanner");
       if (banner) banner.classList.add("hidden");
       var subGroup = document.getElementById("empSubtabBtnGroup");
@@ -3689,6 +3716,8 @@
     function quickFilterHrStatus_(statusVal) {
       var sel = document.getElementById("hrFilterStatus");
       if (sel) sel.value = statusVal || "";
+      var quickSel = document.getElementById("hrStatusQuickFilter");
+      if (quickSel) quickSel.value = statusVal || "";
       onHrFilterChange_("status");
     }
 
@@ -3880,19 +3909,27 @@
       }
     }
 
+    function openHrProfileFromTable_(uid, event) {
+      if (event && event.stopPropagation) event.stopPropagation();
+      selectHrUniqueCode_(uid);
+      switchActiveEmployeeSubtab_("hr");
+    }
+
     function renderHrStatusTable_() {
       var tbody = document.getElementById("hrStatusTableBody");
       var countEl = document.getElementById("hrStatusTableCount");
       if (!tbody) return;
       var list = (adminDataCache && Array.isArray(adminDataCache.hrEmployeeProfiles)) ? adminDataCache.hrEmployeeProfiles : [];
       var q = String((document.getElementById("hrStatusSearchInput") || {}).value || "").trim().toLowerCase();
+      var quickStatus = String((document.getElementById("hrStatusQuickFilter") || {}).value || "");
       var selectedUid = (document.getElementById("hrFilterEmployee") || {}).value || "";
 
       var rows = list.filter(function(p) {
+        if (quickStatus && p.status !== quickStatus) return false;
         if (!q) return true;
         var hay = [
           p.name, p.uniqueCode, p.loginID, p.phoneNumber, p.bankNumber, p.nid,
-          p.status, p.salesPoint, p.area, p.designation, p.resignRemarks
+          p.status, p.salesPoint, p.area, p.designation, p.resignRemarks, p.resignDate
         ].join(" ").toLowerCase();
         return hay.indexOf(q) >= 0;
       }).sort(function(a, b) {
@@ -3902,21 +3939,32 @@
 
       if (countEl) countEl.textContent = rows.length + " Employee" + (rows.length === 1 ? "" : "s");
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;opacity:.7;padding:18px;">No matching employees found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;opacity:.7;padding:18px;">No matching employees found.</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(function(p) {
         var isSel = p.uniqueCode === selectedUid;
+        var uidEsc = escapeHtml_(p.uniqueCode).replace(/'/g, "&#39;");
         var pill = p.status === "Inactive"
-          ? '<span class="hr-pill inactive" style="padding:2px 7px;font-size:10.5px;">Inactive</span>'
-          : '<span class="hr-pill active" style="padding:2px 7px;font-size:10.5px;">Active</span>';
-        return '<tr class="' + (isSel ? 'selected-row' : '') + '" onclick="selectHrUniqueCode_(\'' + escapeHtml_(p.uniqueCode).replace(/'/g, "&#39;") + '\')">'
+          ? '<span class="hr-pill inactive" style="padding:2px 8px;font-size:11px;">Inactive</span>'
+          : '<span class="hr-pill active" style="padding:2px 8px;font-size:11px;">Active</span>';
+        var photoHtml = p.profilePictureUrl
+          ? '<img class="hr-table-thumb" src="' + escapeHtml_(getDirectImageUrl(p.profilePictureUrl)) + '" alt="" onclick="event.stopPropagation();showImageZoom(this)">'
+          : '<span style="opacity:.5;font-size:11px;">—</span>';
+        return '<tr class="' + (isSel ? 'selected-row' : '') + '" onclick="selectHrUniqueCode_(\'' + uidEsc + '\')">'
+          + '<td>' + photoHtml + '</td>'
+          + '<td>' + escapeHtml_(p.loginID || "—") + '</td>'
+          + '<td><b>' + escapeHtml_(p.uniqueCode || "—") + '</b></td>'
           + '<td><b>' + escapeHtml_(p.name || "—") + '</b></td>'
-          + '<td>' + escapeHtml_(p.uniqueCode || "—") + '</td>'
           + '<td>' + escapeHtml_(p.phoneNumber || "—") + '</td>'
           + '<td>' + escapeHtml_(p.bankNumber || "—") + '</td>'
           + '<td>' + escapeHtml_(p.nid || "—") + '</td>'
+          + '<td>' + escapeHtml_(p.joiningDate || "—") + '</td>'
+          + '<td>' + escapeHtml_(p.lastWorkingDate || "—") + '</td>'
           + '<td>' + pill + '</td>'
+          + '<td>' + escapeHtml_(p.resignDate || "—") + '</td>'
+          + '<td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;" title="' + escapeHtml_(p.resignRemarks || "") + '">' + escapeHtml_(p.resignRemarks || "—") + '</td>'
+          + '<td><button type="button" class="us-mini-btn" onclick="openHrProfileFromTable_(\'' + uidEsc + '\', event)">View HR</button></td>'
           + '</tr>';
       }).join("");
     }
