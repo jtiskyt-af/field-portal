@@ -1455,6 +1455,31 @@
     #adminSection button.sup-summary-btn:hover {
       background: var(--theme-accent, #10d3a1) !important; color: #051316 !important;
     }
+    #supCacDateSummaryModal.hidden { display: none !important; }
+    body[data-theme] #supCacDateSummaryModal button.hrx-excel-btn,
+    #supCacDateSummaryModal button.hrx-excel-btn {
+      width: auto !important; margin: 0 !important; padding: 7px 13px !important;
+      border-radius: 8px !important; font-size: 12.5px !important; font-weight: 700 !important;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
+      background: rgba(16, 211, 161, 0.16) !important; background-image: none !important; box-shadow: none !important;
+      color: var(--theme-accent, #10d3a1) !important;
+      border: 1px solid rgba(16, 211, 161, 0.45) !important;
+    }
+    body[data-theme] #supCacDateSummaryModal button.hrx-excel-btn:hover,
+    #supCacDateSummaryModal button.hrx-excel-btn:hover {
+      background: var(--theme-accent, #10d3a1) !important; color: #051316 !important;
+    }
+    body[data-theme] #supCacDateSummaryModal button.us-mini-btn,
+    #supCacDateSummaryModal button.us-mini-btn {
+      width: auto !important; margin: 0 !important; padding: 7px 12px !important;
+      border-radius: 8px !important; font-size: 12.5px !important; font-weight: 700 !important;
+      background: rgba(255,255,255,.08) !important; background-image: none !important; box-shadow: none !important;
+      color: var(--theme-text, #e8f3f1) !important;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)) !important;
+    }
+    body[data-theme="white"] #supCacDateSummaryModal button.us-mini-btn {
+      background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important;
+    }
     .sup-summary-modal-card {
       width: min(1120px, 96vw); max-height: 90vh; display: flex; flex-direction: column;
       background: var(--theme-panel, #0f1f26); color: var(--theme-text, #e8f3f1);
@@ -2872,7 +2897,7 @@
   </div>
 
   <!-- SUP / CAC Date-wise Visit Summary Popup -->
-  <div id="supCacDateSummaryModal" class="user-settings-modal hidden" aria-hidden="true" onclick="if(event.target===this) closeSupCacDateSummaryModal_()">
+  <div id="supCacDateSummaryModal" class="user-settings-backdrop hidden" aria-hidden="true" onclick="if(event.target===this) closeSupCacDateSummaryModal_()">
     <div class="sup-summary-modal-card">
       <div class="sup-summary-modal-head">
         <div>
