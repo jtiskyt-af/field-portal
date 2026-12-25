@@ -1840,12 +1840,34 @@
     .hr-leader-meta { font-size: 13px; opacity: .84; line-height: 1.35; word-break: break-word; }
     .hr-sup-cac-box { margin-bottom: 13px; }
     .hr-sup-cac-box.hidden { display: none !important; }
-    .hr-team-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .hr-team-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 10px; }
     .hr-team-stat-pill {
-      padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 800;
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 16%, transparent);
-      border: 1px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 42%, transparent);
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 800;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 38%, transparent);
       color: var(--theme-accent, #4ce2c1);
+    }
+    .hr-team-filter-bar { display: flex; gap: 7px; margin-bottom: 10px; }
+    body[data-theme] #adminSection button.hr-team-filter-btn,
+    #adminSection button.hr-team-filter-btn {
+      flex: 1 1 0; width: auto !important; margin: 0 !important; padding: 7px 10px !important;
+      border-radius: 8px !important; font-size: 12.5px !important; font-weight: 800 !important;
+      background: rgba(255,255,255,.04) !important; background-image: none !important; box-shadow: none !important;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.18)) !important;
+      color: rgba(232,243,241,.76) !important; cursor: pointer; transition: .15s ease;
+    }
+    body[data-theme="white"] #adminSection button.hr-team-filter-btn {
+      background: #f8fafc !important; color: #475569 !important; border-color: #cbd5e1 !important;
+    }
+    body[data-theme] #adminSection button.hr-team-filter-btn.active-tab,
+    #adminSection button.hr-team-filter-btn.active-tab {
+      background: rgba(16, 185, 129, 0.2) !important; color: #34d399 !important;
+      border-color: rgba(16, 185, 129, 0.65) !important;
+    }
+    body[data-theme] #adminSection button.hr-team-filter-btn.inactive-tab,
+    #adminSection button.hr-team-filter-btn.inactive-tab {
+      background: rgba(239, 68, 68, 0.2) !important; color: #f87171 !important;
+      border-color: rgba(239, 68, 68, 0.65) !important;
     }
     .hr-team-chips { display: grid; grid-template-columns: 1fr; gap: 7px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
     body[data-theme] #adminSection button.hr-team-chip,
@@ -2960,6 +2982,7 @@
               <div id="hrLeaderTeamWrap" class="hidden">
                 <div id="hrSupCacBox" class="hr-sup-cac-box hidden"></div>
                 <div class="hr-team-stats" id="hrLeaderTeamStats"></div>
+                <div class="hr-team-filter-bar" id="hrLeaderTeamFilterBar"></div>
                 <div class="hr-team-chips" id="hrLeaderTeamChips"></div>
               </div>
             </div>
@@ -5705,30 +5728,48 @@
           + (assignedSpNames.length ? assignedSpNames.join(", ") : "—");
       }
 
-      var collectIdsByRole = function(roleTarget) {
-        var byLogin = {};
-        roster.forEach(function(r) {
-          var spK = String(r.salesPoint || "").trim().toLowerCase();
-          if (assignedSpMap[spK] && String(r.designation || "").toUpperCase() === roleTarget && r.loginID) {
-            var k = String(r.loginID).toUpperCase();
-            if (!byLogin[k]) byLogin[k] = { loginID: k, name: "", uniqueCode: "", salesPoint: r.salesPoint || "", status: "Active" };
-          }
-        });
+      var collectProfilesByRole = function(roleTarget) {
+        var activeList = [];
+        var inactiveList = [];
+        var seenUnique = {};
         allProfiles.forEach(function(p) {
           var spK = String(p.salesPoint || "").trim().toLowerCase();
-          if (assignedSpMap[spK] && String(p.designation || "").toUpperCase() === roleTarget && p.loginID) {
-            var k = String(p.loginID).toUpperCase();
-            if (!byLogin[k] || p.status === "Active") {
-              byLogin[k] = { loginID: p.loginID, name: p.name || "", uniqueCode: p.uniqueCode || "", salesPoint: p.salesPoint || "", status: p.status || "Active" };
-            }
-          }
+          if (!assignedSpMap[spK] || String(p.designation || "").toUpperCase() !== roleTarget) return;
+          var uk = String(p.uniqueCode || p.loginID || "").toLowerCase();
+          if (!uk || seenUnique[uk]) return;
+          seenUnique[uk] = true;
+          var item = {
+            loginID: p.loginID || "",
+            name: p.name || "",
+            uniqueCode: p.uniqueCode || "",
+            salesPoint: p.salesPoint || "",
+            status: p.status === "Inactive" ? "Inactive" : "Active"
+          };
+          if (item.status === "Inactive") inactiveList.push(item);
+          else activeList.push(item);
         });
-        return Object.keys(byLogin).sort().map(function(k) { return byLogin[k]; });
+        var sorter = function(a, b) {
+          var la = String(a.loginID || "ZZZ").toUpperCase();
+          var lb = String(b.loginID || "ZZZ").toUpperCase();
+          if (la !== lb) return la.localeCompare(lb);
+          return String(a.name || a.uniqueCode).localeCompare(String(b.name || b.uniqueCode));
+        };
+        activeList.sort(sorter);
+        inactiveList.sort(sorter);
+        return { active: activeList, inactive: inactiveList };
       };
 
-      var baMembers = collectIdsByRole("BA");
-      var supMembers = collectIdsByRole("SUP");
+      var baGroup = collectProfilesByRole("BA");
+      var supGroup = collectProfilesByRole("SUP");
       var supCacBox = document.getElementById("hrSupCacBox");
+
+      hrTeamPanelState_ = {
+        roleLabel: desig === "SUP" ? "BA" : "SUP",
+        activeList: desig === "SUP" ? baGroup.active : supGroup.active,
+        inactiveList: desig === "SUP" ? baGroup.inactive : supGroup.inactive,
+        showSpSuffix: desig === "CAC" || assignedSpNames.length > 1,
+        filter: "Active"
+      };
 
       if (desig === "SUP") {
         if (titleEl) titleEl.textContent = "SUP Team Information — CAC & Assigned BAs";
@@ -5767,39 +5808,46 @@
           }
         }
         if (statsEl) {
-          statsEl.innerHTML = '<span class="hr-team-stat-pill">Total BA: ' + baMembers.length + '</span>';
-        }
-        if (chipsEl) {
-          chipsEl.innerHTML = baMembers.length
-            ? baMembers.map(function(b) {
-                var label = b.loginID + (b.name ? (" · " + b.name) : "") + (assignedSpNames.length > 1 && b.salesPoint ? (" (" + b.salesPoint + ")") : "");
-                if (b.uniqueCode) {
-                  return '<button type="button" class="hr-team-chip" onclick="selectHrUniqueCode_(\'' + escapeHtml_(b.uniqueCode).replace(/'/g, "&#39;") + '\')">' + escapeHtml_(label) + '</button>';
-                }
-                return '<span class="hr-team-chip">' + escapeHtml_(label) + '</span>';
-              }).join("")
-            : '<span style="font-size:12px;opacity:.72;">No BAs assigned under this Sales Point.</span>';
+          statsEl.innerHTML = '<span class="hr-team-stat-pill">Total BA: ' + (baGroup.active.length + baGroup.inactive.length) + '</span>';
         }
       } else {
         if (supCacBox) { supCacBox.innerHTML = ""; supCacBox.classList.add("hidden"); }
         if (titleEl) titleEl.textContent = "CAC Team Information — Assigned SUPs & BAs";
         if (statsEl) {
           statsEl.innerHTML = '<span class="hr-team-stat-pill">Sales Points: ' + assignedSpNames.length + '</span>'
-            + '<span class="hr-team-stat-pill">Total SUP: ' + supMembers.length + '</span>'
-            + '<span class="hr-team-stat-pill">Total BA: ' + baMembers.length + '</span>';
-        }
-        if (chipsEl) {
-          chipsEl.innerHTML = supMembers.length
-            ? supMembers.map(function(s) {
-                var label = s.loginID + (s.name ? (" · " + s.name) : "") + (s.salesPoint ? (" (" + s.salesPoint + ")") : "");
-                if (s.uniqueCode) {
-                  return '<button type="button" class="hr-team-chip" onclick="selectHrUniqueCode_(\'' + escapeHtml_(s.uniqueCode).replace(/'/g, "&#39;") + '\')">' + escapeHtml_(label) + '</button>';
-                }
-                return '<span class="hr-team-chip">' + escapeHtml_(label) + '</span>';
-              }).join("")
-            : '<span style="font-size:12px;opacity:.72;">No SUPs assigned under this CAC.</span>';
+            + '<span class="hr-team-stat-pill">Total SUP: ' + (supGroup.active.length + supGroup.inactive.length) + '</span>'
+            + '<span class="hr-team-stat-pill">Active BA: ' + baGroup.active.length + '</span>';
         }
       }
+      renderHrTeamChipsByFilter_("Active");
+    }
+
+    var hrTeamPanelState_ = { roleLabel: "BA", activeList: [], inactiveList: [], showSpSuffix: false, filter: "Active" };
+
+    function renderHrTeamChipsByFilter_(mode) {
+      hrTeamPanelState_.filter = mode === "Inactive" ? "Inactive" : "Active";
+      var filterBar = document.getElementById("hrLeaderTeamFilterBar");
+      var chipsEl = document.getElementById("hrLeaderTeamChips");
+      var st = hrTeamPanelState_;
+      if (filterBar) {
+        filterBar.innerHTML = '<button type="button" class="hr-team-filter-btn' + (st.filter === "Active" ? " active-tab" : "") + '" onclick="renderHrTeamChipsByFilter_(\'Active\')">Active ' + st.roleLabel + ' (' + st.activeList.length + ')</button>'
+          + '<button type="button" class="hr-team-filter-btn' + (st.filter === "Inactive" ? " inactive-tab" : "") + '" onclick="renderHrTeamChipsByFilter_(\'Inactive\')">Inactive ' + st.roleLabel + ' (' + st.inactiveList.length + ')</button>';
+      }
+      if (!chipsEl) return;
+      var list = st.filter === "Inactive" ? st.inactiveList : st.activeList;
+      if (!list.length) {
+        chipsEl.innerHTML = '<span style="font-size:12.5px;opacity:.72;padding:6px 2px;">No ' + st.filter + ' ' + st.roleLabel + 's found.</span>';
+        return;
+      }
+      chipsEl.innerHTML = list.map(function(m) {
+        var idPart = m.loginID || m.uniqueCode || "—";
+        var label = idPart + (m.name ? (" · " + m.name) : "") + (st.showSpSuffix && m.salesPoint ? (" (" + m.salesPoint + ")") : "");
+        var borderClr = st.filter === "Inactive" ? " style=\"border-left-color:#f87171 !important;\"" : "";
+        if (m.uniqueCode) {
+          return '<button type="button" class="hr-team-chip"' + borderClr + ' onclick="selectHrUniqueCode_(\'' + escapeHtml_(m.uniqueCode).replace(/'/g, "&#39;") + '\')">' + escapeHtml_(label) + '</button>';
+        }
+        return '<span class="hr-team-chip"' + borderClr + '>' + escapeHtml_(label) + '</span>';
+      }).join("");
     }
 
     function saveSelectedHrProfile_() {
