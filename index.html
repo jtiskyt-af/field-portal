@@ -1889,6 +1889,35 @@
       width: 38px; height: 38px; border-radius: 6px; object-fit: cover; display: block;
       border: 1px solid var(--theme-border, rgba(255,255,255,.22)); cursor: zoom-in;
     }
+
+    /* Final unified Option C header text clarity across ALL dashboard cards (matches Employee Status KPI headers 100%) */
+    body[data-theme] #adminSection .metric-card > small,
+    #adminSection .metric-card > small,
+    #adminSection #statsSummary.sup-cac-view .metric-card-group .metric-card > small,
+    #adminSection #dailySummarySections .metric-card > small,
+    #adminSection #activeEmployeeRoleCards .metric-card > small,
+    #adminSection #baCategoryCards .metric-card > small {
+      font-size: 14.5px !important;
+      font-weight: 800 !important;
+      line-height: 1.2 !important;
+      letter-spacing: 0.15px !important;
+      color: var(--theme-text, #f1f5f9) !important;
+      opacity: 1 !important;
+      text-shadow: none !important;
+      padding: 9px 13px !important;
+    }
+    body[data-theme="white"] #adminSection .metric-card > small,
+    body[data-theme="white"] #adminSection #statsSummary.sup-cac-view .metric-card-group .metric-card > small,
+    body[data-theme="white"] #adminSection #dailySummarySections .metric-card > small,
+    body[data-theme="white"] #adminSection #activeEmployeeRoleCards .metric-card > small {
+      color: #0f172a !important;
+    }
+    #adminSection .metric-card > small .mc-ico {
+      width: 18px !important; height: 18px !important;
+    }
+    #adminSection .metric-card > small .mc-ico svg {
+      width: 16px !important; height: 16px !important;
+    }
   </style>
 </head>
 <body>
