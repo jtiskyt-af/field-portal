@@ -3079,80 +3079,6 @@
         </div>
       </div>
 
-      <!-- Quick Admin Tools Modal (Quick Actions, MasterData Upload & Portal Settings) -->
-      <div id="adminQuickToolsModal" class="user-settings-backdrop hidden" role="dialog" aria-modal="true" onclick="if(event.target===this) closeAdminQuickToolsModal_()">
-        <div class="user-settings-modal" style="width:min(820px,96vw);max-height:90vh;">
-          <div class="user-settings-header">
-            <div>
-              <h3>&#9889; Quick Admin Tools &amp; Portal Settings</h3>
-              <p>Daily Excel, Announcements, Employee Lookup, MasterData Excel Upload &amp; Portal Settings.</p>
-            </div>
-            <button type="button" class="user-settings-close" onclick="closeAdminQuickToolsModal_()" aria-label="Close">&times;</button>
-          </div>
-          <div class="qt-tabs-bar">
-            <button type="button" id="qtTabQuickBtn" class="qt-tab-btn active" onclick="switchQuickToolsTab_('quick', this)">&#9889; Quick Actions</button>
-            <button type="button" id="qtTabMasterBtn" class="qt-tab-btn hidden" onclick="switchQuickToolsTab_('master', this)">&#128228; MasterData Excel</button>
-            <button type="button" id="qtTabSettingsBtn" class="qt-tab-btn hidden" onclick="switchQuickToolsTab_('settings', this)">&#9881; Portal Settings &amp; Sheets</button>
-          </div>
-          <div style="padding:16px 18px;overflow-y:auto;">
-            <div id="qtPaneQuick" class="qt-pane">
-              <div id="adminQuickToolsModalBody"></div>
-            </div>
-            <div id="qtPaneMaster" class="qt-pane hidden">
-              <div class="qt-section">
-                <div style="font-size:14px;font-weight:800;color:var(--theme-accent,#10d3a1);margin-bottom:4px;">Upload / Replace MasterData (BA, SUP &amp; CAC)</div>
-                <div style="font-size:12px;opacity:.8;margin-bottom:12px;line-height:1.5;">
-                  Upload an Excel (<code>.xlsx</code> / <code>.xls</code> / <code>.csv</code>) with columns: <b>User Type (BA/SUP/CAC), User ID, Password, Campaign, Area, Territory, Sales Point, BA Category, BA Type, VAO Type</b>.<br>
-                  &bull; Old BA, SUP &amp; CAC rows will be replaced safely.<br>
-                  &bull; Existing <b>Admin</b> rows are preserved untouched.<br>
-                  &bull; Leave <b>Password</b> blank for existing users to keep their current password.
-                </div>
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-                  <input type="file" id="masterUploadFileInput" accept=".xlsx,.xls,.csv" style="width:auto;margin:0;padding:6px;font-size:12.5px;">
-                  <button type="button" id="masterUploadBtn" class="qt-action-btn" onclick="uploadMasterDataExcel_()">&#128228; Upload &amp; Replace BA/SUP/CAC</button>
-                  <button type="button" id="masterDownloadBtn" class="qt-secondary-btn" onclick="downloadCurrentMasterDataExcel_()">&#11015; Download Current MasterData</button>
-                </div>
-                <div id="masterUploadStatus" style="font-size:12.5px;font-weight:700;min-height:18px;"></div>
-              </div>
-            </div>
-            <div id="qtPaneSettings" class="qt-pane hidden">
-              <div class="qt-section">
-                <div style="font-size:14px;font-weight:800;color:var(--theme-accent,#10d3a1);margin-bottom:10px;">Branding &amp; Form Configuration</div>
-                <div class="qt-settings-grid">
-                  <div class="qt-field"><label>Portal Title</label><input type="text" id="qsPortalTitle"></div>
-                  <div class="qt-field"><label>Brand Badge (blank to hide)</label><input type="text" id="qsBrandBadge"></div>
-                  <div class="qt-field"><label>Login Header</label><input type="text" id="qsLoginHeader"></div>
-                  <div class="qt-field"><label>Form Header</label><input type="text" id="qsFormHeader"></div>
-                  <div class="qt-field"><label>Admin Header</label><input type="text" id="qsAdminHeader"></div>
-                  <div class="qt-field"><label>Photo Count (1 to 6)</label><input type="number" id="qsPhotoCount" min="1" max="6"></div>
-                  <div class="qt-field full"><label>Photo Labels (comma-separated)</label><input type="text" id="qsPhotoLabels"></div>
-                  <div class="qt-field"><label>VAO Label</label><input type="text" id="qsVaoLabel"></div>
-                  <div class="qt-field"><label>VAO / Product Items (blank = use MasterData)</label><input type="text" id="qsVaoItems"></div>
-                </div>
-              </div>
-              <div class="qt-section">
-                <div style="font-size:14px;font-weight:800;color:var(--theme-accent,#10d3a1);margin-bottom:4px;">External &amp; Multi-Sheet Connections (Optional)</div>
-                <div style="font-size:11.5px;opacity:.76;margin-bottom:10px;">Paste only the Google Sheet ID (between <code>/d/</code> and <code>/edit</code>). Leave HR or Activity Sheet ID blank to use the main sheet.</div>
-                <div class="qt-settings-grid">
-                  <div class="qt-field"><label>External SUP/CAC Sheet ID</label><input type="text" id="qsExtSupSheetId" placeholder="Optional Form Responses Sheet ID"></div>
-                  <div class="qt-field"><label>External SUP/CAC Tab Name</label><input type="text" id="qsExtSupTabName" placeholder="Form Responses 1"></div>
-                  <div class="qt-field"><label>HR &amp; Reports Sheet ID (Employee Info + My Report)</label><input type="text" id="qsHrSheetId" placeholder="Blank = Main Sheet"></div>
-                  <div class="qt-field"><label>Activity Logs Sheet ID (Day Wise + SUP_CAC_Data)</label><input type="text" id="qsActivitySheetId" placeholder="Blank = Main Sheet"></div>
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
-                  <button type="button" id="qsMigrateHrBtn" class="qt-secondary-btn" onclick="migrateTabsToSheet_('hr')">&#128640; Migrate HR Tabs to HR Sheet</button>
-                  <button type="button" id="qsMigrateActBtn" class="qt-secondary-btn" onclick="migrateTabsToSheet_('activity')">&#128640; Migrate Activity Tabs to Activity Sheet</button>
-                </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;">
-                  <div id="qsSaveStatus" style="font-size:12.5px;font-weight:700;"></div>
-                  <button type="button" id="qsSaveBtn" class="qt-action-btn" onclick="savePortalSettingsFromModal_()">&#128190; Save Portal Settings</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div id="employeeHrProfilePane" class="hidden">
         <div class="hr-profile-layout">
           <!-- LEFT COLUMN: Full Spacious HR Profile -->
@@ -3558,6 +3484,80 @@
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:2px;">
           <button type="button" class="us-mini-btn" onclick="closeChangePasswordModal_()">Cancel</button>
           <button type="button" id="cpSaveBtn" class="us-mini-btn" style="background:var(--theme-accent,#10d3a1) !important;color:#051316 !important;border-color:var(--theme-accent,#10d3a1) !important;" onclick="submitOwnPasswordChange_()">Update Password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Admin Tools Modal (Root-level so it opens from EVERY dashboard tab!) -->
+  <div id="adminQuickToolsModal" class="user-settings-backdrop hidden" role="dialog" aria-modal="true" onclick="if(event.target===this) closeAdminQuickToolsModal_()">
+    <div class="user-settings-modal" style="width:min(820px,96vw);max-height:90vh;">
+      <div class="user-settings-header">
+        <div>
+          <h3>&#9889; Quick Admin Tools &amp; Portal Settings</h3>
+          <p>Daily Excel, Announcements, Employee Lookup, MasterData Excel Upload &amp; Portal Settings.</p>
+        </div>
+        <button type="button" class="user-settings-close" onclick="closeAdminQuickToolsModal_()" aria-label="Close">&times;</button>
+      </div>
+      <div class="qt-tabs-bar">
+        <button type="button" id="qtTabQuickBtn" class="qt-tab-btn active" onclick="switchQuickToolsTab_('quick', this)">&#9889; Quick Actions</button>
+        <button type="button" id="qtTabMasterBtn" class="qt-tab-btn hidden" onclick="switchQuickToolsTab_('master', this)">&#128228; MasterData Excel</button>
+        <button type="button" id="qtTabSettingsBtn" class="qt-tab-btn hidden" onclick="switchQuickToolsTab_('settings', this)">&#9881; Portal Settings &amp; Sheets</button>
+      </div>
+      <div style="padding:16px 18px;overflow-y:auto;">
+        <div id="qtPaneQuick" class="qt-pane">
+          <div id="adminQuickToolsModalBody"></div>
+        </div>
+        <div id="qtPaneMaster" class="qt-pane hidden">
+          <div class="qt-section">
+            <div style="font-size:14px;font-weight:800;color:var(--theme-accent,#10d3a1);margin-bottom:4px;">Upload / Replace MasterData (BA, SUP &amp; CAC)</div>
+            <div style="font-size:12px;opacity:.8;margin-bottom:12px;line-height:1.5;">
+              Upload an Excel (<code>.xlsx</code> / <code>.xls</code> / <code>.csv</code>) with columns: <b>User Type (BA/SUP/CAC), User ID, Password, Campaign, Area, Territory, Sales Point, BA Category, BA Type, VAO Type</b>.<br>
+              &bull; Old BA, SUP &amp; CAC rows will be replaced safely.<br>
+              &bull; Existing <b>Admin</b> rows are preserved untouched.<br>
+              &bull; Leave <b>Password</b> blank for existing users to keep their current password.
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <input type="file" id="masterUploadFileInput" accept=".xlsx,.xls,.csv" style="width:auto;margin:0;padding:6px;font-size:12.5px;">
+              <button type="button" id="masterUploadBtn" class="qt-action-btn" onclick="uploadMasterDataExcel_()">&#128228; Upload &amp; Replace BA/SUP/CAC</button>
+              <button type="button" id="masterDownloadBtn" class="qt-secondary-btn" onclick="downloadCurrentMasterDataExcel_()">&#11015; Download Current MasterData</button>
+            </div>
+            <div id="masterUploadStatus" style="font-size:12.5px;font-weight:700;min-height:18px;"></div>
+          </div>
+        </div>
+        <div id="qtPaneSettings" class="qt-pane hidden">
+          <div class="qt-section">
+            <div style="font-size:14px;font-weight:800;color:var(--theme-accent,#10d3a1);margin-bottom:10px;">Branding &amp; Form Configuration</div>
+            <div class="qt-settings-grid">
+              <div class="qt-field"><label>Portal Title</label><input type="text" id="qsPortalTitle"></div>
+              <div class="qt-field"><label>Brand Badge (blank to hide)</label><input type="text" id="qsBrandBadge"></div>
+              <div class="qt-field"><label>Login Header</label><input type="text" id="qsLoginHeader"></div>
+              <div class="qt-field"><label>Form Header</label><input type="text" id="qsFormHeader"></div>
+              <div class="qt-field"><label>Admin Header</label><input type="text" id="qsAdminHeader"></div>
+              <div class="qt-field"><label>Photo Count (1 to 6)</label><input type="number" id="qsPhotoCount" min="1" max="6"></div>
+              <div class="qt-field full"><label>Photo Labels (comma-separated)</label><input type="text" id="qsPhotoLabels"></div>
+              <div class="qt-field"><label>VAO Label</label><input type="text" id="qsVaoLabel"></div>
+              <div class="qt-field"><label>VAO / Product Items (blank = use MasterData)</label><input type="text" id="qsVaoItems"></div>
+            </div>
+          </div>
+          <div class="qt-section">
+            <div style="font-size:14px;font-weight:800;color:var(--theme-accent,#10d3a1);margin-bottom:4px;">External &amp; Multi-Sheet Connections (Optional)</div>
+            <div style="font-size:11.5px;opacity:.76;margin-bottom:10px;">Paste only the Google Sheet ID (between <code>/d/</code> and <code>/edit</code>). Leave HR or Activity Sheet ID blank to use the main sheet.</div>
+            <div class="qt-settings-grid">
+              <div class="qt-field"><label>External SUP/CAC Sheet ID</label><input type="text" id="qsExtSupSheetId" placeholder="Optional Form Responses Sheet ID"></div>
+              <div class="qt-field"><label>External SUP/CAC Tab Name</label><input type="text" id="qsExtSupTabName" placeholder="Form Responses 1"></div>
+              <div class="qt-field"><label>HR &amp; Reports Sheet ID (Employee Info + My Report)</label><input type="text" id="qsHrSheetId" placeholder="Blank = Main Sheet"></div>
+              <div class="qt-field"><label>Activity Logs Sheet ID (Day Wise + SUP_CAC_Data)</label><input type="text" id="qsActivitySheetId" placeholder="Blank = Main Sheet"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" id="qsMigrateHrBtn" class="qt-secondary-btn" onclick="migrateTabsToSheet_('hr')">&#128640; Migrate HR Tabs to HR Sheet</button>
+              <button type="button" id="qsMigrateActBtn" class="qt-secondary-btn" onclick="migrateTabsToSheet_('activity')">&#128640; Migrate Activity Tabs to Activity Sheet</button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;">
+              <div id="qsSaveStatus" style="font-size:12.5px;font-weight:700;"></div>
+              <button type="button" id="qsSaveBtn" class="qt-action-btn" onclick="savePortalSettingsFromModal_()">&#128190; Save Portal Settings</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
