@@ -2395,14 +2395,14 @@
     html, body { min-height: 100dvh; }
     body { background-attachment: fixed; }
     .dashboard-sidebar button:focus, .dashboard-sidebar button:focus-visible { outline: none !important; }
-    /* Unified theme-matched true frosted-glass transparent 1st-color tables across all dashboard tabs & popups */
+    /* Unified theme-matched tables: keep tinted header, make all body cells & rows truly transparent */
+    table,
     body[data-theme] table {
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 7%, rgba(0, 0, 0, 0.24)) !important;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--theme-text) !important;
-      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 28%, rgba(255, 255, 255, 0.10)) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      background: transparent !important;
+      background-color: transparent !important;
+      color: var(--theme-text, #e8f0f2) !important;
+      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border, #555)) 24%, rgba(255, 255, 255, 0.08)) !important;
+      box-shadow: none !important;
     }
     body[data-theme] #adminSection table th,
     body[data-theme] table th {
@@ -2411,19 +2411,26 @@
       border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 28%, rgba(255, 255, 255, 0.08)) !important;
       border-bottom: 2px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 70%, transparent) !important;
     }
+    table tbody, table tbody tr, table td,
+    body[data-theme] table tbody,
+    body[data-theme] table tbody tr,
     body[data-theme] table td {
       background: transparent !important;
-      color: var(--theme-text) !important;
-      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 18%, rgba(255, 255, 255, 0.06)) !important;
+      background-color: transparent !important;
+      color: var(--theme-text, #e8f0f2) !important;
+      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border, #555)) 18%, rgba(255, 255, 255, 0.07)) !important;
     }
+    table tbody tr:nth-child(even),
     body[data-theme] table tbody tr:nth-child(even) {
-      background: rgba(255, 255, 255, 0.035) !important;
+      background: transparent !important;
+      background-color: transparent !important;
     }
-    body[data-theme] table tbody tr:hover {
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 14%, rgba(255, 255, 255, 0.04)) !important;
+    body[data-theme] table tbody tr:hover,
+    table tbody tr:hover {
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 10%, transparent) !important;
     }
     body[data-theme] .hr-status-table tbody tr.selected-row {
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 20%, rgba(255, 255, 255, 0.05)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 16%, transparent) !important;
     }
     body[data-theme] .ab-table th {
       background: color-mix(in srgb, var(--theme-accent, #10d3a1) 16%, rgba(0, 0, 0, 0.48)) !important;
@@ -2431,25 +2438,33 @@
       border-bottom: 2px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 70%, transparent) !important;
     }
     body[data-theme] .ab-table tfoot td {
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 12%, rgba(0, 0, 0, 0.36)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 10%, transparent) !important;
       color: var(--theme-text) !important;
     }
+    .portal-table-scroll, .table-wrap, .hr-status-table-wrap, .sup-summary-table-wrap, .us-table-wrap,
+    body[data-theme] .portal-table-scroll,
     body[data-theme] .table-wrap,
     body[data-theme] .hr-status-table-wrap,
-    body[data-theme] .sup-summary-table-wrap {
-      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 28%, rgba(255, 255, 255, 0.10)) !important;
-      background: rgba(0, 0, 0, 0.18) !important;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    body[data-theme] .sup-summary-table-wrap,
+    body[data-theme] .us-table-wrap {
+      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border, #555)) 24%, rgba(255, 255, 255, 0.08)) !important;
+      background: transparent !important;
+      background-color: transparent !important;
     }
     body[data-theme="white"] table,
+    body[data-theme="white"] table tbody,
+    body[data-theme="white"] table tbody tr,
+    body[data-theme="white"] table td,
     body[data-theme="white"] .table-wrap,
     body[data-theme="white"] .hr-status-table-wrap,
-    body[data-theme="white"] .sup-summary-table-wrap {
-      background: color-mix(in srgb, var(--theme-accent, #0f766e) 4%, rgba(255, 255, 255, 0.72)) !important;
+    body[data-theme="white"] .sup-summary-table-wrap,
+    body[data-theme="white"] .us-table-wrap {
+      background: transparent !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
     }
-    body[data-theme="white"] table tbody tr:nth-child(even) {
-      background: color-mix(in srgb, var(--theme-accent, #0f766e) 4%, rgba(255, 255, 255, 0.55)) !important;
+    body[data-theme="white"] table tbody tr:hover {
+      background: color-mix(in srgb, var(--theme-accent, #0f766e) 7%, transparent) !important;
     }
     body[data-theme="white"] #adminSection table th,
     body[data-theme="white"] table th {
