@@ -4070,10 +4070,10 @@
           var panel2 = hslToHex(h1, 26, 11);
           var btn2Dark = hslToHex(h2, 74, 40);
 
-          // 3) Corporate Light Pro (Pure daylight white + refined deep brand accent, zero dark clashes)
-          var acc3 = hslToHex(h1, 72, 36);
-          var acc3Light = hslToHex(h1, 76, 46);
-          var alt3 = hslToHex(h2, 70, 42);
+          // 3) Graphite Slate Pro (Modern Linear/Vercel-style graphite dark + calm refined brand tint)
+          var acc3 = hslToHex(h1, 68, 70);
+          var btn3Dark = hslToHex(h1, 58, 44);
+          var alt3 = hslToHex((h1 + 28) % 360, 70, 66);
 
           tsGeneratedSuggestions_ = [
             {
@@ -4113,22 +4113,22 @@
               previewPanel: panel2
             },
             {
-              name: "3. Corporate Light Pro",
-              desc: "Crisp daylight white + clean brand identity",
-              isLight: true,
-              bg: "#f4f7fb",
-              panel: "#ffffff",
-              tile: "#f8fafc",
+              name: "3. Graphite Slate Pro",
+              desc: "Refined SaaS graphite + soft executive accent",
+              isLight: false,
+              bg: "linear-gradient(160deg, #141923 0%, #0d1118 100%)",
+              panel: "rgba(22, 28, 38, 0.94)",
+              tile: "linear-gradient(145deg, rgba(255,255,255,0.05), rgba(16,21,30,0.9))",
               accent: acc3,
-              border: "#cbd5e1",
-              text: "#0f172a",
-              button: "linear-gradient(135deg, " + acc3 + ", " + acc3Light + ")",
-              optionBg: "#ffffff",
+              border: acc3 + "44",
+              text: "#e2e8f0",
+              button: "linear-gradient(135deg, " + btn3Dark + ", " + acc3 + ")",
+              optionBg: "#161c26",
               chartMain: acc3,
               chartAlt: alt3,
-              chartWarn: "#d97706",
-              previewBg: "#eef2f6",
-              previewPanel: "#ffffff"
+              chartWarn: "#f59e0b",
+              previewBg: "#10141c",
+              previewPanel: "#181f2b"
             }
           ];
 
