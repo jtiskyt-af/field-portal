@@ -1710,6 +1710,110 @@
     #supCacTopDateControls[hidden] { display:none !important; }
     #supCacTopDateControls .sup-range-field { display:inline-flex; align-items:center; gap:5px; margin:0; font-size:12px; font-weight:700; }
     #supCacTopDateControls input[type="date"] { width:130px !important; min-width:124px; height:30px; padding:4px 7px !important; margin:0; }
+    /* SUP / CAC Date-wise Summary Popup KPI Strip & <3 Alert Highlight */
+    .sup-sum-kpi-row {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+      padding: 12px 18px 4px;
+    }
+    @media (max-width: 780px) { .sup-sum-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .sup-sum-kpi {
+      border: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      border-left: 4px solid var(--theme-accent, #10d3a1);
+      border-radius: 10px; padding: 8px 12px;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 7%, var(--theme-panel, #0f1f26));
+      transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+    }
+    .sup-sum-kpi.alt { border-left-color: var(--remaining-main, #38bdf8); background: color-mix(in srgb, var(--remaining-main, #38bdf8) 7%, var(--theme-panel, #0f1f26)); }
+    .sup-sum-kpi.warn { border-left-color: #f87171; background: rgba(248, 113, 113, 0.10); cursor: pointer; }
+    .sup-sum-kpi.warn:hover { transform: translateY(-1px); border-color: #f87171; box-shadow: 0 4px 14px rgba(248,113,113,.22); }
+    .sup-sum-kpi.warn.active-filter { box-shadow: 0 0 0 2px #f87171; }
+    .sup-sum-kpi small { display: block; font-size: 11.5px; font-weight: 800; opacity: .82; margin-bottom: 3px; }
+    .sup-sum-kpi .val { font-size: 21px; font-weight: 900; line-height: 1.1; color: var(--theme-accent, #10d3a1); }
+    .sup-sum-kpi.alt .val { color: var(--remaining-main, #38bdf8); }
+    .sup-sum-kpi.warn .val { color: #f87171; }
+    .sup-sum-kpi .sub { font-size: 11px; opacity: .72; margin-top: 2px; }
+    body[data-theme="white"] .sup-sum-kpi { background: #ffffff; border-color: #cbd5e1; }
+    body[data-theme="white"] .sup-sum-kpi.warn { background: #fef2f2; border-color: #fecaca; }
+    .sup-low-visit-row td { background: rgba(248, 113, 113, 0.12) !important; }
+    body[data-theme="white"] .sup-low-visit-row td { background: #fef2f2 !important; }
+    .sup-low-badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(248, 113, 113, 0.20); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.50);
+      font-size: 11.5px; font-weight: 800;
+    }
+    body[data-theme="white"] .sup-low-badge { background: #fee2e2; color: #dc2626; border-color: #fca5a5; }
+
+    /* Executive Users & Access Control Redesign (Reference 3-Column Permission Matrix) */
+    #adminUserSettingsModal .user-settings-modal {
+      width: min(1240px, 96vw) !important; max-width: 1240px !important;
+      max-height: 92vh; display: flex; flex-direction: column;
+    }
+    #adminUserSettingsModal .user-settings-body {
+      display: flex !important; flex-direction: column !important; gap: 14px !important;
+      overflow-y: auto; padding: 14px 18px 18px !important;
+    }
+    .us-exec-card {
+      border: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      border-radius: 12px; padding: 14px 16px;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 4%, var(--theme-panel, #0f1f26));
+    }
+    body[data-theme="white"] .us-exec-card { background: #ffffff; border-color: #cbd5e1; }
+    .us-exec-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .us-exec-head h4 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--theme-accent, #10d3a1); }
+    .us-exec-sub { font-size: 11.5px; opacity: .75; margin-top: 2px; }
+    .us-form-row-5 {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: end;
+    }
+    @media (max-width: 980px) { .us-form-row-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .us-scope-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      background: rgba(0,0,0,.14); margin-top: 12px;
+    }
+    body[data-theme="white"] .us-scope-bar { background: #f8fafc; border-color: #e2e8f0; }
+    .us-perm-3col {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px;
+    }
+    @media (max-width: 960px) { .us-perm-3col { grid-template-columns: 1fr; } }
+    .us-perm-group {
+      border: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      border-radius: 10px; padding: 11px 12px;
+      background: rgba(0,0,0,.16);
+    }
+    body[data-theme="white"] .us-perm-group { background: #f8fafc; border-color: #e2e8f0; }
+    .us-perm-group-title {
+      font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase;
+      color: var(--theme-accent, #10d3a1); margin-bottom: 8px; padding-bottom: 6px;
+      border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.1));
+    }
+    .us-perm-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 4px; border-radius: 6px; cursor: pointer; font-size: 12.5px;
+      transition: background .12s ease;
+    }
+    .us-perm-row:hover { background: color-mix(in srgb, var(--theme-accent, #10d3a1) 10%, transparent); }
+    .us-perm-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; }
+    .us-perm-left input[type="checkbox"] { width: 15px !important; height: 15px !important; margin: 0 !important; accent-color: var(--theme-accent, #10d3a1); cursor: pointer; }
+    .us-perm-pill {
+      font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 5px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.18));
+      opacity: .55; transition: .15s ease;
+    }
+    .us-perm-row:has(input:checked) .us-perm-pill.view {
+      opacity: 1; background: color-mix(in srgb, var(--remaining-main, #38bdf8) 20%, transparent);
+      border-color: var(--remaining-main, #38bdf8); color: var(--remaining-main, #38bdf8);
+    }
+    .us-perm-row:has(input:checked) .us-perm-pill.edit {
+      opacity: 1; background: color-mix(in srgb, var(--theme-accent, #10d3a1) 20%, transparent);
+      border-color: var(--theme-accent, #10d3a1); color: var(--theme-accent, #10d3a1);
+    }
+    .us-perm-row:has(input:checked) .us-perm-pill.admin {
+      opacity: 1; background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; color: #f59e0b;
+    }
     .sup-summary-total-pill {
       display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px;
       background: rgba(16,211,161,.16); border: 1px solid rgba(16,211,161,.42);
@@ -2445,6 +2549,110 @@
     #supCacTopDateControls[hidden] { display:none !important; }
     #supCacTopDateControls .sup-range-field { display:inline-flex; align-items:center; gap:5px; margin:0; font-size:12px; font-weight:700; }
     #supCacTopDateControls input[type="date"] { width:130px !important; min-width:124px; height:30px; padding:4px 7px !important; margin:0; }
+    /* SUP / CAC Date-wise Summary Popup KPI Strip & <3 Alert Highlight */
+    .sup-sum-kpi-row {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+      padding: 12px 18px 4px;
+    }
+    @media (max-width: 780px) { .sup-sum-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .sup-sum-kpi {
+      border: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      border-left: 4px solid var(--theme-accent, #10d3a1);
+      border-radius: 10px; padding: 8px 12px;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 7%, var(--theme-panel, #0f1f26));
+      transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+    }
+    .sup-sum-kpi.alt { border-left-color: var(--remaining-main, #38bdf8); background: color-mix(in srgb, var(--remaining-main, #38bdf8) 7%, var(--theme-panel, #0f1f26)); }
+    .sup-sum-kpi.warn { border-left-color: #f87171; background: rgba(248, 113, 113, 0.10); cursor: pointer; }
+    .sup-sum-kpi.warn:hover { transform: translateY(-1px); border-color: #f87171; box-shadow: 0 4px 14px rgba(248,113,113,.22); }
+    .sup-sum-kpi.warn.active-filter { box-shadow: 0 0 0 2px #f87171; }
+    .sup-sum-kpi small { display: block; font-size: 11.5px; font-weight: 800; opacity: .82; margin-bottom: 3px; }
+    .sup-sum-kpi .val { font-size: 21px; font-weight: 900; line-height: 1.1; color: var(--theme-accent, #10d3a1); }
+    .sup-sum-kpi.alt .val { color: var(--remaining-main, #38bdf8); }
+    .sup-sum-kpi.warn .val { color: #f87171; }
+    .sup-sum-kpi .sub { font-size: 11px; opacity: .72; margin-top: 2px; }
+    body[data-theme="white"] .sup-sum-kpi { background: #ffffff; border-color: #cbd5e1; }
+    body[data-theme="white"] .sup-sum-kpi.warn { background: #fef2f2; border-color: #fecaca; }
+    .sup-low-visit-row td { background: rgba(248, 113, 113, 0.12) !important; }
+    body[data-theme="white"] .sup-low-visit-row td { background: #fef2f2 !important; }
+    .sup-low-badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(248, 113, 113, 0.20); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.50);
+      font-size: 11.5px; font-weight: 800;
+    }
+    body[data-theme="white"] .sup-low-badge { background: #fee2e2; color: #dc2626; border-color: #fca5a5; }
+
+    /* Executive Users & Access Control Redesign (Reference 3-Column Permission Matrix) */
+    #adminUserSettingsModal .user-settings-modal {
+      width: min(1240px, 96vw) !important; max-width: 1240px !important;
+      max-height: 92vh; display: flex; flex-direction: column;
+    }
+    #adminUserSettingsModal .user-settings-body {
+      display: flex !important; flex-direction: column !important; gap: 14px !important;
+      overflow-y: auto; padding: 14px 18px 18px !important;
+    }
+    .us-exec-card {
+      border: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      border-radius: 12px; padding: 14px 16px;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 4%, var(--theme-panel, #0f1f26));
+    }
+    body[data-theme="white"] .us-exec-card { background: #ffffff; border-color: #cbd5e1; }
+    .us-exec-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .us-exec-head h4 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--theme-accent, #10d3a1); }
+    .us-exec-sub { font-size: 11.5px; opacity: .75; margin-top: 2px; }
+    .us-form-row-5 {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: end;
+    }
+    @media (max-width: 980px) { .us-form-row-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .us-scope-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      background: rgba(0,0,0,.14); margin-top: 12px;
+    }
+    body[data-theme="white"] .us-scope-bar { background: #f8fafc; border-color: #e2e8f0; }
+    .us-perm-3col {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px;
+    }
+    @media (max-width: 960px) { .us-perm-3col { grid-template-columns: 1fr; } }
+    .us-perm-group {
+      border: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      border-radius: 10px; padding: 11px 12px;
+      background: rgba(0,0,0,.16);
+    }
+    body[data-theme="white"] .us-perm-group { background: #f8fafc; border-color: #e2e8f0; }
+    .us-perm-group-title {
+      font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase;
+      color: var(--theme-accent, #10d3a1); margin-bottom: 8px; padding-bottom: 6px;
+      border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.1));
+    }
+    .us-perm-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 4px; border-radius: 6px; cursor: pointer; font-size: 12.5px;
+      transition: background .12s ease;
+    }
+    .us-perm-row:hover { background: color-mix(in srgb, var(--theme-accent, #10d3a1) 10%, transparent); }
+    .us-perm-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; }
+    .us-perm-left input[type="checkbox"] { width: 15px !important; height: 15px !important; margin: 0 !important; accent-color: var(--theme-accent, #10d3a1); cursor: pointer; }
+    .us-perm-pill {
+      font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 5px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.18));
+      opacity: .55; transition: .15s ease;
+    }
+    .us-perm-row:has(input:checked) .us-perm-pill.view {
+      opacity: 1; background: color-mix(in srgb, var(--remaining-main, #38bdf8) 20%, transparent);
+      border-color: var(--remaining-main, #38bdf8); color: var(--remaining-main, #38bdf8);
+    }
+    .us-perm-row:has(input:checked) .us-perm-pill.edit {
+      opacity: 1; background: color-mix(in srgb, var(--theme-accent, #10d3a1) 20%, transparent);
+      border-color: var(--theme-accent, #10d3a1); color: var(--theme-accent, #10d3a1);
+    }
+    .us-perm-row:has(input:checked) .us-perm-pill.admin {
+      opacity: 1; background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; color: #f59e0b;
+    }
     .sup-summary-total-pill {
       background: color-mix(in srgb, var(--theme-accent, #10d3a1) 15%, transparent) !important;
       border-color: color-mix(in srgb, var(--theme-accent, #10d3a1) 45%, transparent) !important;
@@ -3509,39 +3717,38 @@
     <div class="user-settings-modal">
       <div class="user-settings-header">
         <div>
-          <h3 id="userSettingsModalTitle">Users &amp; Access Control (Admin Users Sheet)</h3>
-          <p>Create separate Admin, Area Admin, or View-Only accounts outside BA / SUP / CAC logins with granular permissions.</p>
+          <h3 id="userSettingsModalTitle">Users &amp; Access Control</h3>
+          <p>Assign Role, Area Access Scope &amp; granular Tab/Action permissions for Dashboard accounts.</p>
         </div>
-        <button type="button" class="user-settings-close" onclick="closeAdminUserSettingsModal()" aria-label="Close">&times;</button>
+        <button type="button" class="us-mini-btn" onclick="closeAdminUserSettingsModal()" aria-label="Close">&times; Close</button>
       </div>
       <div class="user-settings-body">
-        <div class="us-panel">
-          <h4 id="usFormTitle">Create New Dashboard User</h4>
+        <!-- Card 1: Add / Edit User + Area Scope + 3-Column Permission Matrix -->
+        <div class="us-exec-card">
+          <div class="us-exec-head">
+            <div>
+              <h4 id="usFormTitle">Add / Edit Dashboard User</h4>
+              <div class="us-exec-sub">Create Admin, Area Admin, or Custom Viewer accounts with exact tab &amp; action control.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="usSaveBtn" class="hrx-excel-btn" onclick="submitAdminUserForm_()">+ Create / Save Account</button>
+              <button type="button" class="us-mini-btn" onclick="resetAdminUserForm_()">Clear / New</button>
+            </div>
+          </div>
           <input type="hidden" id="usOriginalUserID" value="">
-          <div class="us-grid-2">
+          <div class="us-form-row-5">
             <div class="us-field">
               <label for="usUserID">User ID *</label>
-              <input type="text" id="usUserID" autocomplete="off" placeholder="e.g. dhaka_admin">
+              <input type="text" id="usUserID" autocomplete="off" placeholder="e.g. sylhet_admin">
             </div>
             <div class="us-field">
               <label for="usPassword">Password <span id="usPassHint">*</span></label>
-              <input type="text" id="usPassword" autocomplete="off" placeholder="Enter password">
+              <input type="text" id="usPassword" autocomplete="off" placeholder="Temporary password">
             </div>
-          </div>
-          <div class="us-grid-2">
             <div class="us-field">
               <label for="usFullName">Display Name</label>
-              <input type="text" id="usFullName" autocomplete="off" placeholder="e.g. Rahim (Dhaka)">
+              <input type="text" id="usFullName" autocomplete="off" placeholder="e.g. Rahim (Sylhet)">
             </div>
-            <div class="us-field">
-              <label for="usStatus">Status</label>
-              <select id="usStatus">
-                <option value="active">Active</option>
-                <option value="inactive">Inactive (Blocked)</option>
-              </select>
-            </div>
-          </div>
-          <div class="us-grid-2">
             <div class="us-field">
               <label for="usRolePreset">Role</label>
               <select id="usRolePreset" onchange="onUsRolePresetChange_()">
@@ -3552,70 +3759,80 @@
                 <option value="Custom">Custom Role...</option>
               </select>
             </div>
-            <div class="us-field" id="usCustomRoleWrap" style="display:none;">
-              <label for="usCustomRole">Custom Role Name</label>
-              <input type="text" id="usCustomRole" autocomplete="off" placeholder="e.g. Regional Manager">
+            <div class="us-field">
+              <label for="usStatus">Status</label>
+              <select id="usStatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive (Blocked)</option>
+              </select>
             </div>
           </div>
+          <div class="us-field" id="usCustomRoleWrap" style="display:none;margin-top:8px;max-width:300px;">
+            <label for="usCustomRole">Custom Role Name</label>
+            <input type="text" id="usCustomRole" autocomplete="off" placeholder="e.g. Regional Manager">
+          </div>
 
-          <div class="us-field">
-            <label>Area Access Scope</label>
-            <div style="display:flex;gap:12px;font-size:12.5px;margin-top:3px;">
-              <label style="display:inline-flex;align-items:center;gap:5px;font-weight:normal;cursor:pointer;margin:0;">
+          <!-- Assigned Area Access Scope (Client/Area-Wise Data Access) -->
+          <div class="us-scope-bar">
+            <div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--theme-accent,#10d3a1);">&#128205; Assigned Areas (Area-Wise Data Access)</div>
+              <div style="font-size:11px;opacity:.74;">User will ONLY see data (Dashboard, Visits, HR &amp; Exports) for selected area(s).</div>
+            </div>
+            <div style="display:flex;gap:14px;font-size:12.5px;align-items:center;">
+              <label style="display:inline-flex;align-items:center;gap:5px;font-weight:700;cursor:pointer;margin:0;">
                 <input type="radio" name="usAreaScope" value="all" checked onchange="toggleUserAreaScope_()" style="width:auto;margin:0;"> All Areas
               </label>
-              <label style="display:inline-flex;align-items:center;gap:5px;font-weight:normal;cursor:pointer;margin:0;">
+              <label style="display:inline-flex;align-items:center;gap:5px;font-weight:700;cursor:pointer;margin:0;">
                 <input type="radio" name="usAreaScope" value="specific" onchange="toggleUserAreaScope_()" style="width:auto;margin:0;"> Specific Area(s)
               </label>
             </div>
-            <div id="usAreaListWrap" class="hidden">
-              <div id="usAreaCheckboxes" class="us-area-box"></div>
-            </div>
+          </div>
+          <div id="usAreaListWrap" class="hidden" style="margin-top:8px;">
+            <div id="usAreaCheckboxes" class="us-area-box"></div>
           </div>
 
-          <div class="us-field">
-            <label>Allowed Dashboard Tabs</label>
-            <div class="us-checks" style="grid-template-columns:1fr 1fr;">
-              <label class="us-check-item"><input type="checkbox" id="usTabDaily" checked> <span>Daily Activities</span></label>
-              <label class="us-check-item"><input type="checkbox" id="usTabSalesPoint" checked> <span>Sales Point-wise</span></label>
-              <label class="us-check-item"><input type="checkbox" id="usTabSupCac" checked> <span>SUP / CAC</span></label>
-              <label class="us-check-item"><input type="checkbox" id="usTabActiveEmp" checked> <span>Active Employees</span></label>
-            </div>
-          </div>
-
-          <div class="us-field">
-            <label>Action Permissions (Quick Presets)</label>
-            <div class="us-presets">
+          <!-- Individual Tab & Feature Permissions (3-Column Matrix) -->
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <div style="font-size:12.5px;font-weight:800;color:var(--theme-accent,#10d3a1);">&#128274; Individual Tab &amp; Feature Permissions</div>
+            <div class="us-presets" style="margin:0;">
               <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('view')">View Only</button>
               <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('area_view')">Area View + Export</button>
               <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('cac_rc')">CAC / RC (HR Edit)</button>
-              <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('editor')">Editor (No User Mgmt)</button>
-              <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('full')">Full Admin</button>
-            </div>
-            <div class="us-checks">
-              <label class="us-check-item"><input type="checkbox" checked disabled> <span><b>Dashboard View</b> (Always enabled)</span></label>
-              <label class="us-check-item"><input type="checkbox" id="usPermExport"> <span><b>Export Excel</b> (Active Employee Excel Download)</span></label>
-              <label class="us-check-item"><input type="checkbox" id="usPermEditHr"> <span><b>Edit: Employee HR / Resign &amp; Remarks</b> (CAC / RC)</span></label>
-              <label class="us-check-item"><input type="checkbox" id="usPermUploadReport"> <span><b>Edit: Daily Excel Upload</b> (My Report Upload)</span></label>
-              <label class="us-check-item"><input type="checkbox" id="usPermAnnouncement"> <span><b>Edit: Announcement Upload</b> (PDF / Image)</span></label>
-              <label class="us-check-item"><input type="checkbox" id="usPermAppearance"> <span><b>Edit: Theme &amp; Font Settings</b></span></label>
-              <label class="us-check-item"><input type="checkbox" id="usPermEmployeeAccess"> <span><b>Edit: Employee 7-Day Report &amp; Active Submit</b></span></label>
-              <label class="us-check-item"><input type="checkbox" id="usPermManageUsers"> <span><b>Admin: Manage Users &amp; Permissions</b></span></label>
+              <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('editor')">Editor</button>
+              <button type="button" class="us-preset-btn" onclick="applyUserPermissionPreset_('full')">Select All (Full Admin)</button>
             </div>
           </div>
-
-          <div class="us-actions">
-            <button type="button" id="usSaveBtn" class="us-btn-primary" onclick="submitAdminUserForm_()">Save User</button>
-            <button type="button" class="us-btn-secondary" onclick="resetAdminUserForm_()">Clear / New</button>
+          <div class="us-perm-3col">
+            <div class="us-perm-group">
+              <div class="us-perm-group-title">Dashboard Tabs</div>
+              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usTabDaily" checked><span>Daily Activities</span></span><span class="us-perm-pill view">View</span></label>
+              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usTabSalesPoint" checked><span>Sales Point-wise</span></span><span class="us-perm-pill view">View</span></label>
+              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usTabSupCac" checked><span>SUP / CAC Visits</span></span><span class="us-perm-pill view">View</span></label>
+              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usTabActiveEmp" checked><span>Active Employees &amp; Status</span></span><span class="us-perm-pill view">View</span></label>
+            </div>
+            <div class="us-perm-group">
+              <div class="us-perm-group-title">HR &amp; Field Operations</div>
+              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usPermEditHr"><span>Employee HR / Resign &amp; Remarks</span></span><span class="us-perm-pill edit">Edit</span></label>
+              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usPermEmployeeAccess"><span>Employee 7-Day Report &amp; Submit</span></span><span class="us-perm-pill edit">Edit</span></label>
+              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usPermUploadReport"><span>Daily Excel Upload (My Report)</span></span><span class="us-perm-pill edit">Edit</span></label>
+              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usPermExport"><span>Excel Export / Downloads</span></span><span class="us-perm-pill view">View</span></label>
+            </div>
+            <div class="us-perm-group">
+              <div class="us-perm-group-title">Admin &amp; Portal Controls</div>
+              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usPermAnnouncement"><span>Announcement Upload (PDF / Image)</span></span><span class="us-perm-pill edit">Edit</span></label>
+              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usPermAppearance"><span>Theme Studio &amp; Portal Settings</span></span><span class="us-perm-pill edit">Edit</span></label>
+              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usPermManageUsers"><span>Manage Users &amp; Permissions</span></span><span class="us-perm-pill admin">Admin</span></label>
+            </div>
           </div>
-          <div id="usFormStatus" class="us-status" aria-live="polite"></div>
+          <div id="usFormStatus" class="us-status" aria-live="polite" style="margin-top:8px;"></div>
         </div>
 
-        <div class="us-panel">
+        <!-- Card 2: Existing Admin Users Directory -->
+        <div class="us-exec-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-            <h4 style="margin:0;">Existing Admin Users (<span id="usUserCount">0</span>)</h4>
-            <div style="display:flex;gap:6px;align-items:center;">
-              <input type="text" id="usSearchInput" oninput="renderAdminUsersTable_()" placeholder="Search user, role, area..." style="width:185px;padding:5px 8px;font-size:12px;margin:0;">
+            <h4 style="margin:0;color:var(--theme-accent,#10d3a1);">Existing Admin Users (<span id="usUserCount">0</span>)</h4>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input type="text" id="usSearchInput" oninput="renderAdminUsersTable_()" placeholder="Search user, role, area..." style="width:220px;padding:6px 10px;font-size:12px;margin:0;">
               <button type="button" class="us-mini-btn" onclick="loadAdminUsersList_()">Refresh</button>
             </div>
           </div>
@@ -3654,6 +3871,28 @@
             <span>Export Excel</span>
           </button>
           <button type="button" class="us-mini-btn" style="padding:7px 12px;font-size:12.5px;" onclick="closeSupCacDateSummaryModal_()">&times; Close</button>
+        </div>
+      </div>
+      <div class="sup-sum-kpi-row">
+        <div class="sup-sum-kpi">
+          <small>SUP Submitted</small>
+          <div class="val" id="supSumKpiSup">0</div>
+          <div class="sub" id="supSumKpiSupSub">Unique SUPs submitted</div>
+        </div>
+        <div class="sup-sum-kpi alt">
+          <small>CAC Submitted</small>
+          <div class="val" id="supSumKpiCac">0</div>
+          <div class="sub" id="supSumKpiCacSub">Unique CACs submitted</div>
+        </div>
+        <div class="sup-sum-kpi warn" id="supSumKpiLowCard" onclick="toggleSupSummaryLowFilter_()" title="Click to filter SUPs with fewer than 3 visits">
+          <small>&#9888; SUP &lt; 3 Visits</small>
+          <div class="val" id="supSumKpiLow">0</div>
+          <div class="sub" id="supSumKpiLowSub">Click to filter below target</div>
+        </div>
+        <div class="sup-sum-kpi">
+          <small>&#10004; SUP 3+ Target Done</small>
+          <div class="val" id="supSumKpiOk">0</div>
+          <div class="sub" id="supSumKpiOkSub">Completed 3+ visits</div>
         </div>
       </div>
       <div class="sup-summary-modal-tools">
@@ -8231,6 +8470,14 @@
       return out.join(" ");
     }
 
+    var supSummaryLowOnly_ = false;
+    function toggleSupSummaryLowFilter_() {
+      supSummaryLowOnly_ = !supSummaryLowOnly_;
+      var card = document.getElementById("supSumKpiLowCard");
+      if (card) card.classList.toggle("active-filter", supSummaryLowOnly_);
+      renderSupCacDateSummaryTable_();
+    }
+
     function renderSupCacDateSummaryTable_() {
       var tbody = document.getElementById("supCacDateSummaryTableBody");
       var totalEl = document.getElementById("supCacSummaryTotalVisits");
@@ -8238,8 +8485,42 @@
       if (!tbody) return;
       var q = String((document.getElementById("supCacSummarySearch") || {}).value || "").trim().toLowerCase();
       var desig = String((document.getElementById("supCacSummaryDesigFilter") || {}).value || "").trim().toUpperCase();
-      var rows = (supCacDateSummaryRows_ || []).filter(function(r) {
-        if (desig && String(r.designation || "").toUpperCase() !== desig) return false;
+      var allRows = supCacDateSummaryRows_ || [];
+
+      // Compute KPI summary cards across current date range
+      var supMap = {}, cacMap = {}, lowSupRows = 0, okSupRows = 0, supVisits = 0, cacVisits = 0;
+      allRows.forEach(function(r) {
+        var role = String(r.designation || "").toUpperCase();
+        var code = String(r.supCode || "").trim().toLowerCase();
+        var v = Number(r.visitCount) || 0;
+        if (role === "SUP") {
+          if (code) supMap[code] = (supMap[code] || 0) + v;
+          supVisits += v;
+          if (v < 3) lowSupRows++; else okSupRows++;
+        } else if (role === "CAC") {
+          if (code) cacMap[code] = (cacMap[code] || 0) + v;
+          cacVisits += v;
+        }
+      });
+      var supUnique = Object.keys(supMap).length;
+      var cacUnique = Object.keys(cacMap).length;
+      var allocSup = (adminDataCache && adminDataCache.designationTotals && adminDataCache.designationTotals.SUP) ? Number(adminDataCache.designationTotals.SUP) : 0;
+      var allocCac = (adminDataCache && adminDataCache.designationTotals && adminDataCache.designationTotals.CAC) ? Number(adminDataCache.designationTotals.CAC) : 0;
+      var setTxt = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = String(val); };
+      setTxt("supSumKpiSup", allocSup ? (supUnique + " / " + allocSup) : supUnique);
+      setTxt("supSumKpiSupSub", supVisits + " total SUP visits");
+      setTxt("supSumKpiCac", allocCac ? (cacUnique + " / " + allocCac) : cacUnique);
+      setTxt("supSumKpiCacSub", cacVisits + " total CAC visits");
+      setTxt("supSumKpiLow", lowSupRows);
+      setTxt("supSumKpiLowSub", supSummaryLowOnly_ ? "Filtered: Showing < 3 only (Click to reset)" : "Click to filter < 3 SUP rows");
+      setTxt("supSumKpiOk", okSupRows);
+      setTxt("supSumKpiOkSub", "SUP rows with 3+ visits");
+
+      var rows = allRows.filter(function(r) {
+        var role = String(r.designation || "").toUpperCase();
+        var v = Number(r.visitCount) || 0;
+        if (supSummaryLowOnly_ && !(role === "SUP" && v < 3)) return false;
+        if (desig && role !== desig) return false;
         if (!q) return true;
         var dFmt = formatSupSummaryDate_(r.date || r.dateDisplay || r.dateIso);
         var hay = [dFmt, r.date, r.dateDisplay, r.dateIso, r.region, r.area, r.territory, r.salesPoint, r.supCode, r.supCacType, r.designation, r.name].join(" ").toLowerCase();
@@ -8250,13 +8531,19 @@
       if (totalEl) totalEl.textContent = String(totalVisits);
       if (rowCountEl) rowCountEl.textContent = rows.length + " Row" + (rows.length === 1 ? "" : "s");
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;opacity:.72;">No visit records found for the selected date range.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;opacity:.72;">No visit records found for the selected filter.</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(function(r) {
         var dText = formatSupSummaryDate_(r.date || r.dateDisplay || r.dateIso) || "—";
         var typeText = cleanSupCacTypeLabel_(r.supCacType) || "—";
-        return '<tr>'
+        var role = String(r.designation || "").toUpperCase();
+        var v = Number(r.visitCount) || 0;
+        var isLowSup = (role === "SUP" && v < 3);
+        var countCell = isLowSup
+          ? '<span class="sup-low-badge">' + v + ' &middot; &lt;3</span>'
+          : escapeHtml_(String(v));
+        return '<tr' + (isLowSup ? ' class="sup-low-visit-row"' : '') + '>'
           + '<td>' + escapeHtml_(dText) + '</td>'
           + '<td>' + escapeHtml_(r.region || "—") + '</td>'
           + '<td>' + escapeHtml_(r.area || "—") + '</td>'
@@ -8265,7 +8552,7 @@
           + '<td><b>' + escapeHtml_(r.supCode || "—") + '</b></td>'
           + '<td>' + escapeHtml_(typeText) + '</td>'
           + '<td>' + escapeHtml_(r.designation || "—") + '</td>'
-          + '<td class="num">' + escapeHtml_(String(Number(r.visitCount) || 0)) + '</td>'
+          + '<td class="num">' + countCell + '</td>'
           + '</tr>';
       }).join("");
     }
@@ -8281,7 +8568,10 @@
       var rangeLabel = (startDate && endDate) ? (startDate + " to " + endDate) : (startDate || "All Dates");
       var esc = function(v) { return escapeHtml_(v == null ? "" : String(v)); };
       var bodyHtml = rows.map(function(r, idx) {
-        var bg = idx % 2 === 0 ? "#ffffff" : "#fff7ed";
+        var role = String(r.designation || "").toUpperCase();
+        var v = Number(r.visitCount) || 0;
+        var isLowSup = (role === "SUP" && v < 3);
+        var bg = isLowSup ? "#fee2e2" : (idx % 2 === 0 ? "#ffffff" : "#fff7ed");
         var dText = formatSupSummaryDate_(r.date || r.dateDisplay || r.dateIso);
         var typeText = cleanSupCacTypeLabel_(r.supCacType);
         return '<tr style="background:' + bg + ';">'
@@ -8293,7 +8583,7 @@
           + '<td style="font-weight:bold;mso-number-format:\'\\@\';">' + esc(r.supCode) + '</td>'
           + '<td>' + esc(typeText) + '</td>'
           + '<td>' + esc(r.designation) + '</td>'
-          + '<td style="text-align:right;font-weight:bold;">' + esc(Number(r.visitCount) || 0) + '</td>'
+          + '<td style="text-align:right;font-weight:bold;' + (isLowSup ? 'color:#dc2626;' : '') + '">' + esc(v) + (isLowSup ? ' (&lt;3)' : '') + '</td>'
           + '</tr>';
       }).join("");
       var html = '<html><head><meta charset="utf-8"><style>'
