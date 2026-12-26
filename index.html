@@ -2394,6 +2394,19 @@
     }
     html, body { min-height: 100dvh; }
     body { background-attachment: fixed; }
+    /* Crisp high-contrast native dropdown option menus on all dark & light themes */
+    body:not([data-theme="white"]) select { color-scheme: dark; }
+    body:not([data-theme="white"]) select option,
+    body:not([data-theme="white"]) select optgroup {
+      background-color: var(--appearance-option-bg, #141a22) !important;
+      color: var(--appearance-option-text, #f1f5f9) !important;
+    }
+    body[data-theme="white"] select { color-scheme: light; }
+    body[data-theme="white"] select option,
+    body[data-theme="white"] select optgroup {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
     .dashboard-sidebar button:focus, .dashboard-sidebar button:focus-visible { outline: none !important; }
     /* Unified theme-matched tables: keep tinted header, make all body cells & rows truly transparent */
     table,
