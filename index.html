@@ -5392,7 +5392,7 @@
         }
         if (!isAct && p.resignDate && p.resignDate >= range.startIso && p.resignDate <= range.endIso) {
           resigned.total++;
-          if (p.autoResigned) resigned.auto++; else resigned.manual++;
+          if (isProfileAutoResigned_(p)) resigned.auto++; else resigned.manual++;
         }
         if (p.rejoinDate && p.rejoinDate >= range.startIso && p.rejoinDate <= range.endIso) {
           rejoined++;
@@ -7045,6 +7045,17 @@
       }
     }
 
+    function isProfileAutoResigned_(p) {
+      if (!p) return false;
+      if (p.autoResigned) return true;
+      var rem = String(p.resignRemarks || "").trim().toLowerCase();
+      if (rem.indexOf("auto") >= 0) return true;
+      var isInactive = String(p.status || "").toLowerCase() === "inactive";
+      var rd = String(p.resignDate || "").trim();
+      var lwd = String(p.lastWorkingDate || "").trim();
+      return isInactive && !rem && !!rd && !!lwd && rd === lwd;
+    }
+
     function computeHrPeriodAttrition_(profiles, startIso, endIso, roleFilter) {
       var base = 0, manual = 0, auto = 0, joined = 0;
       (profiles || []).forEach(function(p) {
@@ -7060,8 +7071,7 @@
         if (isJoinedInPeriod) joined++;
         var isResignedInPeriod = isInactive && resignDate && resignDate >= startIso && resignDate <= endIso;
         if (isResignedInPeriod) {
-          var isAuto = !!p.autoResigned || String(p.resignRemarks || "").toLowerCase().indexOf("auto") >= 0;
-          if (isAuto) auto++;
+          if (isProfileAutoResigned_(p)) auto++;
           else manual++;
         }
         var startedByEnd = !joinDate || joinDate <= endIso;
@@ -7244,13 +7254,15 @@
           if (mode === "trend") {
             var bw = Math.min(30, slotW * 0.46);
             var bh = (d.total / maxBar) * plotH;
-            drawBar(cx - bw / 2, padT + plotH - bh, bw, bh, red);
+            var barTopY = padT + plotH - bh;
+            drawBar(cx - bw / 2, barTopY, bw, bh, red);
+            var py = padT + plotH - (d.rate / maxRate) * plotH;
             if (d.total > 0) {
               ctx.fillStyle = textClr; ctx.textAlign = "center"; ctx.font = "700 10.5px Segoe UI, sans-serif";
-              ctx.fillText(String(d.total), cx, padT + plotH - bh - 4);
+              var countY = bh >= 22 ? (barTopY + 13) : (barTopY - 4);
+              ctx.fillText(String(d.total), cx, countY);
             }
-            var py = padT + plotH - (d.rate / maxRate) * plotH;
-            linePts.push({ x: cx, y: py, rate: d.rate, total: d.total });
+            linePts.push({ x: cx, y: py, rate: d.rate, total: d.total, barTopY: barTopY });
           } else if (mode === "growth") {
             var bw2 = Math.min(16, slotW * 0.34);
             var hJ = (d.joined / maxBar) * plotH;
@@ -7289,8 +7301,9 @@
           ctx.fillStyle = amber;
           ctx.beginPath(); ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2); ctx.fill();
           if (p.rate > 0) {
-            ctx.fillStyle = amber; ctx.font = "800 10px Segoe UI, sans-serif"; ctx.textAlign = "center";
-            ctx.fillText(p.rate.toFixed(1) + "%", p.x, p.y - 7);
+            ctx.fillStyle = amber; ctx.font = "800 10.5px Segoe UI, sans-serif"; ctx.textAlign = "center";
+            var lblY = Math.max(12, p.y - 8);
+            ctx.fillText(p.rate.toFixed(1) + "%", p.x, lblY);
           }
         });
       }
