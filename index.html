@@ -1415,6 +1415,19 @@
       border-color: var(--theme-border, rgba(255,255,255,.2)) !important;
       color: var(--theme-text, #eef4f7) !important;
     }
+    body[data-theme="white"] .summary-panel,
+    body[data-theme="white"] .daily-subpanel,
+    body[data-theme="white"] .chart-box,
+    body[data-theme="white"] #executiveDashboardSection,
+    body[data-theme="white"] #statsSummary.sup-cac-view .metric-card-group {
+      background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important;
+    }
+    body[data-theme="white"] .summary-panel > h3,
+    body[data-theme="white"] .daily-subpanel > h4 {
+      background: color-mix(in srgb, var(--theme-accent, #0f766e) 10%, #f8fafc) !important;
+      color: var(--theme-accent, #0f766e) !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+    }
     body[data-theme="white"] .active-role-card {
       background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important;
     }
@@ -4065,7 +4078,8 @@
           }
 
           var lightRatio = totalPx ? (lightPx / totalPx) : 0;
-          var isLightImage = lightRatio >= 0.42;
+          var avgL = totalPx ? ((lightPx * 0.85 + (totalPx - lightPx - darkPx) * 0.55 + darkPx * 0.15) / totalPx) : 0.4;
+          var isLightImage = lightRatio >= 0.30 || avgL >= 0.56;
 
           var ranked = Object.keys(hueBins).map(function(k) {
             var bk = hueBins[k];
@@ -4109,39 +4123,39 @@
           var btn2Dark = hasC2 ? hslToHex(h2, sat2, 38) : hslToHex(c1.h, 20, 44);
 
           var theme1 = isLightImage ? {
-            name: "1. Image True Light",
-            desc: "Matches your image's bright mood & real accents",
+            name: "1. Tinted Daylight",
+            desc: "Soft image-tinted light canvas + rich brand accent",
             isLight: true,
-            bg: baseLightBg,
+            bg: hslToHex(c1.h, Math.min(34, sat1), 94),
             panel: "#ffffff",
-            tile: "#f8fafc",
-            accent: hasC2 ? acc2Light : acc1Light,
-            border: "#cbd5e1",
-            text: "#111827",
-            button: "linear-gradient(135deg, #18181b, " + (hasC2 ? acc2Light : acc1Light) + ")",
+            tile: hslToHex(c1.h, Math.min(26, sat1), 97),
+            accent: acc1Light,
+            border: hslToHex(c1.h, Math.min(28, sat1), 80),
+            text: "#0f172a",
+            button: "linear-gradient(135deg, " + acc1Light + ", " + hslToHex(c1.h, sat1, 46) + ")",
             optionBg: "#ffffff",
-            chartMain: hasC2 ? acc2Light : acc1Light,
-            chartAlt: acc1Light,
+            chartMain: acc1Light,
+            chartAlt: hasC2 ? acc2Light : "#334155",
             chartWarn: "#b45309",
-            previewBg: baseLightBg,
+            previewBg: hslToHex(c1.h, Math.min(34, sat1), 93),
             previewPanel: "#ffffff"
           } : {
-            name: "1. Image True Dark",
-            desc: "Matches your image's dark mood & primary hue",
+            name: "1. Deep Brand Glass",
+            desc: "Rich brand-infused dark glass + primary accent",
             isLight: false,
-            bg: "radial-gradient(circle at 16% 10%, " + hslToHex(c1.h, Math.min(28, sat1), 13) + ", " + baseDarkBg + " 66%)",
-            panel: "rgba(15, 19, 25, 0.92)",
-            tile: "linear-gradient(145deg, rgba(255,255,255,0.055), rgba(10,13,18,0.88))",
+            bg: "radial-gradient(circle at 18% 10%, " + hslToHex(c1.h, Math.min(48, sat1), 18) + ", " + hslToHex(c1.h, Math.min(36, sat1), 9) + " 68%)",
+            panel: hslToHex(c1.h, Math.min(30, sat1), 13),
+            tile: "linear-gradient(145deg, " + hslToHex(c1.h, Math.min(34, sat1), 17) + ", " + hslToHex(c1.h, Math.min(28, sat1), 10) + ")",
             accent: acc1Dark,
-            border: acc1Dark + "4d",
+            border: acc1Dark + "58",
             text: "#f1f5f9",
             button: "linear-gradient(135deg, " + btn1Dark + ", " + acc1Dark + ")",
-            optionBg: baseDarkPanel,
+            optionBg: hslToHex(c1.h, Math.min(30, sat1), 13),
             chartMain: acc1Dark,
             chartAlt: acc2Dark,
             chartWarn: acc1Dark,
-            previewBg: baseDarkBg,
-            previewPanel: baseDarkPanel
+            previewBg: hslToHex(c1.h, Math.min(38, sat1), 11),
+            previewPanel: hslToHex(c1.h, Math.min(32, sat1), 16)
           };
 
           var theme2 = {
