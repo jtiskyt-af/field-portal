@@ -1983,6 +1983,80 @@
     body[data-theme="white"] #adminSection button.attrition-toggle-btn {
       background: #f8fafc !important; color: #0f172a !important; border-color: #cbd5e1 !important;
     }
+    body[data-theme] #adminSection button.attrition-breakdown-btn,
+    #adminSection button.attrition-breakdown-btn {
+      width: auto !important; margin: 0 !important; padding: 5px 13px !important;
+      border-radius: 8px !important; font-size: 12px !important; font-weight: 800 !important;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 18%, transparent) !important;
+      background-image: none !important; box-shadow: none !important;
+      color: var(--theme-accent, #10d3a1) !important;
+      border: 1px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 48%, transparent) !important;
+    }
+    body[data-theme] #adminSection button.attrition-breakdown-btn:hover,
+    #adminSection button.attrition-breakdown-btn:hover {
+      background: var(--theme-accent, #10d3a1) !important; color: #051316 !important;
+    }
+    #attritionBreakdownModal.hidden { display: none !important; }
+    body[data-theme] #attritionBreakdownModal button.hrx-excel-btn,
+    #attritionBreakdownModal button.hrx-excel-btn {
+      width: auto !important; margin: 0 !important; padding: 7px 13px !important;
+      border-radius: 8px !important; font-size: 12.5px !important; font-weight: 700 !important;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
+      background: rgba(16, 211, 161, 0.16) !important; background-image: none !important; box-shadow: none !important;
+      color: var(--theme-accent, #10d3a1) !important;
+      border: 1px solid rgba(16, 211, 161, 0.45) !important;
+    }
+    body[data-theme] #attritionBreakdownModal button.hrx-excel-btn:hover,
+    #attritionBreakdownModal button.hrx-excel-btn:hover {
+      background: var(--theme-accent, #10d3a1) !important; color: #051316 !important;
+    }
+    body[data-theme] #attritionBreakdownModal button.us-mini-btn,
+    #attritionBreakdownModal button.us-mini-btn {
+      width: auto !important; margin: 0 !important; padding: 7px 12px !important;
+      border-radius: 8px !important; font-size: 12.5px !important; font-weight: 700 !important;
+      background: rgba(255,255,255,.08) !important; background-image: none !important; box-shadow: none !important;
+      color: var(--theme-text, #e8f3f1) !important;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)) !important;
+    }
+    body[data-theme="white"] #attritionBreakdownModal button.us-mini-btn {
+      background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important;
+    }
+    .ab-tab-group {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px;
+      background: rgba(0,0,0,.24); border: 1px solid var(--theme-border, rgba(255,255,255,.18));
+    }
+    body[data-theme="white"] .ab-tab-group { background: #e2e8f0; border-color: #cbd5e1; }
+    body[data-theme] #attritionBreakdownModal button.ab-tab-btn,
+    #attritionBreakdownModal button.ab-tab-btn {
+      width: auto !important; margin: 0 !important; padding: 6px 14px !important;
+      border-radius: 7px !important; font-size: 12.5px !important; font-weight: 800 !important;
+      border: 0 !important; background: transparent !important; background-image: none !important; box-shadow: none !important;
+      color: rgba(232,243,241,.74) !important; cursor: pointer; transition: .15s ease;
+    }
+    body[data-theme="white"] #attritionBreakdownModal button.ab-tab-btn { color: #475569 !important; }
+    body[data-theme] #attritionBreakdownModal button.ab-tab-btn.active,
+    #attritionBreakdownModal button.ab-tab-btn.active {
+      background: var(--theme-accent, #10d3a1) !important; color: #051316 !important;
+    }
+    body[data-theme="white"] #attritionBreakdownModal button.ab-tab-btn.active { color: #ffffff !important; }
+    .ab-table th { background: rgba(18, 108, 121, 0.96) !important; }
+    .ab-table tfoot td {
+      position: sticky; bottom: 0; font-weight: 900; padding: 10px 11px;
+      background: rgba(16, 211, 161, 0.16); border-top: 2px solid var(--theme-accent, #10d3a1);
+    }
+    body[data-theme="white"] .ab-table tfoot td { background: #ecfdf5; color: #0f172a; }
+    .ab-rate-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .ab-rate-high { background: rgba(248,113,113,.18); color: #f87171; border: 1px solid rgba(248,113,113,.45); }
+    .ab-rate-mid { background: rgba(251,191,36,.18); color: #fbbf24; border: 1px solid rgba(251,191,36,.45); }
+    .ab-rate-low { background: rgba(52,211,153,.18); color: #34d399; border: 1px solid rgba(52,211,153,.45); }
+    body[data-theme="white"] .ab-rate-high { background: #fee2e2; color: #b91c1c; }
+    body[data-theme="white"] .ab-rate-mid { background: #fef3c7; color: #b45309; }
+    body[data-theme="white"] .ab-rate-low { background: #dcfce7; color: #15803d; }
+    .ab-net-pos { color: #34d399; font-weight: 800; }
+    .ab-net-neg { color: #f87171; font-weight: 800; }
+    body[data-theme="white"] .ab-net-pos { color: #15803d; }
+    body[data-theme="white"] .ab-net-neg { color: #b91c1c; }
     #attritionChartsGridWrap.hidden { display: none !important; }
     .attrition-subcard {
       padding: 10px 12px; border-radius: 10px;
@@ -2547,7 +2621,10 @@
             <div class="chart-title" style="margin:0;padding:0;border:0;" id="activeAttritionChartTitle">📊 Yearly HR Attrition &amp; Workforce Analytics — All Employees</div>
             <div id="activeAttritionPeriodLabel" style="font-size:12px;opacity:.78;margin-top:2px;">Connected to Employee Status (Resign Date, 5-Day Auto-Resign &amp; New Joiners)</div>
           </div>
-          <button type="button" id="attritionToggleBtn" class="attrition-toggle-btn" onclick="toggleAttritionCharts_()">&#9650; Hide Charts</button>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="attritionBreakdownBtn" class="attrition-breakdown-btn" onclick="openAttritionBreakdownModal_()">&#128203; SP / SUP / CAC Breakdown</button>
+            <button type="button" id="attritionToggleBtn" class="attrition-toggle-btn" onclick="toggleAttritionCharts_()">&#9650; Hide Charts</button>
+          </div>
         </div>
         <div id="attritionChartsGridWrap">
           <div class="attrition-subcard">
@@ -3271,6 +3348,47 @@
           <tbody id="supCacDateSummaryTableBody">
             <tr><td colspan="9" style="text-align:center;padding:24px;opacity:.75;">Loading date-wise summary...</td></tr>
           </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- HR Attrition Breakdown Modal (Sales Point-wise / SUP-wise / CAC-wise) -->
+  <div id="attritionBreakdownModal" class="user-settings-backdrop hidden" aria-hidden="true" onclick="if(event.target===this) closeAttritionBreakdownModal_()">
+    <div class="sup-summary-modal-card" style="width:min(1220px,96vw);">
+      <div class="sup-summary-modal-head">
+        <div>
+          <h3 style="margin:0;font-size:17px;color:var(--theme-accent,#10d3a1);">HR Attrition Breakdown — Sales Point / SUP / CAC</h3>
+          <div id="abModalSubtitle" style="font-size:12px;opacity:.78;margin-top:2px;">Sorted by highest Attrition % first · Connected to Employee Status</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="sup-summary-total-pill" id="abOverallPill">Overall Attrition: 0%</span>
+          <button type="button" class="hrx-excel-btn" onclick="downloadAttritionBreakdownExcel_()">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export Excel</span>
+          </button>
+          <button type="button" class="us-mini-btn" onclick="closeAttritionBreakdownModal_()">&times; Close</button>
+        </div>
+      </div>
+      <div class="sup-summary-modal-tools">
+        <div class="ab-tab-group">
+          <button type="button" id="abTabSp" class="ab-tab-btn active" onclick="switchAttritionBreakdownTab_('sp', this)">Sales Point-wise</button>
+          <button type="button" id="abTabSup" class="ab-tab-btn" onclick="switchAttritionBreakdownTab_('sup', this)">SUP-wise</button>
+          <button type="button" id="abTabCac" class="ab-tab-btn" onclick="switchAttritionBreakdownTab_('cac', this)">CAC-wise</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <select id="abScopeSelect" class="hrx-head-select" onchange="renderAttritionBreakdownTable_()">
+            <option value="period">Selected Period</option>
+            <option value="year">Full Year</option>
+          </select>
+          <input type="text" id="abSearchInput" class="hrx-head-search" style="width:235px !important;" oninput="renderAttritionBreakdownTable_()" placeholder="Search Area, SP, SUP, CAC...">
+        </div>
+      </div>
+      <div class="sup-summary-table-wrap">
+        <table class="sup-summary-table ab-table">
+          <thead id="abTableHead"></thead>
+          <tbody id="abTableBody"></tbody>
+          <tfoot id="abTableFoot"></tfoot>
         </table>
       </div>
     </div>
@@ -7031,6 +7149,275 @@
         });
         tbody.appendChild(tr);
       });
+    }
+
+    var abCurrentTab_ = "sp";
+    var abLastRows_ = [];
+
+    function openAttritionBreakdownModal_() {
+      var modal = document.getElementById("attritionBreakdownModal");
+      if (!modal) return;
+      var yr = Number((document.getElementById("activeEmployeeYear") || {}).value) || new Date().getFullYear();
+      var pSel = document.getElementById("activeEmployeePeriod");
+      var pLabel = pSel && pSel.options[pSel.selectedIndex] ? pSel.options[pSel.selectedIndex].text : "Selected Period";
+      var scopeSel = document.getElementById("abScopeSelect");
+      if (scopeSel && scopeSel.options.length >= 2) {
+        scopeSel.options[0].text = "Selected Period (" + pLabel.replace(/\s*\(next year\)/i, "") + ")";
+        scopeSel.options[1].text = "Full Year (" + yr + ")";
+      }
+      modal.classList.remove("hidden");
+      modal.setAttribute("aria-hidden", "false");
+      renderAttritionBreakdownTable_();
+    }
+
+    function closeAttritionBreakdownModal_() {
+      var modal = document.getElementById("attritionBreakdownModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function switchAttritionBreakdownTab_(tab, btn) {
+      abCurrentTab_ = tab || "sp";
+      document.querySelectorAll("#attritionBreakdownModal .ab-tab-btn").forEach(function(b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+      renderAttritionBreakdownTable_();
+    }
+
+    function getAttritionBreakdownRange_() {
+      var yr = Number((document.getElementById("activeEmployeeYear") || {}).value) || new Date().getFullYear();
+      var scope = String((document.getElementById("abScopeSelect") || {}).value || "period");
+      if (scope === "year") {
+        return { startIso: yr + "-01-15", endIso: (yr + 1) + "-01-14", label: "Full Year " + yr };
+      }
+      var m = Number((document.getElementById("activeEmployeePeriod") || {}).value);
+      if (!Number.isFinite(m)) m = 0;
+      var bounds = getActivityPeriodBounds_(yr, m);
+      var pSel = document.getElementById("activeEmployeePeriod");
+      var pText = pSel && pSel.options[pSel.selectedIndex] ? pSel.options[pSel.selectedIndex].text : (bounds.start + " to " + bounds.end);
+      return { startIso: bounds.start, endIso: bounds.end, label: pText + " (" + yr + ")" };
+    }
+
+    function computeAttritionMetricsForList_(profiles, startIso, endIso) {
+      var base = 0, active = 0, manual = 0, auto = 0, joined = 0;
+      (profiles || []).forEach(function(p) {
+        var joinDate = String(p.joiningDate || "").trim();
+        var rejoinDate = String(p.rejoinDate || "").trim();
+        var resignDate = String(p.resignDate || "").trim();
+        var isInactive = String(p.status || "").toLowerCase() === "inactive";
+        if ((joinDate && joinDate >= startIso && joinDate <= endIso) || (rejoinDate && rejoinDate >= startIso && rejoinDate <= endIso)) joined++;
+        var isResignedInPeriod = isInactive && resignDate && resignDate >= startIso && resignDate <= endIso;
+        if (isResignedInPeriod) {
+          if (isProfileAutoResigned_(p)) auto++;
+          else manual++;
+        }
+        var startedByEnd = !joinDate || joinDate <= endIso;
+        var stillAtStart = !isInactive || !resignDate || resignDate >= startIso;
+        if (startedByEnd && stillAtStart) base++;
+        if (!isInactive) active++;
+      });
+      var total = manual + auto;
+      if (base < total) base = total;
+      var rate = base > 0 ? (total / base) * 100 : 0;
+      return { base: base, active: active, manual: manual, auto: auto, total: total, rate: rate, joined: joined, net: joined - total };
+    }
+
+    function computeAttritionBreakdownRows_(tab, startIso, endIso) {
+      var allProfiles = (adminDataCache && Array.isArray(adminDataCache.hrEmployeeProfiles)) ? adminDataCache.hrEmployeeProfiles : [];
+      var roster = (adminDataCache && Array.isArray(adminDataCache.staffRosterBySalesPoint)) ? adminDataCache.staffRosterBySalesPoint : [];
+      var leadersMap = (adminDataCache && adminDataCache.salesPointLeaders) || {};
+      var supCacActs = (adminDataCache && Array.isArray(adminDataCache.supCacList)) ? adminDataCache.supCacList : [];
+
+      if (tab === "sp") {
+        var bySp = {};
+        allProfiles.forEach(function(p) {
+          var role = String(p.designation || "").toUpperCase();
+          if (["BA", "SUP", "CAC"].indexOf(role) < 0) return;
+          var sp = String(p.salesPoint || "").trim() || "Unassigned";
+          var k = sp.toLowerCase();
+          if (!bySp[k]) bySp[k] = { area: p.area || "—", sp: sp, list: [] };
+          if (bySp[k].area === "—" && p.area) bySp[k].area = p.area;
+          bySp[k].list.push(p);
+        });
+        return Object.keys(bySp).map(function(k) {
+          var g = bySp[k];
+          var m = computeAttritionMetricsForList_(g.list, startIso, endIso);
+          return Object.assign({ area: g.area, sp: g.sp }, m);
+        });
+      }
+
+      var roleTarget = tab === "sup" ? "SUP" : "CAC";
+      var teamRoles = tab === "sup" ? ["BA"] : ["BA", "SUP"];
+      var leaders = {};
+      var addLeader = function(id, name, area, spRaw) {
+        var login = String(id || "").trim();
+        if (!login) return;
+        var k = login.toLowerCase();
+        if (!leaders[k]) leaders[k] = { id: login, name: name || "", area: area || "", sps: {} };
+        if (!leaders[k].name && name) leaders[k].name = name;
+        if (!leaders[k].area && area) leaders[k].area = area;
+        String(spRaw || "").split(",").forEach(function(part) {
+          var s = part.trim();
+          if (s) leaders[k].sps[s.toLowerCase()] = s;
+        });
+      };
+
+      allProfiles.forEach(function(p) {
+        if (String(p.designation || "").toUpperCase() === roleTarget && p.loginID) {
+          addLeader(p.loginID, p.name, p.area, p.salesPoint);
+        }
+      });
+      roster.forEach(function(r) {
+        if (String(r.designation || "").toUpperCase() === roleTarget && r.loginID) {
+          addLeader(r.loginID, "", "", r.salesPoint);
+        }
+      });
+      Object.keys(leadersMap).forEach(function(spK) {
+        var slot = (leadersMap[spK] || {})[roleTarget.toLowerCase()];
+        if (slot && slot.loginID) addLeader(slot.loginID, slot.name, "", slot.salesPoint || spK);
+      });
+      if (roleTarget === "CAC") {
+        supCacActs.forEach(function(act) {
+          var lk = String(act.loginID || "").trim().toLowerCase();
+          if (lk && leaders[lk] && act.salesPoint) addLeader(act.loginID, "", act.area, act.salesPoint);
+        });
+      }
+
+      return Object.keys(leaders).map(function(k) {
+        var ldr = leaders[k];
+        var spNames = Object.keys(ldr.sps).map(function(sk) { return ldr.sps[sk]; }).sort();
+        var subList = allProfiles.filter(function(p) {
+          var r = String(p.designation || "").toUpperCase();
+          var spK = String(p.salesPoint || "").trim().toLowerCase();
+          return teamRoles.indexOf(r) >= 0 && !!ldr.sps[spK];
+        });
+        var m = computeAttritionMetricsForList_(subList, startIso, endIso);
+        return Object.assign({
+          id: ldr.id,
+          name: ldr.name || "—",
+          area: ldr.area || "—",
+          spDisplay: spNames.length ? spNames.join(", ") : "—"
+        }, m);
+      });
+    }
+
+    function renderAttritionBreakdownTable_() {
+      var headEl = document.getElementById("abTableHead");
+      var bodyEl = document.getElementById("abTableBody");
+      var footEl = document.getElementById("abTableFoot");
+      var subEl = document.getElementById("abModalSubtitle");
+      var pillEl = document.getElementById("abOverallPill");
+      if (!headEl || !bodyEl || !footEl) return;
+
+      var range = getAttritionBreakdownRange_();
+      var q = String((document.getElementById("abSearchInput") || {}).value || "").trim().toLowerCase();
+      var rows = computeAttritionBreakdownRows_(abCurrentTab_, range.startIso, range.endIso)
+        .filter(function(r) {
+          if (!q) return true;
+          return [r.area, r.sp, r.id, r.name, r.spDisplay].join(" ").toLowerCase().indexOf(q) >= 0;
+        })
+        .sort(function(a, b) {
+          if (b.rate !== a.rate) return b.rate - a.rate;
+          if (b.total !== a.total) return b.total - a.total;
+          return b.base - a.base;
+        });
+      abLastRows_ = rows.slice();
+
+      var leadCols = abCurrentTab_ === "sp" ? 2 : 4;
+      var headLead = abCurrentTab_ === "sp"
+        ? '<tr><th>Area</th><th>Sales Point</th>'
+        : (abCurrentTab_ === "sup"
+            ? '<tr><th>SUP ID</th><th>SUP Name</th><th>Area</th><th>Sales Point</th>'
+            : '<tr><th>CAC ID</th><th>CAC Name</th><th>Area</th><th>Assigned Sales Points</th>');
+      headEl.innerHTML = headLead
+        + '<th class="num">Active Base</th><th class="num">Active</th><th class="num">Manual</th><th class="num">Auto (5d)</th><th class="num">Total Attrition</th><th class="num">Attrition %</th><th class="num">New Join</th><th class="num">Net</th></tr>';
+
+      var ratePill = function(r) {
+        var cls = r >= 20 ? "ab-rate-high" : (r >= 10 ? "ab-rate-mid" : "ab-rate-low");
+        return '<span class="ab-rate-pill ' + cls + '">' + r.toFixed(1) + '%</span>';
+      };
+
+      var sum = { base: 0, active: 0, manual: 0, auto: 0, total: 0, joined: 0, net: 0 };
+      if (!rows.length) {
+        bodyEl.innerHTML = '<tr><td colspan="' + (leadCols + 8) + '" style="text-align:center;padding:24px;opacity:.75;">No matching records found.</td></tr>';
+      } else {
+        bodyEl.innerHTML = rows.map(function(r) {
+          sum.base += r.base; sum.active += r.active; sum.manual += r.manual; sum.auto += r.auto; sum.total += r.total; sum.joined += r.joined; sum.net += r.net;
+          var lead = abCurrentTab_ === "sp"
+            ? '<td>' + escapeHtml_(r.area) + '</td><td><b>' + escapeHtml_(r.sp) + '</b></td>'
+            : '<td><b>' + escapeHtml_(r.id) + '</b></td><td>' + escapeHtml_(r.name) + '</td><td>' + escapeHtml_(r.area) + '</td><td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;" title="' + escapeHtml_(r.spDisplay) + '">' + escapeHtml_(r.spDisplay) + '</td>';
+          var netCls = r.net >= 0 ? "ab-net-pos" : "ab-net-neg";
+          var netTxt = (r.net >= 0 ? "+" : "") + r.net;
+          return '<tr>' + lead
+            + '<td class="num">' + r.base + '</td>'
+            + '<td class="num" style="color:#34d399;font-weight:700;">' + r.active + '</td>'
+            + '<td class="num">' + r.manual + '</td>'
+            + '<td class="num" style="color:#fbbf24;font-weight:700;">' + r.auto + '</td>'
+            + '<td class="num" style="color:#f87171;font-weight:800;">' + r.total + '</td>'
+            + '<td class="num">' + ratePill(r.rate) + '</td>'
+            + '<td class="num">' + r.joined + '</td>'
+            + '<td class="num"><span class="' + netCls + '">' + netTxt + '</span></td></tr>';
+        }).join("");
+      }
+
+      var overallRate = sum.base > 0 ? (sum.total / sum.base) * 100 : 0;
+      if (subEl) subEl.textContent = range.label + " · Sorted by highest Attrition % first · " + rows.length + " Row" + (rows.length === 1 ? "" : "s");
+      if (pillEl) pillEl.textContent = "Overall Attrition: " + overallRate.toFixed(1) + "% (" + sum.total + " / " + sum.base + ")";
+      var netTotCls = sum.net >= 0 ? "ab-net-pos" : "ab-net-neg";
+      footEl.innerHTML = '<tr><td colspan="' + leadCols + '">GRAND TOTAL (' + rows.length + ' Rows)</td>'
+        + '<td class="num">' + sum.base + '</td>'
+        + '<td class="num">' + sum.active + '</td>'
+        + '<td class="num">' + sum.manual + '</td>'
+        + '<td class="num">' + sum.auto + '</td>'
+        + '<td class="num">' + sum.total + '</td>'
+        + '<td class="num">' + ratePill(overallRate) + '</td>'
+        + '<td class="num">' + sum.joined + '</td>'
+        + '<td class="num"><span class="' + netTotCls + '">' + (sum.net >= 0 ? "+" : "") + sum.net + '</span></td></tr>';
+    }
+
+    function downloadAttritionBreakdownExcel_() {
+      var rows = abLastRows_ || [];
+      if (!rows.length) { alert("No breakdown rows to export."); return; }
+      var range = getAttritionBreakdownRange_();
+      var tabTitle = abCurrentTab_ === "sp" ? "Sales_Point_Wise" : (abCurrentTab_ === "sup" ? "SUP_Wise" : "CAC_Wise");
+      var esc = function(v) { return escapeHtml_(v == null ? "" : String(v)); };
+      var leadCols = abCurrentTab_ === "sp" ? 2 : 4;
+      var headLead = abCurrentTab_ === "sp"
+        ? "<th>Area</th><th>Sales Point</th>"
+        : (abCurrentTab_ === "sup" ? "<th>SUP ID</th><th>SUP Name</th><th>Area</th><th>Sales Point</th>" : "<th>CAC ID</th><th>CAC Name</th><th>Area</th><th>Assigned Sales Points</th>");
+      var sum = { base: 0, active: 0, manual: 0, auto: 0, total: 0, joined: 0, net: 0 };
+      var bodyHtml = rows.map(function(r, idx) {
+        sum.base += r.base; sum.active += r.active; sum.manual += r.manual; sum.auto += r.auto; sum.total += r.total; sum.joined += r.joined; sum.net += r.net;
+        var bg = idx % 2 === 0 ? "#ffffff" : "#f0fdfa";
+        var lead = abCurrentTab_ === "sp"
+          ? "<td>" + esc(r.area) + "</td><td><b>" + esc(r.sp) + "</b></td>"
+          : "<td style=\"mso-number-format:'\\@';font-weight:bold;\">" + esc(r.id) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.area) + "</td><td>" + esc(r.spDisplay) + "</td>";
+        return '<tr style="background:' + bg + ';">' + lead
+          + '<td style="text-align:right;">' + r.base + '</td>'
+          + '<td style="text-align:right;color:#15803d;font-weight:bold;">' + r.active + '</td>'
+          + '<td style="text-align:right;">' + r.manual + '</td>'
+          + '<td style="text-align:right;color:#b45309;font-weight:bold;">' + r.auto + '</td>'
+          + '<td style="text-align:right;color:#b91c1c;font-weight:bold;">' + r.total + '</td>'
+          + '<td style="text-align:right;font-weight:bold;">' + r.rate.toFixed(1) + '%</td>'
+          + '<td style="text-align:right;">' + r.joined + '</td>'
+          + '<td style="text-align:right;font-weight:bold;">' + (r.net >= 0 ? "+" : "") + r.net + '</td></tr>';
+      }).join("");
+      var overallRate = sum.base > 0 ? (sum.total / sum.base) * 100 : 0;
+      var html = '<html><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #cbd5e1;padding:6px 10px;}th{background:#0f766e;color:#ffffff;font-weight:bold;text-align:left;}</style></head><body><table>'
+        + '<tr><td colspan="' + (leadCols + 8) + '" style="font-size:13pt;font-weight:bold;background:#0f172a;color:#ffffff;">HR Attrition Breakdown (' + esc(tabTitle.replace(/_/g, " ")) + ' · ' + esc(range.label) + ')</td></tr>'
+        + '<tr>' + headLead + '<th>Active Base</th><th>Active</th><th>Manual</th><th>Auto (5d)</th><th>Total Attrition</th><th>Attrition %</th><th>New Join</th><th>Net</th></tr>'
+        + bodyHtml
+        + '<tr style="background:#dcfce7;font-weight:bold;"><td colspan="' + leadCols + '">GRAND TOTAL</td><td style="text-align:right;">' + sum.base + '</td><td style="text-align:right;">' + sum.active + '</td><td style="text-align:right;">' + sum.manual + '</td><td style="text-align:right;">' + sum.auto + '</td><td style="text-align:right;">' + sum.total + '</td><td style="text-align:right;">' + overallRate.toFixed(1) + '%</td><td style="text-align:right;">' + sum.joined + '</td><td style="text-align:right;">' + (sum.net >= 0 ? "+" : "") + sum.net + '</td></tr>'
+        + '</table></body></html>';
+      var blob = new Blob(["\ufeff" + html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "HR_Attrition_" + tabTitle + "_" + new Date().toISOString().slice(0, 10) + ".xls";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
     }
 
     function toggleAttritionCharts_() {
