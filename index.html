@@ -1375,6 +1375,33 @@
       color: var(--theme-text, #e8f3f1) !important; border: 1px solid var(--theme-border, rgba(255,255,255,.22)) !important;
     }
     body[data-theme="white"] #adminQuickToolsModal button.qt-secondary-btn { background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+    .ts-preset-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 680px) { .ts-preset-grid { grid-template-columns: 1fr; } }
+    .ts-card {
+      padding: 12px 13px; border-radius: 10px; cursor: pointer;
+      border: 1.5px solid var(--theme-border, rgba(255,255,255,.18));
+      background: rgba(255,255,255,.04); transition: transform .14s ease, border-color .15s ease;
+    }
+    .ts-card:hover { transform: translateY(-2px); border-color: var(--theme-accent, #10d3a1); }
+    .ts-card.active { border-color: var(--theme-accent, #10d3a1); box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-accent, #10d3a1) 25%, transparent); }
+    .ts-swatches { display: flex; gap: 6px; margin: 8px 0 10px; }
+    .ts-swatch { width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); }
+    .ts-suggest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    @media (max-width: 720px) { .ts-suggest-grid { grid-template-columns: 1fr; } }
+    body[data-theme="custom"] {
+      background: var(--custom-bg, #0b1116) !important;
+      color: var(--theme-text, #eef4f7) !important;
+    }
+    body[data-theme="custom"] .card,
+    body[data-theme="custom"] #adminSection,
+    body[data-theme="custom"] .hr-card,
+    body[data-theme="custom"] .summary-panel,
+    body[data-theme="custom"] .chart-box {
+      background: var(--theme-panel, rgba(16,24,32,.92)) !important;
+      border-color: var(--theme-border, rgba(255,255,255,.2)) !important;
+      color: var(--theme-text, #eef4f7) !important;
+    }
+    #adminSection #appearanceTools { display: none !important; }
 
     /* HRX-style Employee Status Directory & Profile View */
     .hrx-head-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -2445,20 +2472,12 @@
           <button id="dataRefreshButton" type="button" class="glass-filter-btn" onclick="refreshAdminData()">Data Refresh</button>
           <button id="allEmployeePeriodsButton" class="period-action-btn hidden" type="button" onclick="showAllEmployeePeriods()">All Dates / Periods</button>
         </div>
-        <span id="appearanceTools" class="appearance-tools hidden">
-          <label for="themeSelect">Theme</label>
-          <select id="themeSelect" onchange="setPortalTheme(this.value)" style="min-width:155px !important;">
+        <span id="appearanceTools" class="appearance-tools hidden" style="display:none !important;">
+          <select id="themeSelect" onchange="setPortalTheme(this.value)">
             <option value="current">Current Dark / Gold</option>
-            <option value="ocean">Ocean Gradient</option>
-            <option value="purple">Purple Gradient</option>
-            <option value="emerald">Emerald Gradient</option>
-            <option value="sunset">Sunset Gradient</option>
-            <option value="rose">Rose Gradient</option>
-            <option value="sapphire">Sapphire Gradient</option>
-            <option value="quantum">Quantum Teal</option>
-            <option value="carbon">Carbon Mint</option>
             <option value="quantum-grid">Quantum Grid</option>
             <option value="white">White</option>
+            <option value="custom">Custom (Image)</option>
           </select>
           <small id="appearanceSaveStatus" aria-live="polite"></small>
         </span>
@@ -3495,12 +3514,46 @@
       </div>
       <div class="qt-tabs-bar">
         <button type="button" id="qtTabQuickBtn" class="qt-tab-btn active" onclick="switchQuickToolsTab_('quick', this)">&#9889; Quick Actions</button>
+        <button type="button" id="qtTabThemeBtn" class="qt-tab-btn hidden" onclick="switchQuickToolsTab_('theme', this)">&#127912; Theme Studio</button>
         <button type="button" id="qtTabMasterBtn" class="qt-tab-btn hidden" onclick="switchQuickToolsTab_('master', this)">&#128228; MasterData Excel</button>
         <button type="button" id="qtTabSettingsBtn" class="qt-tab-btn hidden" onclick="switchQuickToolsTab_('settings', this)">&#9881; Portal Settings &amp; Sheets</button>
+        <button type="button" id="qtTabAuditBtn" class="qt-tab-btn hidden" onclick="switchQuickToolsTab_('audit', this)">&#128220; Audit Log</button>
       </div>
       <div style="padding:16px 18px;overflow-y:auto;">
         <div id="qtPaneQuick" class="qt-pane">
           <div id="adminQuickToolsModalBody"></div>
+        </div>
+        <div id="qtPaneTheme" class="qt-pane hidden">
+          <div class="qt-section">
+            <div style="font-size:14px;font-weight:800;color:var(--theme-accent,#10d3a1);margin-bottom:8px;">Core Portal Themes (3 Presets)</div>
+            <div class="ts-preset-grid">
+              <div class="ts-card" id="tsPresetCurrent" onclick="selectPresetThemeFromStudio_('current')">
+                <div style="font-weight:800;font-size:13.5px;">Current Dark / Gold</div>
+                <div style="font-size:11.5px;opacity:.75;">Classic executive gold &amp; obsidian</div>
+                <div class="ts-swatches"><span class="ts-swatch" style="background:#0a0a0a;"></span><span class="ts-swatch" style="background:#1c1a14;"></span><span class="ts-swatch" style="background:#e5c158;"></span></div>
+              </div>
+              <div class="ts-card" id="tsPresetQuantumGrid" onclick="selectPresetThemeFromStudio_('quantum-grid')">
+                <div style="font-weight:800;font-size:13.5px;">Quantum Grid</div>
+                <div style="font-size:11.5px;opacity:.75;">Futuristic teal glass &amp; mint glow</div>
+                <div class="ts-swatches"><span class="ts-swatch" style="background:#081416;"></span><span class="ts-swatch" style="background:#122326;"></span><span class="ts-swatch" style="background:#2dd4bf;"></span></div>
+              </div>
+              <div class="ts-card" id="tsPresetWhite" onclick="selectPresetThemeFromStudio_('white')">
+                <div style="font-weight:800;font-size:13.5px;">White</div>
+                <div style="font-size:11.5px;opacity:.75;">Clean daylight corporate light</div>
+                <div class="ts-swatches"><span class="ts-swatch" style="background:#f7f9fb;"></span><span class="ts-swatch" style="background:#ffffff;"></span><span class="ts-swatch" style="background:#0f766e;"></span></div>
+              </div>
+            </div>
+            <div id="tsStatusMsg" style="font-size:12.5px;font-weight:700;min-height:18px;"></div>
+          </div>
+          <div class="qt-section">
+            <div style="font-size:14px;font-weight:800;color:var(--theme-accent,#10d3a1);margin-bottom:4px;">&#127912; Generate 3 Custom Themes from Image (JPG / PNG)</div>
+            <div style="font-size:12px;opacity:.8;margin-bottom:10px;">Upload any brand logo, banner, or photo — the portal extracts its colors and suggests 3 ready-to-apply themes.</div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <input type="file" id="tsImageUploadInput" accept="image/jpeg,image/png,image/webp" onchange="generateThemesFromUploadedImage_(this)" style="width:auto;margin:0;padding:6px;font-size:12.5px;">
+              <img id="tsImagePreviewThumb" alt="" style="display:none;width:54px;height:38px;object-fit:cover;border-radius:6px;border:1px solid var(--theme-border,#444);">
+            </div>
+            <div id="tsSuggestionsGrid" class="ts-suggest-grid"></div>
+          </div>
         </div>
         <div id="qtPaneMaster" class="qt-pane hidden">
           <div class="qt-section">
@@ -3542,6 +3595,7 @@
               <div class="qt-field"><label>External SUP/CAC Tab Name</label><input type="text" id="qsExtSupTabName" placeholder="Form Responses 1"></div>
               <div class="qt-field"><label>HR &amp; Reports Sheet ID (Employee Info + My Report)</label><input type="text" id="qsHrSheetId" placeholder="Blank = Main Sheet"></div>
               <div class="qt-field"><label>Activity Logs Sheet ID (Day Wise + SUP_CAC_Data)</label><input type="text" id="qsActivitySheetId" placeholder="Blank = Main Sheet"></div>
+              <div class="qt-field full"><label>Activity Load Days (0 = Load All History, e.g. 90 = Last 90 Days for 30k+ rows)</label><input type="number" id="qsActivityLoadDays" min="0" max="3650" placeholder="0"></div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
               <button type="button" id="qsMigrateHrBtn" class="qt-secondary-btn" onclick="migrateTabsToSheet_('hr')">&#128640; Migrate HR Tabs to HR Sheet</button>
@@ -3550,6 +3604,26 @@
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;">
               <div id="qsSaveStatus" style="font-size:12.5px;font-weight:700;"></div>
               <button type="button" id="qsSaveBtn" class="qt-action-btn" onclick="savePortalSettingsFromModal_()">&#128190; Save Portal Settings</button>
+            </div>
+          </div>
+        </div>
+        <div id="qtPaneAudit" class="qt-pane hidden">
+          <div class="qt-section">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <div style="font-size:14px;font-weight:800;color:var(--theme-accent,#10d3a1);">&#128220; Portal Audit Log</div>
+                <div style="font-size:11.5px;opacity:.76;">Recent changes to Users, Passwords, Themes, Settings, MasterData &amp; Sheet Migrations.</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <input type="text" id="qtAuditSearch" class="hrx-head-search" style="width:200px !important;" oninput="renderAuditLogTable_()" placeholder="Search actor, action...">
+                <button type="button" class="qt-secondary-btn" onclick="loadAuditLogData_()">&#8635; Refresh</button>
+              </div>
+            </div>
+            <div style="max-height:360px;overflow:auto;border:1px solid var(--theme-border,rgba(255,255,255,.16));border-radius:8px;">
+              <table class="sup-summary-table" style="margin:0;font-size:12px;">
+                <thead><tr><th>Timestamp</th><th>Actor</th><th>Role</th><th>Action</th><th>Target</th><th>Details</th></tr></thead>
+                <tbody id="qtAuditTableBody"><tr><td colspan="6" style="text-align:center;padding:18px;opacity:.75;">Click Refresh to load audit log...</td></tr></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -3619,20 +3693,69 @@
       }
     };
 
-    function applyPortalTheme(theme) {
-      var allowed = ["current", "ocean", "purple", "emerald", "sunset", "rose", "sapphire", "quantum", "quantum-grid", "carbon", "white"];
+    var activeCustomThemePalette_ = null;
+    var tsGeneratedSuggestions_ = [];
+
+    function clearCustomThemeVars_() {
+      ["--custom-bg","--theme-accent","--theme-border","--theme-panel","--theme-tile","--theme-text","--theme-button","--theme-muted"].forEach(function(v) {
+        document.body.style.removeProperty(v);
+      });
+    }
+
+    function applyCustomThemeVars_(palette) {
+      if (!palette) return;
+      activeCustomThemePalette_ = palette;
+      document.body.style.setProperty("--custom-bg", palette.bg);
+      document.body.style.setProperty("--theme-accent", palette.accent);
+      document.body.style.setProperty("--theme-border", palette.border);
+      document.body.style.setProperty("--theme-panel", palette.panel);
+      document.body.style.setProperty("--theme-tile", palette.tile);
+      document.body.style.setProperty("--theme-text", palette.text);
+      document.body.style.setProperty("--theme-button", palette.button);
+      document.body.style.setProperty("--appearance-option-bg", palette.optionBg || "#151c22");
+      document.body.style.setProperty("--appearance-option-text", palette.text || "#eef4f7");
+    }
+
+    function applyPortalTheme(theme, customPalette) {
+      var allowed = ["current", "quantum-grid", "white", "custom"];
       theme = allowed.indexOf(theme) >= 0 ? theme : "current";
-      if (theme === "current") document.body.removeAttribute("data-theme");
-      else document.body.setAttribute("data-theme", theme);
-      var optionColors = { current:["#151515","#edf2f4","#0a0a0a"], ocean:["#0d2232","#edf7fa","#071726"], purple:["#20172e","#f4eef9","#170d2b"], emerald:["#0d261f","#eaf8f1","#061a17"], sunset:["#2b1916","#fff2ea","#24100b"], rose:["#2a1827","#fff0f7","#210d1c"], sapphire:["#141d35","#eef4ff","#0a1026"], quantum:["#071d1d","#edf8f6","#031311"], carbon:["#121c1f","#eef7f5","#070c0e"], "quantum-grid":["#122326","#eef5f3","#081416"], white:["#ffffff","#1f2937","#f7f9fb"] };
-      document.body.style.setProperty("--appearance-option-bg", optionColors[theme][0]);
-      document.body.style.setProperty("--appearance-option-text", optionColors[theme][1]);
+      clearCustomThemeVars_();
+      if (theme === "current") {
+        document.body.removeAttribute("data-theme");
+      } else if (theme === "custom") {
+        var pal = customPalette || activeCustomThemePalette_;
+        if (pal) {
+          document.body.setAttribute("data-theme", pal.isLight ? "white" : "custom");
+          applyCustomThemeVars_(pal);
+        } else {
+          theme = "current";
+          document.body.removeAttribute("data-theme");
+        }
+      } else {
+        document.body.setAttribute("data-theme", theme);
+      }
+      var optionColors = {
+        current: ["#151515","#edf2f4","#0a0a0a"],
+        "quantum-grid": ["#122326","#eef5f3","#081416"],
+        white: ["#ffffff","#1f2937","#f7f9fb"],
+        custom: ["#151c22","#eef4f7","#0b1116"]
+      };
+      if (theme !== "custom") {
+        document.body.style.setProperty("--appearance-option-bg", optionColors[theme][0]);
+        document.body.style.setProperty("--appearance-option-text", optionColors[theme][1]);
+      }
       var metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme && optionColors[theme][2]) {
         metaTheme.setAttribute("content", optionColors[theme][2]);
       }
       var select = document.getElementById("themeSelect");
       if (select) select.value = theme;
+      ["tsPresetCurrent","tsPresetQuantumGrid","tsPresetWhite"].forEach(function(id) {
+        var c = document.getElementById(id);
+        if (c) c.classList.remove("active");
+      });
+      var activeCardId = theme === "current" ? "tsPresetCurrent" : (theme === "quantum-grid" ? "tsPresetQuantumGrid" : (theme === "white" ? "tsPresetWhite" : ""));
+      if (activeCardId) { var ac = document.getElementById(activeCardId); if (ac) ac.classList.add("active"); }
     }
 
     function applyPortalFont(font) {
@@ -3769,7 +3892,8 @@
         if (cachedRaw) {
           var cached = JSON.parse(cachedRaw);
           if (cached) {
-            applyPortalTheme(cached.theme || "current");
+            if (cached.customTheme) activeCustomThemePalette_ = cached.customTheme;
+            applyPortalTheme(cached.theme || "current", cached.customTheme || null);
             applyPortalFont(cached.font || "arial");
             applyPortalFontColor("auto");
             if (cached.config) applyPortalConfig_(cached.config);
@@ -3778,8 +3902,9 @@
       } catch (ignored) {}
       google.script.run.withSuccessHandler(function(settings) {
         settings = settings || {};
+        if (settings.customTheme) activeCustomThemePalette_ = settings.customTheme;
         try { localStorage.setItem("portal_appearance_cache_v1", JSON.stringify(settings)); } catch (ignored) {}
-        applyPortalTheme(settings.theme || "current");
+        applyPortalTheme(settings.theme || "current", settings.customTheme || null);
         applyPortalFont(settings.font || "arial");
         applyPortalFontColor("auto");
         if (settings.config) applyPortalConfig_(settings.config);
@@ -3787,23 +3912,162 @@
       }).getPortalAppearance();
     }
 
-    function savePortalAppearance() {
-      var status = document.getElementById("appearanceSaveStatus");
+    function savePortalAppearance(customPalOverride) {
+      var status = document.getElementById("tsStatusMsg") || document.getElementById("appearanceSaveStatus");
       var adminID = sessionStorage.getItem("adminUserID") || "";
-      var theme = document.getElementById("themeSelect").value;
+      var theme = (document.getElementById("themeSelect") || {}).value || "current";
       var font = document.body.dataset.portalFont || "roboto";
-      var fontColor = document.getElementById("fontColorSelect").value;
+      var fontColor = "auto";
+      var customPal = theme === "custom" ? (customPalOverride || activeCustomThemePalette_) : null;
       try {
-        localStorage.setItem("portal_appearance_cache_v1", JSON.stringify({ theme: theme, font: font, fontColor: fontColor, config: portalConfig }));
+        localStorage.setItem("portal_appearance_cache_v1", JSON.stringify({ theme: theme, font: font, fontColor: fontColor, customTheme: customPal, config: portalConfig }));
       } catch (ignored) {}
-      status.textContent = "Saving…";
+      if (status) { status.style.color = ""; status.textContent = "Saving theme..."; }
       google.script.run.withSuccessHandler(function() {
-        status.textContent = "Saved";
-        setTimeout(function() { status.textContent = ""; }, 2200);
+        if (status) { status.style.color = "#34d399"; status.textContent = "Theme saved for all users!"; setTimeout(function() { status.textContent = ""; }, 2600); }
       }).withFailureHandler(function(error) {
-        status.textContent = "Save failed";
-        document.getElementById("adminLoadError").innerText = "Appearance could not be saved: " + (error && error.message ? error.message : error);
-      }).savePortalAppearance(adminID, sessionStorage.getItem("adminSessionToken") || currentSessionToken || "", theme, font, fontColor);
+        if (status) { status.style.color = "#f87171"; status.textContent = "Save failed: " + (error && error.message ? error.message : error); }
+      }).savePortalAppearance(adminID, sessionStorage.getItem("adminSessionToken") || currentSessionToken || "", theme, font, fontColor, customPal ? JSON.stringify(customPal) : "");
+    }
+
+    function selectPresetThemeFromStudio_(theme) {
+      applyPortalTheme(theme);
+      if (adminDataCache && Array.isArray(adminDataCache.baList)) filterAdminTableData();
+      savePortalAppearance(null);
+    }
+
+    function generateThemesFromUploadedImage_(input) {
+      var file = input && input.files && input.files[0];
+      var grid = document.getElementById("tsSuggestionsGrid");
+      var thumb = document.getElementById("tsImagePreviewThumb");
+      var st = document.getElementById("tsStatusMsg");
+      if (!file || !grid) return;
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          if (thumb) { thumb.src = e.target.result; thumb.style.display = "inline-block"; }
+          var c = document.createElement("canvas");
+          c.width = 48; c.height = 48;
+          var ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, 48, 48);
+          var px = ctx.getImageData(0, 0, 48, 48).data;
+          var buckets = {};
+          for (var i = 0; i < px.length; i += 4) {
+            var r = px[i], g = px[i + 1], b = px[i + 2], a = px[i + 3];
+            if (a < 180) continue;
+            var max = Math.max(r, g, b), min = Math.min(r, g, b);
+            var sat = max ? (max - min) / max : 0;
+            var qr = Math.round(r / 32) * 32, qg = Math.round(g / 32) * 32, qb = Math.round(b / 32) * 32;
+            var key = qr + "," + qg + "," + qb;
+            if (!buckets[key]) buckets[key] = { r: 0, g: 0, b: 0, n: 0, score: 0 };
+            buckets[key].r += r; buckets[key].g += g; buckets[key].b += b; buckets[key].n++;
+            buckets[key].score += (0.5 + sat * 2.5);
+          }
+          var sorted = Object.keys(buckets).map(function(k) {
+            var bk = buckets[k];
+            return { r: Math.round(bk.r / bk.n), g: Math.round(bk.g / bk.n), b: Math.round(bk.b / bk.n), score: bk.score };
+          }).sort(function(x, y) { return y.score - x.score; });
+
+          var primary = sorted[0] || { r: 20, g: 200, b: 165 };
+          var secondary = sorted.find(function(c2) {
+            return Math.abs(c2.r - primary.r) + Math.abs(c2.g - primary.g) + Math.abs(c2.b - primary.b) > 95;
+          }) || { r: Math.min(255, primary.r + 40), g: Math.min(255, primary.g + 40), b: Math.max(40, primary.b - 30) };
+
+          var clamp = function(v) { return Math.max(0, Math.min(255, Math.round(v))); };
+          var toHex = function(r, g, b) {
+            return "#" + [clamp(r), clamp(g), clamp(b)].map(function(x) { var h = x.toString(16); return h.length === 1 ? "0" + h : h; }).join("");
+          };
+          var boostBright = function(cObj) {
+            var m = Math.max(cObj.r, cObj.g, cObj.b) || 1;
+            var f = m < 170 ? (210 / m) : 1;
+            return toHex(cObj.r * f, cObj.g * f, cObj.b * f);
+          };
+          var darken = function(cObj, f) { return toHex(cObj.r * f, cObj.g * f, cObj.b * f); };
+
+          var accent1 = boostBright(primary);
+          var accent2 = boostBright(secondary);
+          var deep1 = darken(primary, 0.14);
+          var deep2 = darken(secondary, 0.16);
+          var panel1 = darken(primary, 0.22);
+          var panel2 = darken(secondary, 0.24);
+          var richDark = darken(primary, 0.52);
+
+          tsGeneratedSuggestions_ = [
+            {
+              name: "1. Dark Glass Accent",
+              desc: "Obsidian dark base + vibrant image accent",
+              isLight: false,
+              bg: "radial-gradient(circle at 15% 10%, " + panel1 + ", #070b0f 65%)",
+              panel: "rgba(12, 18, 24, 0.92)",
+              tile: "linear-gradient(145deg, " + panel1 + ", rgba(10,16,22,0.88))",
+              accent: accent1,
+              border: accent1 + "55",
+              text: "#eef5f8",
+              button: "linear-gradient(135deg, " + darken(primary, 0.72) + ", " + accent1 + ")",
+              optionBg: "#111820",
+              swatches: ["#070b0f", panel1, accent1]
+            },
+            {
+              name: "2. Executive Deep Blend",
+              desc: "Rich secondary surface + bright highlight",
+              isLight: false,
+              bg: "radial-gradient(circle at 80% 10%, " + panel2 + ", " + deep1 + " 70%)",
+              panel: "rgba(14, 19, 26, 0.90)",
+              tile: "linear-gradient(145deg, " + deep2 + ", " + panel1 + ")",
+              accent: accent2,
+              border: accent2 + "55",
+              text: "#f1f5f9",
+              button: "linear-gradient(135deg, " + darken(secondary, 0.7) + ", " + accent2 + ")",
+              optionBg: deep2,
+              swatches: [deep1, panel2, accent2]
+            },
+            {
+              name: "3. Clean Corporate Light",
+              desc: "Crisp daylight surface + brand accent",
+              isLight: true,
+              bg: "#f4f7fa",
+              panel: "#ffffff",
+              tile: "#f8fafc",
+              accent: richDark,
+              border: "#cbd5e1",
+              text: "#0f172a",
+              button: "linear-gradient(135deg, " + richDark + ", " + accent1 + ")",
+              optionBg: "#ffffff",
+              swatches: ["#f4f7fa", "#ffffff", richDark]
+            }
+          ];
+
+          grid.innerHTML = tsGeneratedSuggestions_.map(function(s, idx) {
+            return '<div class="ts-card" style="cursor:default;">'
+              + '<div style="font-weight:800;font-size:13px;">' + escapeHtml_(s.name) + '</div>'
+              + '<div style="font-size:11.5px;opacity:.76;">' + escapeHtml_(s.desc) + '</div>'
+              + '<div class="ts-swatches">' + s.swatches.map(function(sw) { return '<span class="ts-swatch" style="background:' + sw + ';"></span>'; }).join("") + '</div>'
+              + '<div style="display:flex;gap:6px;flex-wrap:wrap;">'
+              + '<button type="button" class="qt-secondary-btn" style="padding:5px 10px !important;font-size:11.5px !important;" onclick="previewGeneratedTheme_(' + idx + ')">Preview</button>'
+              + '<button type="button" class="qt-action-btn" style="padding:5px 10px !important;font-size:11.5px !important;" onclick="applyAndSaveGeneratedTheme_(' + idx + ')">Apply &amp; Save</button>'
+              + '</div></div>';
+          }).join("");
+          if (st) { st.style.color = "#34d399"; st.textContent = "Generated 3 theme suggestions from your image!"; }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewGeneratedTheme_(idx) {
+      var pal = tsGeneratedSuggestions_[idx];
+      if (!pal) return;
+      applyPortalTheme("custom", pal);
+      if (adminDataCache && Array.isArray(adminDataCache.baList)) filterAdminTableData();
+    }
+
+    function applyAndSaveGeneratedTheme_(idx) {
+      var pal = tsGeneratedSuggestions_[idx];
+      if (!pal) return;
+      applyPortalTheme("custom", pal);
+      if (adminDataCache && Array.isArray(adminDataCache.baList)) filterAdminTableData();
+      savePortalAppearance(pal);
     }
 
     function setPortalTheme(theme) {
@@ -5304,14 +5568,22 @@
       }
     }
 
+    var qtAuditRows_ = [];
+
     function openAdminQuickToolsModal_() {
       var modal = document.getElementById("adminQuickToolsModal");
       if (!modal) return;
-      var canManage = !!getAdminPermissions_().manageUsers;
+      var perms = getAdminPermissions_();
+      var canManage = !!perms.manageUsers;
+      var canTheme = !!perms.editAppearance;
+      var tBtn = document.getElementById("qtTabThemeBtn");
       var mBtn = document.getElementById("qtTabMasterBtn");
       var sBtn = document.getElementById("qtTabSettingsBtn");
+      var aBtn = document.getElementById("qtTabAuditBtn");
+      if (tBtn) tBtn.classList.toggle("hidden", !canTheme);
       if (mBtn) mBtn.classList.toggle("hidden", !canManage);
       if (sBtn) sBtn.classList.toggle("hidden", !canManage);
+      if (aBtn) aBtn.classList.toggle("hidden", !canManage);
       switchQuickToolsTab_("quick", document.getElementById("qtTabQuickBtn"));
       if (canManage) populateQuickToolsSettingsForm_();
       modal.classList.remove("hidden");
@@ -5321,15 +5593,52 @@
       if (modal) modal.classList.add("hidden");
     }
     function switchQuickToolsTab_(tab, btn) {
-      ["qtPaneQuick", "qtPaneMaster", "qtPaneSettings"].forEach(function(id) {
+      ["qtPaneQuick", "qtPaneTheme", "qtPaneMaster", "qtPaneSettings", "qtPaneAudit"].forEach(function(id) {
         var el = document.getElementById(id);
         if (el) el.classList.add("hidden");
       });
-      var targetId = tab === "master" ? "qtPaneMaster" : (tab === "settings" ? "qtPaneSettings" : "qtPaneQuick");
-      var target = document.getElementById(targetId);
+      var map = { quick: "qtPaneQuick", theme: "qtPaneTheme", master: "qtPaneMaster", settings: "qtPaneSettings", audit: "qtPaneAudit" };
+      var target = document.getElementById(map[tab] || "qtPaneQuick");
       if (target) target.classList.remove("hidden");
       document.querySelectorAll("#adminQuickToolsModal .qt-tab-btn").forEach(function(b) { b.classList.remove("active"); });
       if (btn) btn.classList.add("active");
+      if (tab === "audit") loadAuditLogData_();
+    }
+    function loadAuditLogData_() {
+      var tbody = document.getElementById("qtAuditTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:18px;opacity:.75;">Loading audit log...</td></tr>';
+      var adminID = sessionStorage.getItem("adminUserID") || "";
+      var adminToken = sessionStorage.getItem("adminSessionToken") || "";
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (!res || !res.success) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:18px;color:#f87171;">' + escapeHtml_((res && res.error) || "Could not load audit log.") + '</td></tr>';
+            return;
+          }
+          qtAuditRows_ = Array.isArray(res.rows) ? res.rows : [];
+          renderAuditLogTable_();
+        })
+        .withFailureHandler(function(err) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:18px;color:#f87171;">Error: ' + escapeHtml_(String((err && err.message) || err || "Server error")) + '</td></tr>';
+        })
+        .getAuditLog(adminID, adminToken, 200);
+    }
+    function renderAuditLogTable_() {
+      var tbody = document.getElementById("qtAuditTableBody");
+      if (!tbody) return;
+      var q = String((document.getElementById("qtAuditSearch") || {}).value || "").trim().toLowerCase();
+      var rows = (qtAuditRows_ || []).filter(function(r) {
+        if (!q) return true;
+        return [r.timestamp, r.actorID, r.role, r.action, r.target, r.details].join(" ").toLowerCase().indexOf(q) >= 0;
+      });
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:18px;opacity:.72;">No audit entries found yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(function(r) {
+        return '<tr><td>' + escapeHtml_(r.timestamp) + '</td><td><b>' + escapeHtml_(r.actorID) + '</b></td><td>' + escapeHtml_(r.role) + '</td><td>' + escapeHtml_(r.action) + '</td><td>' + escapeHtml_(r.target) + '</td><td style="white-space:normal;">' + escapeHtml_(r.details) + '</td></tr>';
+      }).join("");
     }
     function populateQuickToolsSettingsForm_() {
       var cfg = (adminDataCache && adminDataCache.portalConfig) || {};
@@ -5347,6 +5656,7 @@
       setV("qsExtSupTabName", cfg.externalSupCacTabName || "Form Responses 1");
       setV("qsHrSheetId", cfg.hrSheetId || "");
       setV("qsActivitySheetId", cfg.activitySheetId || "");
+      setV("qsActivityLoadDays", cfg.activityLoadDays || "0");
       var st = document.getElementById("qsSaveStatus");
       if (st) st.textContent = "";
     }
@@ -5410,7 +5720,8 @@
         externalSupCacSheetId: getV("qsExtSupSheetId"),
         externalSupCacTabName: getV("qsExtSupTabName"),
         hrSheetId: getV("qsHrSheetId"),
-        activitySheetId: getV("qsActivitySheetId")
+        activitySheetId: getV("qsActivitySheetId"),
+        activityLoadDays: getV("qsActivityLoadDays") || "0"
       };
       if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
       if (st) { st.style.color = ""; st.textContent = "Saving settings to Google Sheet..."; }
