@@ -1190,9 +1190,9 @@
     body[data-theme="white"] #adminSection .dashboard-sidebar button:hover { background: #f1f5f9 !important; color: #0f172a !important; }
     body[data-theme] #adminSection .dashboard-sidebar button.active,
     #adminSection .dashboard-sidebar button.active {
-      background: rgba(16,211,161,0.14) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 16%, transparent) !important;
       color: var(--theme-accent, #10d3a1) !important;
-      border: 1px solid rgba(16,211,161,0.38) !important;
+      border: 1px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 46%, transparent) !important;
       font-weight: 700 !important;
     }
     .admin-topbar-right {
@@ -2242,43 +2242,80 @@
       margin: 0 !important;
       z-index: 50;
     }
-    /* Unified theme-matched tables across all dashboard tabs & popups */
-    body[data-theme] table {
+    /* Fix Active Employees role cards (BA / SUP / CAC) & inner panels to 100% match active theme */
+    body[data-theme] #activeEmployeeRoleCards .active-role-card,
+    body[data-theme] .active-role-card {
       background: var(--theme-panel) !important;
-      color: var(--theme-text) !important;
       border-color: var(--theme-border) !important;
+      color: var(--theme-text) !important;
     }
+    body[data-theme] #activeEmployeeRoleCards .active-role-head,
+    body[data-theme] .active-role-head {
+      background: color-mix(in srgb, var(--theme-accent) 14%, var(--theme-panel)) !important;
+      border-bottom: 1px solid color-mix(in srgb, var(--theme-border) 75%, transparent) !important;
+      color: var(--theme-text) !important;
+    }
+    body[data-theme] .active-role-inline {
+      background: color-mix(in srgb, var(--theme-accent) 8%, transparent) !important;
+      border-color: color-mix(in srgb, var(--theme-border) 72%, transparent) !important;
+      color: var(--theme-text) !important;
+    }
+    body[data-theme] .active-role-attrition {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--theme-accent) 22%, var(--theme-panel)), color-mix(in srgb, var(--theme-accent) 10%, var(--theme-panel))) !important;
+      border-color: color-mix(in srgb, var(--theme-accent) 55%, var(--theme-border)) !important;
+      color: var(--theme-text) !important;
+    }
+    /* Unified theme-matched translucent 2nd-color tables across all dashboard tabs & popups */
+    body[data-theme] table {
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 13%, transparent) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--theme-text) !important;
+      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 36%, transparent) !important;
+    }
+    body[data-theme] #adminSection table th,
     body[data-theme] table th {
-      border-color: color-mix(in srgb, var(--theme-border) 80%, transparent) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 22%, var(--theme-panel)) !important;
+      color: var(--portal-heading-color, var(--theme-text)) !important;
+      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 42%, transparent) !important;
+      border-bottom: 2px solid var(--remaining-main, var(--theme-accent)) !important;
     }
     body[data-theme] table td {
       background: transparent !important;
       color: var(--theme-text) !important;
-      border-color: color-mix(in srgb, var(--theme-border) 62%, transparent) !important;
+      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 28%, transparent) !important;
     }
     body[data-theme] table tbody tr:nth-child(even) {
-      background: color-mix(in srgb, var(--theme-accent) 5%, transparent) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 9%, transparent) !important;
     }
     body[data-theme] table tbody tr:hover {
-      background: color-mix(in srgb, var(--theme-accent) 13%, transparent) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 20%, transparent) !important;
     }
     body[data-theme] .hr-status-table tbody tr.selected-row {
-      background: color-mix(in srgb, var(--theme-accent) 18%, transparent) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 26%, transparent) !important;
     }
     body[data-theme] .ab-table th {
-      background: var(--theme-tile, var(--theme-panel)) !important;
-      color: var(--theme-accent, var(--theme-text)) !important;
-      border-bottom: 2px solid var(--theme-accent) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 24%, var(--theme-panel)) !important;
+      color: var(--theme-text) !important;
+      border-bottom: 2px solid var(--remaining-main, var(--theme-accent)) !important;
     }
     body[data-theme] .ab-table tfoot td {
-      background: color-mix(in srgb, var(--theme-accent) 12%, var(--theme-panel)) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 18%, var(--theme-panel)) !important;
       color: var(--theme-text) !important;
     }
     body[data-theme] .table-wrap,
     body[data-theme] .hr-status-table-wrap,
     body[data-theme] .sup-summary-table-wrap {
-      border-color: var(--theme-border) !important;
-      background: var(--theme-panel) !important;
+      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 38%, transparent) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 8%, transparent) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    body[data-theme="white"] table,
+    body[data-theme="white"] .table-wrap,
+    body[data-theme="white"] .hr-status-table-wrap,
+    body[data-theme="white"] .sup-summary-table-wrap {
+      background: color-mix(in srgb, var(--remaining-main, #0f766e) 6%, rgba(255, 255, 255, 0.88)) !important;
     }
   </style>
 </head>
