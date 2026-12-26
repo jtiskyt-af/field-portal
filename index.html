@@ -790,7 +790,7 @@
      #supCacDashboardLayout.sup-cac-mode .primary-chart-box { grid-column:2; grid-row:1; min-width:0; min-height:100% !important; }
       #supCacDashboardLayout.sup-cac-mode .primary-chart-box .chart-title { display:none !important; }
      #supCacDashboardLayout.sup-cac-mode .sales-chart-box { grid-column:1 / -1; grid-row:2; min-width:0; min-height:220px; }
-     #adminSection #statsSummary.sup-cac-view .metric-card-group .metric-card { min-height:54px !important; padding:6px 9px !important; }
+     #adminSection #statsSummary.sup-cac-view .metric-card-group .metric-card { min-height:54px !important; padding:0 !important; }
      #adminSection #statsSummary.sup-cac-view .metric-card-group .metric-card small { font-size:13px !important; font-weight:600 !important; line-height:1.25 !important; color:var(--portal-muted-color,var(--theme-muted,var(--theme-text))) !important; text-shadow:none !important; }
      #adminSection #statsSummary.sup-cac-view .metric-card-group .metric-card h3 { font-size:21px !important; font-weight:700 !important; color:var(--portal-font-color,var(--theme-accent,var(--theme-text))) !important; text-shadow:none !important; }
      #adminSection #statsSummary.sup-cac-view .metric-group-title { font-size:15px !important; font-weight:700 !important; }
@@ -1525,7 +1525,7 @@
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-bottom: 11px;
     }
     .hr-stat-grid-bottom {
-      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; margin-bottom: 14px;
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 11px; margin-bottom: 14px;
     }
     @media (max-width: 1100px) {
       .hr-stat-grid-top { grid-template-columns: repeat(2, 1fr); }
@@ -2141,7 +2141,7 @@
     #adminSection button.attrition-breakdown-btn:hover {
       background: var(--theme-accent, #10d3a1) !important; color: #051316 !important;
     }
-    #attritionBreakdownModal.hidden, #changePasswordModal.hidden { display: none !important; }
+    #attritionBreakdownModal.hidden, #changePasswordModal.hidden, #loginIdTransferModal.hidden { display: none !important; }
     .cp-modal-card {
       width: min(440px, 94vw); border-radius: 14px; overflow: hidden;
       background: var(--theme-panel, #0f1f26); color: var(--theme-text, #e8f3f1);
@@ -2284,61 +2284,68 @@
       border-color: color-mix(in srgb, var(--theme-accent) 55%, var(--theme-border)) !important;
       color: var(--theme-text) !important;
     }
-    /* Unified theme-matched translucent 1st-color tables across all dashboard tabs & popups */
+    html, body { min-height: 100dvh; }
+    body { background-attachment: fixed; }
+    .dashboard-sidebar button:focus, .dashboard-sidebar button:focus-visible { outline: none !important; }
+    /* Unified theme-matched true frosted-glass transparent 1st-color tables across all dashboard tabs & popups */
     body[data-theme] table {
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 5%, transparent) !important;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 7%, rgba(0, 0, 0, 0.24)) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--theme-text) !important;
-      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 26%, transparent) !important;
+      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 28%, rgba(255, 255, 255, 0.10)) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
     body[data-theme] #adminSection table th,
     body[data-theme] table th {
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 13%, rgba(10, 14, 20, 0.50)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 15%, rgba(0, 0, 0, 0.42)) !important;
       color: var(--portal-heading-color, var(--theme-text)) !important;
-      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 28%, transparent) !important;
-      border-bottom: 2px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 68%, transparent) !important;
+      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 28%, rgba(255, 255, 255, 0.08)) !important;
+      border-bottom: 2px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 70%, transparent) !important;
     }
     body[data-theme] table td {
       background: transparent !important;
       color: var(--theme-text) !important;
-      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 18%, transparent) !important;
+      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 18%, rgba(255, 255, 255, 0.06)) !important;
     }
     body[data-theme] table tbody tr:nth-child(even) {
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 4%, transparent) !important;
+      background: rgba(255, 255, 255, 0.035) !important;
     }
     body[data-theme] table tbody tr:hover {
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 12%, transparent) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 14%, rgba(255, 255, 255, 0.04)) !important;
     }
     body[data-theme] .hr-status-table tbody tr.selected-row {
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 18%, transparent) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 20%, rgba(255, 255, 255, 0.05)) !important;
     }
     body[data-theme] .ab-table th {
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 15%, rgba(10, 14, 20, 0.56)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 16%, rgba(0, 0, 0, 0.48)) !important;
       color: var(--theme-text) !important;
       border-bottom: 2px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 70%, transparent) !important;
     }
     body[data-theme] .ab-table tfoot td {
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 10%, rgba(10, 14, 20, 0.42)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 12%, rgba(0, 0, 0, 0.36)) !important;
       color: var(--theme-text) !important;
     }
     body[data-theme] .table-wrap,
     body[data-theme] .hr-status-table-wrap,
     body[data-theme] .sup-summary-table-wrap {
-      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 26%, transparent) !important;
-      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 3%, transparent) !important;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 28%, rgba(255, 255, 255, 0.10)) !important;
+      background: rgba(0, 0, 0, 0.18) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     body[data-theme="white"] table,
     body[data-theme="white"] .table-wrap,
     body[data-theme="white"] .hr-status-table-wrap,
     body[data-theme="white"] .sup-summary-table-wrap {
-      background: color-mix(in srgb, var(--theme-accent, #0f766e) 4%, rgba(255, 255, 255, 0.80)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #0f766e) 4%, rgba(255, 255, 255, 0.72)) !important;
+    }
+    body[data-theme="white"] table tbody tr:nth-child(even) {
+      background: color-mix(in srgb, var(--theme-accent, #0f766e) 4%, rgba(255, 255, 255, 0.55)) !important;
     }
     body[data-theme="white"] #adminSection table th,
     body[data-theme="white"] table th {
-      background: color-mix(in srgb, var(--theme-accent, #0f766e) 11%, rgba(255, 255, 255, 0.90)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #0f766e) 11%, rgba(255, 255, 255, 0.86)) !important;
       color: #0f172a !important;
     }
   </style>
@@ -2979,6 +2986,14 @@
               <div class="hr-kpi-val"><span class="mint" id="kpiRetentionRate">0%</span></div>
               <div class="hr-kpi-sub" id="kpiRetentionSub">0 Active / 0 Total</div>
             </div>
+            <div class="hr-kpi-card alt" onclick="openLoginIdTransferModal_()" title="Click to open Login ID Transfer Summary &amp; Export Excel">
+              <div class="hr-kpi-head">
+                <div class="hr-kpi-title-wrap"><span class="hr-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="hr-kpi-lbl">ID Switched</span></div>
+                <span class="hr-kpi-tag">Summary</span>
+              </div>
+              <div class="hr-kpi-val"><span class="sky" id="kpiIdSwitched">0</span></div>
+              <div class="hr-kpi-sub" id="kpiIdSwitchedSub">Click for Transfer Summary</div>
+            </div>
           </div>
         </div>
 
@@ -2996,6 +3011,9 @@
                 <option value="">All Status</option>
                 <option value="Active">Active Only</option>
                 <option value="Inactive">Inactive Only</option>
+                <option value="ManualResigned">Manual Resigned</option>
+                <option value="AutoResigned">Auto-Resigned (5+ Days)</option>
+                <option value="IdSwitched">ID Switched / Transferred</option>
               </select>
               <button id="activeEmployeeExcelBtn" type="button" class="hrx-excel-btn" onclick="downloadEmployeeStatusExcel_()">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -3110,6 +3128,7 @@
                   <div class="hrx-kv"><small>Last Working Date</small><b id="hrxVLastWork">—</b></div>
                   <div class="hrx-kv"><small>Rejoin Date</small><b id="hrxVRejoinDate">—</b></div>
                   <div class="hrx-kv full"><small>Rejoin History</small><b id="hrxVHistory">—</b></div>
+                  <div class="hrx-kv full"><small>&#128260; Login ID Transfer History</small><b id="hrxVLoginIdHistory">—</b></div>
                 </div>
               </div>
               <div class="hrx-info-card">
@@ -3571,6 +3590,54 @@
     </div>
   </div>
 
+  <!-- Login ID Transfer Summary Modal -->
+  <div id="loginIdTransferModal" class="user-settings-backdrop hidden" aria-hidden="true" onclick="if(event.target===this) closeLoginIdTransferModal_();">
+    <div class="sup-summary-modal-card" style="width:min(1180px,96vw);">
+      <div class="sup-summary-modal-head">
+        <div>
+          <h3 style="margin:0;font-size:17px;color:var(--theme-accent,#10d3a1);">&#128260; Login ID Transfer / Switch Summary</h3>
+          <div id="idTransferSubTitle" style="font-size:12px;opacity:.78;margin-top:2px;">Employees who switched from one Login ID to another (tracked by Unique Code).</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="hrx-excel-btn" onclick="exportLoginIdTransferExcel_()" style="padding:7px 13px !important;">&#128229; Export Excel</button>
+          <button type="button" class="us-mini-btn" onclick="closeLoginIdTransferModal_()">&times; Close</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;">
+        <div id="idTransferBadges" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;"></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <select id="idTransferRoleFilter" class="hrx-head-select" onchange="renderLoginIdTransferTable_()">
+            <option value="">All Roles</option>
+            <option value="BA">BA Only</option>
+            <option value="SUP">SUP Only</option>
+            <option value="CAC">CAC Only</option>
+          </select>
+          <input type="text" id="idTransferSearch" class="hrx-head-search" style="width:240px !important;" oninput="renderLoginIdTransferTable_()" placeholder="Search Unique ID, Name, Old/New ID, SP...">
+        </div>
+      </div>
+      <div class="hr-status-table-wrap" style="max-height:62vh;overflow:auto;">
+        <table class="hr-status-table ab-table">
+          <thead>
+            <tr>
+              <th>SL</th>
+              <th>Unique Code</th>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Previous Login ID(s)</th>
+              <th>Current Login ID</th>
+              <th>Sales Point</th>
+              <th>Switch Date</th>
+              <th>IDs Used</th>
+              <th>Status</th>
+              <th>Profile</th>
+            </tr>
+          </thead>
+          <tbody id="idTransferTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <!-- HR Attrition Breakdown Modal (Sales Point-wise / SUP-wise / CAC-wise) -->
   <div id="attritionBreakdownModal" class="user-settings-backdrop hidden" aria-hidden="true" onclick="if(event.target===this) closeAttritionBreakdownModal_()">
     <div class="sup-summary-modal-card" style="width:min(1220px,96vw);">
@@ -3740,7 +3807,8 @@
               <div class="qt-field"><label>External SUP/CAC Tab Name</label><input type="text" id="qsExtSupTabName" placeholder="Form Responses 1"></div>
               <div class="qt-field"><label>HR &amp; Reports Sheet ID (Employee Info + My Report)</label><input type="text" id="qsHrSheetId" placeholder="Blank = Main Sheet"></div>
               <div class="qt-field"><label>Activity Logs Sheet ID (Day Wise + SUP_CAC_Data)</label><input type="text" id="qsActivitySheetId" placeholder="Blank = Main Sheet"></div>
-              <div class="qt-field full"><label>Activity Load Days (0 = Load All History, e.g. 90 = Last 90 Days for 30k+ rows)</label><input type="number" id="qsActivityLoadDays" min="0" max="3650" placeholder="0"></div>
+              <div class="qt-field"><label>Activity Load Days (0 = All, e.g. 90 = Last 90d)</label><input type="number" id="qsActivityLoadDays" min="0" max="3650" placeholder="0"></div>
+              <div class="qt-field"><label>Rejoin Min Gap Days (e.g. 15 or 30)</label><input type="number" id="qsRejoinMinGapDays" min="1" max="365" placeholder="15"></div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
               <button type="button" id="qsMigrateHrBtn" class="qt-secondary-btn" onclick="migrateTabsToSheet_('hr')">&#128640; Migrate HR Tabs to HR Sheet</button>
@@ -5949,6 +6017,7 @@
       setV("qsHrSheetId", cfg.hrSheetId || "");
       setV("qsActivitySheetId", cfg.activitySheetId || "");
       setV("qsActivityLoadDays", cfg.activityLoadDays || "0");
+      setV("qsRejoinMinGapDays", cfg.rejoinMinGapDays || "15");
       var st = document.getElementById("qsSaveStatus");
       if (st) st.textContent = "";
     }
@@ -6013,7 +6082,8 @@
         externalSupCacTabName: getV("qsExtSupTabName"),
         hrSheetId: getV("qsHrSheetId"),
         activitySheetId: getV("qsActivitySheetId"),
-        activityLoadDays: getV("qsActivityLoadDays") || "0"
+        activityLoadDays: getV("qsActivityLoadDays") || "0",
+        rejoinMinGapDays: getV("qsRejoinMinGapDays") || "15"
       };
       if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
       if (st) { st.style.color = ""; st.textContent = "Saving settings to Google Sheet..."; }
@@ -6220,6 +6290,7 @@
       setT("hrxVLastWork", emp.lastWorkingDate ? formatDisplayDateHr_(emp.lastWorkingDate) : "—");
       setT("hrxVRejoinDate", formatDisplayDateHr_(emp.rejoinDate));
       setT("hrxVHistory", emp.rejoinHistory || "No previous resign/rejoin history");
+      setT("hrxVLoginIdHistory", emp.loginIdHistory || "No Login ID transfer recorded");
       setT("hrxVSup", supName);
       setT("hrxVCac", cacName);
       setT("hrxVResignDate", formatDisplayDateHr_(emp.resignDate));
@@ -6479,11 +6550,13 @@
       var rejoined = 0;
       var atRisk = 0;
 
+      var idSwitchedTotal = 0, idSwitchedActive = 0;
       list.forEach(function(p) {
         var isAct = p.status !== "Inactive";
         var d = String(p.designation || "").toUpperCase();
         if (isAct) active++; else inactive++;
         if (byRole[d]) { if (isAct) byRole[d].a++; else byRole[d].i++; }
+        if (p.loginIdSwitched) { idSwitchedTotal++; if (isAct) idSwitchedActive++; }
         if (p.joiningDate && p.joiningDate >= range.startIso && p.joiningDate <= range.endIso) {
           newJoin.total++;
           if (newJoin[d] !== undefined) newJoin[d]++;
@@ -6525,6 +6598,96 @@
       var retPct = total ? ((active / total) * 100).toFixed(1) : "0.0";
       setT("kpiRetentionRate", retPct + "%");
       setT("kpiRetentionSub", active + " Active / " + total + " Total");
+      setT("kpiIdSwitched", idSwitchedTotal);
+      setT("kpiIdSwitchedSub", idSwitchedTotal ? (idSwitchedActive + " Active · Click Summary") : "No ID switches yet");
+    }
+
+    var loginIdTransferRowsCache_ = [];
+    function openLoginIdTransferModal_() {
+      var modal = document.getElementById("loginIdTransferModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.setAttribute("aria-hidden", "false");
+      renderLoginIdTransferTable_();
+    }
+    function closeLoginIdTransferModal_() {
+      var modal = document.getElementById("loginIdTransferModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.setAttribute("aria-hidden", "true");
+    }
+    function renderLoginIdTransferTable_() {
+      var tbody = document.getElementById("idTransferTableBody");
+      var badgesEl = document.getElementById("idTransferBadges");
+      if (!tbody) return;
+      var all = (adminDataCache && Array.isArray(adminDataCache.hrEmployeeProfiles)) ? adminDataCache.hrEmployeeProfiles : [];
+      var switched = all.filter(function(p) { return !!p.loginIdSwitched; });
+      var roleF = String((document.getElementById("idTransferRoleFilter") || {}).value || "").toUpperCase();
+      var q = String((document.getElementById("idTransferSearch") || {}).value || "").trim().toLowerCase();
+      var rows = switched.filter(function(p) {
+        if (roleF && String(p.designation || "").toUpperCase() !== roleF) return false;
+        if (!q) return true;
+        var hay = [
+          p.uniqueCode, p.name, p.designation, p.loginID, (p.previousLoginIDs || []).join(" "),
+          p.loginIdHistory, p.salesPoint, p.area, p.loginIdSwitchDate, p.status
+        ].join(" ").toLowerCase();
+        return hay.indexOf(q) >= 0;
+      }).sort(function(a, b) {
+        return String(b.loginIdSwitchDate || "").localeCompare(String(a.loginIdSwitchDate || ""));
+      });
+      loginIdTransferRowsCache_ = rows.slice();
+      var actCnt = rows.filter(function(r) { return r.status !== "Inactive"; }).length;
+      if (badgesEl) {
+        badgesEl.innerHTML = '<span class="hrx-count-badge">Switched: ' + rows.length + '</span>'
+          + '<span class="hrx-count-badge">Active: ' + actCnt + '</span>'
+          + '<span class="hrx-count-badge">Inactive: ' + (rows.length - actCnt) + '</span>';
+      }
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:24px;opacity:.74;">No Login ID transfers found matching your filter.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(function(p, idx) {
+        var uidEsc = escapeHtml_(p.uniqueCode).replace(/'/g, "&#39;");
+        var prevTxt = (p.previousLoginIDs && p.previousLoginIDs.length) ? p.previousLoginIDs.join(", ") : (p.loginIdHistory || "—");
+        var idCount = (p.loginIdHistoryList && p.loginIdHistoryList.length) ? p.loginIdHistoryList.length : ((p.previousLoginIDs ? p.previousLoginIDs.length : 0) + 1);
+        var pill = p.status === "Inactive"
+          ? '<span class="hr-pill inactive" style="padding:2px 9px;font-size:11px;">Inactive</span>'
+          : '<span class="hr-pill active" style="padding:2px 9px;font-size:11px;">Active</span>';
+        return '<tr>'
+          + '<td>' + (idx + 1) + '</td>'
+          + '<td><strong>' + escapeHtml_(p.uniqueCode) + '</strong></td>'
+          + '<td>' + escapeHtml_(p.name || "—") + '</td>'
+          + '<td>' + escapeHtml_(p.designation || "—") + '</td>'
+          + '<td style="color:var(--remaining-main,#f59e0b);font-weight:700;">' + escapeHtml_(prevTxt) + '</td>'
+          + '<td style="color:var(--theme-accent,#10d3a1);font-weight:800;">' + escapeHtml_(p.loginID || "—") + '</td>'
+          + '<td>' + escapeHtml_(p.salesPoint || p.area || "—") + '</td>'
+          + '<td>' + escapeHtml_(p.loginIdSwitchDate || "—") + '</td>'
+          + '<td style="text-align:center;font-weight:800;">' + idCount + '</td>'
+          + '<td>' + pill + '</td>'
+          + '<td><button type="button" class="us-mini-btn" style="padding:4px 9px;font-size:11.5px;" onclick="closeLoginIdTransferModal_(); openHrxProfileView_(\'' + uidEsc + '\');">View</button></td>'
+          + '</tr>';
+      }).join("");
+    }
+    function exportLoginIdTransferExcel_() {
+      var rows = loginIdTransferRowsCache_ || [];
+      if (!rows.length) { alert("No Login ID transfer rows to export."); return; }
+      var esc = function(v) { return escapeHtml_(v == null ? "" : String(v)); };
+      var trs = rows.map(function(p, idx) {
+        var prevTxt = (p.previousLoginIDs && p.previousLoginIDs.length) ? p.previousLoginIDs.join(", ") : "";
+        var idCount = (p.loginIdHistoryList && p.loginIdHistoryList.length) ? p.loginIdHistoryList.length : (prevTxt ? 2 : 1);
+        return '<tr><td>' + (idx + 1) + '</td><td>' + esc(p.uniqueCode) + '</td><td>' + esc(p.name) + '</td><td>' + esc(p.designation)
+          + '</td><td>' + esc(prevTxt) + '</td><td>' + esc(p.loginID) + '</td><td>' + esc(p.salesPoint || p.area)
+          + '</td><td>' + esc(p.loginIdSwitchDate) + '</td><td>' + idCount + '</td><td>' + esc(p.status) + '</td><td>' + esc(p.loginIdHistory) + '</td></tr>';
+      }).join("");
+      var html = '<html><head><meta charset="utf-8"><style>table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:10.5pt;}th,td{border:1px solid #cbd5e1;padding:6px 9px;}th{background:#0f766e;color:#fff;font-weight:bold;}</style></head><body>'
+        + '<h3>Login ID Transfer / Switch Summary</h3><table><thead><tr><th>SL</th><th>Unique Code</th><th>Name</th><th>Role</th><th>Previous Login ID(s)</th><th>Current Login ID</th><th>Sales Point</th><th>Switch Date</th><th>IDs Used</th><th>Status</th><th>Full Transfer History</th></tr></thead><tbody>'
+        + trs + '</tbody></table></body></html>';
+      var blob = new Blob(["\uFEFF" + html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = "Login_ID_Transfer_Summary_" + new Date().toISOString().slice(0, 10) + ".xls";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
     }
 
     function renderHrStatusTable_() {
@@ -6538,7 +6701,11 @@
       var quickStatus = String((document.getElementById("hrStatusQuickFilter") || {}).value || "");
 
       var rows = list.filter(function(p) {
-        if (quickStatus && p.status !== quickStatus) return false;
+        if (quickStatus === "Active" && p.status !== "Active") return false;
+        if (quickStatus === "Inactive" && p.status !== "Inactive") return false;
+        if (quickStatus === "ManualResigned" && !(p.status === "Inactive" && !isProfileAutoResigned_(p))) return false;
+        if (quickStatus === "AutoResigned" && !(p.status === "Inactive" && isProfileAutoResigned_(p))) return false;
+        if (quickStatus === "IdSwitched" && !p.loginIdSwitched) return false;
         if (hrStatusCardPreset_ === "new_join") {
           if (!(p.joiningDate && p.joiningDate >= range.startIso && p.joiningDate <= range.endIso)) return false;
         } else if (hrStatusCardPreset_ === "resigned") {
