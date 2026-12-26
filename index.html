@@ -2354,8 +2354,8 @@
     }
 
     /* Unified Sleek Interactive Corporate SaaS Button System (matching topbar style across all tabs & modals) */
-    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn),
-    .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn) {
+    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):not(.hidden):not([hidden]),
+    .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn):not(.hidden):not([hidden]) {
       width: auto !important;
       margin: 0 !important;
       padding: 7px 13px !important;
@@ -2377,32 +2377,44 @@
       box-shadow: 0 1px 3px rgba(0,0,0,.18) !important;
       transition: transform .14s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease, color .16s ease !important;
     }
-    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):hover,
-    .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn):hover {
+    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):not(.hidden):not([hidden]):hover,
+    .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn):not(.hidden):not([hidden]):hover {
       transform: translateY(-1px);
       background: color-mix(in srgb, var(--theme-accent, #10d3a1) 20%, rgba(255,255,255,.08)) !important;
       border-color: var(--theme-accent, #10d3a1) !important;
       color: #ffffff !important;
       box-shadow: 0 5px 14px color-mix(in srgb, var(--theme-accent, #10d3a1) 24%, rgba(0,0,0,.32)) !important;
     }
-    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):active,
+    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):active,
     .user-settings-backdrop button:active {
       transform: translateY(0) scale(.985);
     }
-    body[data-theme="white"] #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn),
-    body[data-theme="white"] .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn) {
+    body[data-theme="white"] #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):not(.hidden):not([hidden]),
+    body[data-theme="white"] .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn):not(.hidden):not([hidden]) {
       background: #ffffff !important;
       color: #0f172a !important;
       border: 1px solid #cbd5e1 !important;
       box-shadow: 0 1px 3px rgba(15,23,42,.06) !important;
     }
-    body[data-theme="white"] #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):hover,
-    body[data-theme="white"] .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn):hover {
+    body[data-theme="white"] #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):not(.hidden):not([hidden]):hover,
+    body[data-theme="white"] .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn):not(.hidden):not([hidden]):hover {
       background: color-mix(in srgb, var(--theme-accent, #0f766e) 9%, #ffffff) !important;
       border-color: var(--theme-accent, #0f766e) !important;
       color: var(--theme-accent, #0f766e) !important;
       box-shadow: 0 4px 12px rgba(15,23,42,.10) !important;
     }
+    /* Keep Active Employees filter bar compact and evenly aligned */
+    #activeEmployeeFilters {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 12px !important;
+      flex-wrap: wrap !important;
+      flex: 0 1 auto !important;
+    }
+    #activeEmployeeFilters[hidden] { display: none !important; }
+    #activeEmployeeFilters > div { flex: 0 0 auto !important; display: inline-flex; align-items: center; gap: 6px; }
+    #adminSection button.hidden, #adminSection button[hidden] { display: none !important; }
     /* Accent-tinted primary & Excel action buttons */
     #adminSection button.hrx-excel-btn,
     .user-settings-backdrop button.hrx-excel-btn,
