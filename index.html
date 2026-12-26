@@ -1323,6 +1323,54 @@
       flex-wrap: wrap !important; gap: 8px !important;
     }
     body[data-theme="white"] #adminQuickToolsModal #adminQuickControls > div { background: #f8fafc; border-color: #cbd5e1; }
+    .qt-tabs-bar {
+      display: flex; gap: 6px; padding: 10px 18px 0; border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      background: rgba(255,255,255,.02); flex-wrap: wrap;
+    }
+    body[data-theme] #adminQuickToolsModal button.qt-tab-btn,
+    #adminQuickToolsModal button.qt-tab-btn {
+      width: auto !important; margin: 0 !important; padding: 8px 14px !important;
+      border-radius: 8px 8px 0 0 !important; font-size: 12.5px !important; font-weight: 800 !important;
+      background: transparent !important; background-image: none !important; box-shadow: none !important;
+      border: 1px solid transparent !important; border-bottom: 2px solid transparent !important;
+      color: rgba(232,243,241,.72) !important; cursor: pointer;
+    }
+    body[data-theme="white"] #adminQuickToolsModal button.qt-tab-btn { color: #475569 !important; }
+    body[data-theme] #adminQuickToolsModal button.qt-tab-btn.active,
+    #adminQuickToolsModal button.qt-tab-btn.active {
+      color: var(--theme-accent, #10d3a1) !important;
+      border-bottom: 2px solid var(--theme-accent, #10d3a1) !important;
+      background: rgba(16,211,161,.08) !important;
+    }
+    .qt-pane.hidden { display: none !important; }
+    .qt-settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 680px) { .qt-settings-grid { grid-template-columns: 1fr; } }
+    .qt-settings-grid .full { grid-column: 1 / -1; }
+    .qt-field label { display: block; font-size: 11.5px; font-weight: 700; opacity: .82; margin-bottom: 4px; }
+    .qt-field input {
+      width: 100%; box-sizing: border-box; margin: 0; padding: 8px 10px; font-size: 13px; border-radius: 7px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(0,0,0,.24); color: inherit;
+    }
+    body[data-theme="white"] .qt-field input { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    body[data-theme] #adminQuickToolsModal button.qt-action-btn,
+    #adminQuickToolsModal button.qt-action-btn {
+      width: auto !important; margin: 0 !important; padding: 8px 14px !important; border-radius: 8px !important;
+      font-size: 12.5px !important; font-weight: 800 !important; cursor: pointer;
+      background: rgba(16,211,161,.16) !important; background-image: none !important; box-shadow: none !important;
+      color: var(--theme-accent, #10d3a1) !important; border: 1px solid rgba(16,211,161,.48) !important;
+    }
+    body[data-theme] #adminQuickToolsModal button.qt-action-btn:hover,
+    #adminQuickToolsModal button.qt-action-btn:hover {
+      background: var(--theme-accent, #10d3a1) !important; color: #051316 !important;
+    }
+    body[data-theme] #adminQuickToolsModal button.qt-secondary-btn,
+    #adminQuickToolsModal button.qt-secondary-btn {
+      width: auto !important; margin: 0 !important; padding: 8px 14px !important; border-radius: 8px !important;
+      font-size: 12.5px !important; font-weight: 700 !important; cursor: pointer;
+      background: rgba(255,255,255,.07) !important; background-image: none !important; box-shadow: none !important;
+      color: var(--theme-text, #e8f3f1) !important; border: 1px solid var(--theme-border, rgba(255,255,255,.22)) !important;
+    }
+    body[data-theme="white"] #adminQuickToolsModal button.qt-secondary-btn { background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
 
     /* HRX-style Employee Status Directory & Profile View */
     .hrx-head-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -3031,17 +3079,73 @@
         </div>
       </div>
 
-      <!-- Quick Admin Tools Modal (Hosts Daily Excel, Announcement & Employee Lookup) -->
-      <div id="adminQuickToolsModal" class="user-settings-backdrop hidden" role="dialog" aria-modal="true">
-        <div class="user-settings-modal" style="width:min(680px,100%);">
+      <!-- Quick Admin Tools Modal (Quick Actions, MasterData Upload & Portal Settings) -->
+      <div id="adminQuickToolsModal" class="user-settings-backdrop hidden" role="dialog" aria-modal="true" onclick="if(event.target===this) closeAdminQuickToolsModal_()">
+        <div class="user-settings-modal" style="width:min(820px,96vw);max-height:90vh;">
           <div class="user-settings-header">
             <div>
-              <h3>&#9889; Quick Admin Tools</h3>
-              <p>Upload Daily Excel, update BA / SUP / CAC Announcements, or check Employee 7-Day Report / Active Submit.</p>
+              <h3>&#9889; Quick Admin Tools &amp; Portal Settings</h3>
+              <p>Daily Excel, Announcements, Employee Lookup, MasterData Excel Upload &amp; Portal Settings.</p>
             </div>
             <button type="button" class="user-settings-close" onclick="closeAdminQuickToolsModal_()" aria-label="Close">&times;</button>
           </div>
-          <div id="adminQuickToolsModalBody" style="padding:16px 18px;overflow-y:auto;"></div>
+          <div class="qt-tabs-bar">
+            <button type="button" id="qtTabQuickBtn" class="qt-tab-btn active" onclick="switchQuickToolsTab_('quick', this)">&#9889; Quick Actions</button>
+            <button type="button" id="qtTabMasterBtn" class="qt-tab-btn hidden" onclick="switchQuickToolsTab_('master', this)">&#128228; MasterData Excel</button>
+            <button type="button" id="qtTabSettingsBtn" class="qt-tab-btn hidden" onclick="switchQuickToolsTab_('settings', this)">&#9881; Portal Settings &amp; Sheets</button>
+          </div>
+          <div style="padding:16px 18px;overflow-y:auto;">
+            <div id="qtPaneQuick" class="qt-pane">
+              <div id="adminQuickToolsModalBody"></div>
+            </div>
+            <div id="qtPaneMaster" class="qt-pane hidden">
+              <div class="qt-section">
+                <div style="font-size:14px;font-weight:800;color:var(--theme-accent,#10d3a1);margin-bottom:4px;">Upload / Replace MasterData (BA, SUP &amp; CAC)</div>
+                <div style="font-size:12px;opacity:.8;margin-bottom:12px;line-height:1.5;">
+                  Upload an Excel (<code>.xlsx</code> / <code>.xls</code> / <code>.csv</code>) with columns: <b>User Type (BA/SUP/CAC), User ID, Password, Campaign, Area, Territory, Sales Point, BA Category, BA Type, VAO Type</b>.<br>
+                  &bull; Old BA, SUP &amp; CAC rows will be replaced safely.<br>
+                  &bull; Existing <b>Admin</b> rows are preserved untouched.<br>
+                  &bull; Leave <b>Password</b> blank for existing users to keep their current password.
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                  <input type="file" id="masterUploadFileInput" accept=".xlsx,.xls,.csv" style="width:auto;margin:0;padding:6px;font-size:12.5px;">
+                  <button type="button" id="masterUploadBtn" class="qt-action-btn" onclick="uploadMasterDataExcel_()">&#128228; Upload &amp; Replace BA/SUP/CAC</button>
+                  <button type="button" id="masterDownloadBtn" class="qt-secondary-btn" onclick="downloadCurrentMasterDataExcel_()">&#11015; Download Current MasterData</button>
+                </div>
+                <div id="masterUploadStatus" style="font-size:12.5px;font-weight:700;min-height:18px;"></div>
+              </div>
+            </div>
+            <div id="qtPaneSettings" class="qt-pane hidden">
+              <div class="qt-section">
+                <div style="font-size:14px;font-weight:800;color:var(--theme-accent,#10d3a1);margin-bottom:10px;">Branding &amp; Form Configuration</div>
+                <div class="qt-settings-grid">
+                  <div class="qt-field"><label>Portal Title</label><input type="text" id="qsPortalTitle"></div>
+                  <div class="qt-field"><label>Brand Badge (blank to hide)</label><input type="text" id="qsBrandBadge"></div>
+                  <div class="qt-field"><label>Login Header</label><input type="text" id="qsLoginHeader"></div>
+                  <div class="qt-field"><label>Form Header</label><input type="text" id="qsFormHeader"></div>
+                  <div class="qt-field"><label>Admin Header</label><input type="text" id="qsAdminHeader"></div>
+                  <div class="qt-field"><label>Photo Count (1 to 6)</label><input type="number" id="qsPhotoCount" min="1" max="6"></div>
+                  <div class="qt-field full"><label>Photo Labels (comma-separated)</label><input type="text" id="qsPhotoLabels"></div>
+                  <div class="qt-field"><label>VAO Label</label><input type="text" id="qsVaoLabel"></div>
+                  <div class="qt-field"><label>VAO / Product Items (blank = use MasterData)</label><input type="text" id="qsVaoItems"></div>
+                </div>
+              </div>
+              <div class="qt-section">
+                <div style="font-size:14px;font-weight:800;color:var(--theme-accent,#10d3a1);margin-bottom:4px;">External &amp; Multi-Sheet Connections (Optional)</div>
+                <div style="font-size:11.5px;opacity:.76;margin-bottom:10px;">Paste only the Google Sheet ID (between <code>/d/</code> and <code>/edit</code>). Leave HR or Activity Sheet ID blank to use the main sheet.</div>
+                <div class="qt-settings-grid">
+                  <div class="qt-field"><label>External SUP/CAC Sheet ID</label><input type="text" id="qsExtSupSheetId" placeholder="Optional Form Responses Sheet ID"></div>
+                  <div class="qt-field"><label>External SUP/CAC Tab Name</label><input type="text" id="qsExtSupTabName" placeholder="Form Responses 1"></div>
+                  <div class="qt-field"><label>HR &amp; Reports Sheet ID (Employee Info + My Report)</label><input type="text" id="qsHrSheetId" placeholder="Blank = Main Sheet"></div>
+                  <div class="qt-field"><label>Activity Logs Sheet ID (Day Wise + SUP_CAC_Data)</label><input type="text" id="qsActivitySheetId" placeholder="Blank = Main Sheet"></div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px;">
+                  <div id="qsSaveStatus" style="font-size:12.5px;font-weight:700;"></div>
+                  <button type="button" id="qsSaveBtn" class="qt-action-btn" onclick="savePortalSettingsFromModal_()">&#128190; Save Portal Settings</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -5204,11 +5308,184 @@
 
     function openAdminQuickToolsModal_() {
       var modal = document.getElementById("adminQuickToolsModal");
-      if (modal) modal.classList.remove("hidden");
+      if (!modal) return;
+      var canManage = !!getAdminPermissions_().manageUsers;
+      var mBtn = document.getElementById("qtTabMasterBtn");
+      var sBtn = document.getElementById("qtTabSettingsBtn");
+      if (mBtn) mBtn.classList.toggle("hidden", !canManage);
+      if (sBtn) sBtn.classList.toggle("hidden", !canManage);
+      switchQuickToolsTab_("quick", document.getElementById("qtTabQuickBtn"));
+      if (canManage) populateQuickToolsSettingsForm_();
+      modal.classList.remove("hidden");
     }
     function closeAdminQuickToolsModal_() {
       var modal = document.getElementById("adminQuickToolsModal");
       if (modal) modal.classList.add("hidden");
+    }
+    function switchQuickToolsTab_(tab, btn) {
+      ["qtPaneQuick", "qtPaneMaster", "qtPaneSettings"].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+      var targetId = tab === "master" ? "qtPaneMaster" : (tab === "settings" ? "qtPaneSettings" : "qtPaneQuick");
+      var target = document.getElementById(targetId);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll("#adminQuickToolsModal .qt-tab-btn").forEach(function(b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+    }
+    function populateQuickToolsSettingsForm_() {
+      var cfg = (adminDataCache && adminDataCache.portalConfig) || {};
+      var setV = function(id, v) { var el = document.getElementById(id); if (el) el.value = v == null ? "" : String(v); };
+      setV("qsPortalTitle", cfg.portalTitle || "");
+      setV("qsBrandBadge", cfg.brandBadge || "");
+      setV("qsLoginHeader", cfg.loginHeader || "");
+      setV("qsFormHeader", cfg.formHeader || "");
+      setV("qsAdminHeader", cfg.adminHeader || "");
+      setV("qsPhotoCount", cfg.photoCount || 3);
+      setV("qsPhotoLabels", Array.isArray(cfg.photoLabels) ? cfg.photoLabels.join(", ") : (cfg.photoLabels || ""));
+      setV("qsVaoLabel", cfg.vaoLabel || "VAO Type");
+      setV("qsVaoItems", Array.isArray(cfg.vaoItems) ? cfg.vaoItems.join(", ") : (cfg.vaoItems || ""));
+      setV("qsExtSupSheetId", cfg.externalSupCacSheetId || "");
+      setV("qsExtSupTabName", cfg.externalSupCacTabName || "Form Responses 1");
+      setV("qsHrSheetId", cfg.hrSheetId || "");
+      setV("qsActivitySheetId", cfg.activitySheetId || "");
+      var st = document.getElementById("qsSaveStatus");
+      if (st) st.textContent = "";
+    }
+    function savePortalSettingsFromModal_() {
+      var adminID = sessionStorage.getItem("adminUserID") || "";
+      var adminToken = sessionStorage.getItem("adminSessionToken") || "";
+      var btn = document.getElementById("qsSaveBtn");
+      var st = document.getElementById("qsSaveStatus");
+      var getV = function(id) { return String((document.getElementById(id) || {}).value || "").trim(); };
+      var payload = {
+        portalTitle: getV("qsPortalTitle"),
+        brandBadge: getV("qsBrandBadge"),
+        loginHeader: getV("qsLoginHeader"),
+        formHeader: getV("qsFormHeader"),
+        adminHeader: getV("qsAdminHeader"),
+        photoCount: getV("qsPhotoCount") || "3",
+        photoLabels: getV("qsPhotoLabels"),
+        vaoLabel: getV("qsVaoLabel"),
+        vaoItems: getV("qsVaoItems"),
+        externalSupCacSheetId: getV("qsExtSupSheetId"),
+        externalSupCacTabName: getV("qsExtSupTabName"),
+        hrSheetId: getV("qsHrSheetId"),
+        activitySheetId: getV("qsActivitySheetId")
+      };
+      if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
+      if (st) { st.style.color = ""; st.textContent = "Saving settings to Google Sheet..."; }
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (btn) { btn.disabled = false; btn.innerHTML = "&#128190; Save Portal Settings"; }
+          if (res && res.success) {
+            if (adminDataCache && res.config) adminDataCache.portalConfig = res.config;
+            if (typeof applyPortalConfig_ === "function" && res.config) applyPortalConfig_(res.config);
+            if (st) { st.style.color = "#34d399"; st.textContent = "Settings saved successfully!"; }
+          } else {
+            if (st) { st.style.color = "#f87171"; st.textContent = (res && res.error) || "Failed to save settings."; }
+          }
+        })
+        .withFailureHandler(function(err) {
+          if (btn) { btn.disabled = false; btn.innerHTML = "&#128190; Save Portal Settings"; }
+          if (st) { st.style.color = "#f87171"; st.textContent = String((err && err.message) || err || "Error saving settings."); }
+        })
+        .savePortalSettings(adminID, adminToken, payload);
+    }
+    function downloadCurrentMasterDataExcel_() {
+      var adminID = sessionStorage.getItem("adminUserID") || "";
+      var adminToken = sessionStorage.getItem("adminSessionToken") || "";
+      var st = document.getElementById("masterUploadStatus");
+      if (st) { st.style.color = ""; st.textContent = "Preparing MasterData Excel..."; }
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (!res || !res.success) {
+            if (st) { st.style.color = "#f87171"; st.textContent = (res && res.error) || "Failed to export MasterData."; }
+            return;
+          }
+          var aoa = [res.headers || ["User Type","User ID","Password","Campaign","Area","Territory","Sales Point","BA Category","BA Type","VAO Type"]].concat(res.rows || []);
+          var ws = XLSX.utils.aoa_to_sheet(aoa);
+          var wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, "MasterData");
+          XLSX.writeFile(wb, "MasterData_BA_SUP_CAC_" + new Date().toISOString().slice(0, 10) + ".xlsx");
+          if (st) { st.style.color = "#34d399"; st.textContent = "Downloaded " + (res.rows || []).length + " BA/SUP/CAC rows."; }
+        })
+        .withFailureHandler(function(err) {
+          if (st) { st.style.color = "#f87171"; st.textContent = String((err && err.message) || err || "Export failed."); }
+        })
+        .getMasterDataExportRows(adminID, adminToken);
+    }
+    function uploadMasterDataExcel_() {
+      var inp = document.getElementById("masterUploadFileInput");
+      var st = document.getElementById("masterUploadStatus");
+      var btn = document.getElementById("masterUploadBtn");
+      var file = inp && inp.files && inp.files[0];
+      if (!file) { if (st) { st.style.color = "#f87171"; st.textContent = "Please select an Excel (.xlsx / .csv) file first."; } return; }
+      if (typeof XLSX === "undefined") { if (st) { st.style.color = "#f87171"; st.textContent = "Excel library not loaded yet. Refresh and try again."; } return; }
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          var wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
+          var ws = wb.Sheets[wb.SheetNames[0]];
+          var aoa = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+          if (!aoa || aoa.length < 2) {
+            if (st) { st.style.color = "#f87171"; st.textContent = "File is empty or has no data rows."; }
+            return;
+          }
+          var parsed = [];
+          var counts = { BA: 0, SUP: 0, CAC: 0 };
+          for (var i = 1; i < aoa.length; i++) {
+            var r = aoa[i] || [];
+            var role = String(r[0] || "").trim().toUpperCase();
+            var uid = String(r[1] || "").trim();
+            if (!uid || ["BA", "SUP", "CAC"].indexOf(role) < 0) continue;
+            parsed.push([
+              role, uid, String(r[2] || "").trim(), String(r[3] || "").trim(), String(r[4] || "").trim(),
+              String(r[5] || "").trim(), String(r[6] || "").trim(), String(r[7] || "").trim(),
+              String(r[8] || "").trim(), String(r[9] || "").trim()
+            ]);
+            counts[role]++;
+          }
+          if (!parsed.length) {
+            if (st) { st.style.color = "#f87171"; st.textContent = "No valid BA, SUP, or CAC rows found (Col A must be BA/SUP/CAC, Col B must be User ID)."; }
+            return;
+          }
+          var ok = confirm(
+            "Found " + parsed.length + " rows:\n"
+            + "• BA: " + counts.BA + "\n"
+            + "• SUP: " + counts.SUP + "\n"
+            + "• CAC: " + counts.CAC + "\n\n"
+            + "Replace all old BA, SUP & CAC rows in MasterData with this file?\n(Admin rows & blank existing passwords are kept safe.)"
+          );
+          if (!ok) return;
+          var adminID = sessionStorage.getItem("adminUserID") || "";
+          var adminToken = sessionStorage.getItem("adminSessionToken") || "";
+          if (btn) { btn.disabled = true; btn.textContent = "Uploading..."; }
+          if (st) { st.style.color = ""; st.textContent = "Replacing MasterData (" + parsed.length + " rows)..."; }
+          google.script.run
+            .withSuccessHandler(function(res) {
+              if (btn) { btn.disabled = false; btn.innerHTML = "&#128228; Upload &amp; Replace BA/SUP/CAC"; }
+              if (res && res.success) {
+                if (inp) inp.value = "";
+                if (st) {
+                  st.style.color = "#34d399";
+                  st.textContent = "Updated! Inserted " + res.totalInserted + " rows (BA " + res.counts.BA + ", SUP " + res.counts.SUP + ", CAC " + res.counts.CAC + "). Refreshing dashboard...";
+                }
+                setTimeout(function() { if (typeof loadAdminDashboardData === "function") loadAdminDashboardData(); }, 900);
+              } else {
+                if (st) { st.style.color = "#f87171"; st.textContent = (res && res.error) || "Upload failed."; }
+              }
+            })
+            .withFailureHandler(function(err) {
+              if (btn) { btn.disabled = false; btn.innerHTML = "&#128228; Upload &amp; Replace BA/SUP/CAC"; }
+              if (st) { st.style.color = "#f87171"; st.textContent = String((err && err.message) || err || "Server error."); }
+            })
+            .replaceMasterDataUpload(adminID, adminToken, parsed);
+        } catch (parseErr) {
+          if (st) { st.style.color = "#f87171"; st.textContent = "Could not read Excel file: " + parseErr.message; }
+        }
+      };
+      reader.readAsArrayBuffer(file);
     }
     function closeHrxModal_(id) {
       var el = document.getElementById(id);
