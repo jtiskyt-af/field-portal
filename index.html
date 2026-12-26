@@ -549,8 +549,9 @@
     }
     #adminSection .metric-card:nth-child(even),
     body[data-theme] #adminSection .metric-card:nth-child(even) {
-      border-left-color:#38bdf8 !important;
-      box-shadow:0 5px 16px rgba(0,0,0,.22), inset 4px 0 14px -7px #38bdf8 !important;
+      border-left-color:var(--remaining-main, #38bdf8) !important;
+      background-image:linear-gradient(160deg, color-mix(in srgb, var(--remaining-main, #38bdf8) 8%, rgba(6,14,18,.38)), rgba(6,14,18,.26) 75%) !important;
+      box-shadow:0 5px 16px rgba(0,0,0,.22), inset 4px 0 14px -7px var(--remaining-main, #38bdf8) !important;
     }
     body[data-theme="white"] #adminSection .metric-card {
       background-image:linear-gradient(160deg, #ffffff, #f8fafc) !important;
@@ -566,7 +567,7 @@
       font-size:13.5px !important; font-weight:800 !important;
     }
     #adminSection .metric-card:nth-child(even) > small {
-      background:rgba(56,189,248,.10) !important;
+      background:color-mix(in srgb, var(--remaining-main, #38bdf8) 11%, rgba(0,0,0,.16)) !important;
     }
     body[data-theme="white"] #adminSection .metric-card > small {
       background:#f8fafc !important; border-bottom-color:#e2e8f0 !important; color:#0f172a !important;
@@ -580,14 +581,14 @@
       width:16px; height:16px; flex:none; display:inline-grid; place-items:center;
       color:var(--theme-accent, #10d3a1); background:transparent; border:0;
     }
-    #adminSection .metric-card:nth-child(even) .mc-ico { color:#38bdf8; }
+    #adminSection .metric-card:nth-child(even) .mc-ico { color:var(--remaining-main, #38bdf8); }
     .mc-ico svg { width:15px; height:15px; display:block; }
     .mc-wm, .hr-kpi-wm {
       position:absolute; right:10px; bottom:6px; width:44px; height:44px;
       opacity:.11; color:var(--theme-accent, #10d3a1); pointer-events:none; z-index:0;
     }
     #adminSection .metric-card:nth-child(even) .mc-wm,
-    .hr-kpi-card.alt .hr-kpi-wm { color:#38bdf8; }
+    .hr-kpi-card.alt .hr-kpi-wm { color:var(--remaining-main, #38bdf8); }
     .hr-kpi-card.warn .hr-kpi-wm { color:#fbbf24; }
     .hr-kpi-card.danger .hr-kpi-wm { color:#f87171; }
     #adminSection .metric-card small,
@@ -2267,55 +2268,60 @@
     }
     /* Unified theme-matched translucent 2nd-color tables across all dashboard tabs & popups */
     body[data-theme] table {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 13%, transparent) !important;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 6%, transparent) !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--theme-text) !important;
-      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 36%, transparent) !important;
+      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 28%, transparent) !important;
     }
     body[data-theme] #adminSection table th,
     body[data-theme] table th {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 22%, var(--theme-panel)) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 14%, rgba(10, 14, 20, 0.55)) !important;
       color: var(--portal-heading-color, var(--theme-text)) !important;
-      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 42%, transparent) !important;
-      border-bottom: 2px solid var(--remaining-main, var(--theme-accent)) !important;
+      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 30%, transparent) !important;
+      border-bottom: 2px solid color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 72%, transparent) !important;
     }
     body[data-theme] table td {
       background: transparent !important;
       color: var(--theme-text) !important;
-      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 28%, transparent) !important;
+      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 20%, transparent) !important;
     }
     body[data-theme] table tbody tr:nth-child(even) {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 9%, transparent) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 5%, transparent) !important;
     }
     body[data-theme] table tbody tr:hover {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 20%, transparent) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 13%, transparent) !important;
     }
     body[data-theme] .hr-status-table tbody tr.selected-row {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 26%, transparent) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 18%, transparent) !important;
     }
     body[data-theme] .ab-table th {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 24%, var(--theme-panel)) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 16%, rgba(10, 14, 20, 0.62)) !important;
       color: var(--theme-text) !important;
-      border-bottom: 2px solid var(--remaining-main, var(--theme-accent)) !important;
+      border-bottom: 2px solid color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 75%, transparent) !important;
     }
     body[data-theme] .ab-table tfoot td {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 18%, var(--theme-panel)) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 12%, rgba(10, 14, 20, 0.45)) !important;
       color: var(--theme-text) !important;
     }
     body[data-theme] .table-wrap,
     body[data-theme] .hr-status-table-wrap,
     body[data-theme] .sup-summary-table-wrap {
-      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 38%, transparent) !important;
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 8%, transparent) !important;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 28%, transparent) !important;
+      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 4%, transparent) !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     body[data-theme="white"] table,
     body[data-theme="white"] .table-wrap,
     body[data-theme="white"] .hr-status-table-wrap,
     body[data-theme="white"] .sup-summary-table-wrap {
-      background: color-mix(in srgb, var(--remaining-main, #0f766e) 6%, rgba(255, 255, 255, 0.88)) !important;
+      background: color-mix(in srgb, var(--remaining-main, #0f766e) 5%, rgba(255, 255, 255, 0.78)) !important;
+    }
+    body[data-theme="white"] #adminSection table th,
+    body[data-theme="white"] table th {
+      background: color-mix(in srgb, var(--remaining-main, #0f766e) 12%, rgba(255, 255, 255, 0.90)) !important;
+      color: #0f172a !important;
     }
   </style>
 </head>
@@ -4160,13 +4166,14 @@
             } else if (hsl.l <= 0.25) {
               darkPx++; darkR += r; darkG += g; darkB += b;
             }
-            // Collect real chromatic colors present in the image (including small vivid details like eyes/logos)
+            // Collect real chromatic colors present in the image using CIRCULAR hue averaging (prevents Red 358° + 2° wrapping to Yellow!)
             if (hsl.s >= 0.16 && hsl.l >= 0.14 && hsl.l <= 0.88) {
               var bin = (Math.round(hsl.h / 12) * 12) % 360;
-              if (!hueBins[bin]) hueBins[bin] = { hSum: 0, sSum: 0, lSum: 0, w: 0, count: 0 };
-              // Boost crisp saturated accents so small vivid features (e.g. emerald eyes, logo marks) are detected too
+              if (!hueBins[bin]) hueBins[bin] = { cosSum: 0, sinSum: 0, sSum: 0, lSum: 0, w: 0, count: 0 };
               var weight = (0.35 + Math.pow(hsl.s, 1.4) * 2.6) * (1 - Math.abs(hsl.l - 0.50) * 0.7);
-              hueBins[bin].hSum += hsl.h * weight;
+              var rad = (hsl.h * Math.PI) / 180;
+              hueBins[bin].cosSum += Math.cos(rad) * weight;
+              hueBins[bin].sinSum += Math.sin(rad) * weight;
               hueBins[bin].sSum += hsl.s * weight;
               hueBins[bin].lSum += hsl.l * weight;
               hueBins[bin].w += weight;
@@ -4180,8 +4187,9 @@
 
           var ranked = Object.keys(hueBins).map(function(k) {
             var bk = hueBins[k];
+            var avgHue = (Math.round((Math.atan2(bk.sinSum, bk.cosSum) * 180) / Math.PI) + 360) % 360;
             return {
-              h: Math.round(bk.hSum / bk.w),
+              h: avgHue,
               s: Math.round((bk.sSum / bk.w) * 100),
               l: Math.round((bk.lSum / bk.w) * 100),
               w: bk.w,
@@ -4190,38 +4198,30 @@
           }).sort(function(a, b) { return b.w - a.w; });
 
           var c1 = ranked[0] || { h: 215, s: 24, l: 55 };
-          // Pick a genuinely distinct 2nd REAL color actually found in the image (never invent fake Cyan!)
+          // Pick a genuinely distinct 2nd REAL color actually found in the image
           var c2 = ranked.find(function(x) {
             var diff = Math.abs(x.h - c1.h);
-            return Math.min(diff, 360 - diff) >= 38 && x.count >= 4;
+            return Math.min(diff, 360 - diff) >= 28 && x.count >= 3;
           }) || null;
 
-          // Keep real natural saturation (clamped so pastel champagne never turns neon traffic-cone orange!)
-          var sat1 = Math.max(32, Math.min(72, c1.s));
-          var acc1Dark = hslToHex(c1.h, sat1, Math.max(58, Math.min(74, c1.l + 6)));
-          var acc1Light = hslToHex(c1.h, Math.min(78, sat1 + 8), 36);
+          // Keep real natural saturation
+          var sat1 = Math.max(36, Math.min(78, c1.s));
+          var acc1Dark = hslToHex(c1.h, sat1, Math.max(56, Math.min(72, c1.l + 6)));
+          var acc1Light = hslToHex(c1.h, Math.min(80, sat1 + 6), 36);
           var btn1Dark = hslToHex(c1.h, sat1, 42);
 
-          // Image's own neutral dark base (clamped to <=12% saturation so it NEVER turns muddy brown!)
-          var darkHsl = darkPx > 10 ? rgbToHsl(darkR / darkPx, darkG / darkPx, darkB / darkPx) : { h: c1.h, s: 0.08, l: 0.08 };
-          var baseDarkBg = hslToHex(darkHsl.h, Math.min(12, Math.round(darkHsl.s * 100)), 7);
-          var baseDarkPanel = hslToHex(darkHsl.h, Math.min(14, Math.round(darkHsl.s * 100)), 11);
-
-          // Image's own subtle light background tint (e.g. warm ivory or crisp cool white)
-          var lightHsl = lightPx > 10 ? rgbToHsl(lightR / lightPx, lightG / lightPx, lightB / lightPx) : { h: c1.h, s: 0.06, l: 0.97 };
-          var baseLightBg = hslToHex(lightHsl.h, Math.min(18, Math.round(lightHsl.s * 100)), 96);
-
-          // 2nd real color from the image (or clean silver/slate harmony if image is single-hue)
+          // 2nd real color from the image (or harmonious warm/cool silver-tint if single-hue)
           var hasC2 = !!c2;
-          var sat2 = hasC2 ? Math.max(42, Math.min(76, c2.s)) : 16;
-          var h2 = hasC2 ? c2.h : c1.h;
-          var acc2Dark = hasC2 ? hslToHex(h2, sat2, 56) : hslToHex(c1.h, 18, 72);
-          var acc2Light = hasC2 ? hslToHex(h2, sat2, 34) : "#1e293b";
-          var btn2Dark = hasC2 ? hslToHex(h2, sat2, 38) : hslToHex(c1.h, 20, 44);
+          var h2 = hasC2 ? c2.h : ((c1.h + 32) % 360);
+          var sat2 = hasC2 ? Math.max(40, Math.min(76, c2.s)) : 28;
+          var acc2Dark = hasC2 ? hslToHex(h2, sat2, 60) : hslToHex(h2, 24, 70);
+          var acc2Light = hasC2 ? hslToHex(h2, sat2, 36) : "#1e293b";
+          var btn2Dark = hasC2 ? hslToHex(h2, sat2, 40) : hslToHex(h2, 26, 44);
 
+          // 1st Theme: Image's 1st / Main Color
           var theme1 = isLightImage ? {
-            name: "1. Tinted Daylight",
-            desc: "Soft image-tinted light canvas + rich brand accent",
+            name: "1. Main Color Daylight",
+            desc: "Image's 1st main color · soft tinted light canvas",
             isLight: true,
             bg: hslToHex(c1.h, Math.min(34, sat1), 94),
             panel: "#ffffff",
@@ -4237,8 +4237,8 @@
             previewBg: hslToHex(c1.h, Math.min(34, sat1), 93),
             previewPanel: "#ffffff"
           } : {
-            name: "1. Deep Brand Glass",
-            desc: "Rich brand-infused dark glass + primary accent",
+            name: "1. Main Color Glass",
+            desc: "Image's 1st main color · rich brand-infused dark glass",
             isLight: false,
             bg: "radial-gradient(circle at 18% 10%, " + hslToHex(c1.h, Math.min(48, sat1), 18) + ", " + hslToHex(c1.h, Math.min(36, sat1), 9) + " 68%)",
             panel: hslToHex(c1.h, Math.min(30, sat1), 13),
@@ -4255,39 +4255,41 @@
             previewPanel: hslToHex(c1.h, Math.min(32, sat1), 16)
           };
 
+          // 2nd Theme: Image's 2nd Real Color
           var theme2 = {
-            name: "2. Dark Contrast Edition",
-            desc: "Jet-charcoal base + image's true primary tone",
+            name: hasC2 ? "2. Secondary Color Edition" : "2. Harmonized Tone Edition",
+            desc: hasC2 ? "Image's 2nd real color · deep executive surface" : "Soft secondary harmony · deep executive surface",
             isLight: false,
-            bg: "linear-gradient(160deg, #111318 0%, #090b0f 100%)",
-            panel: "rgba(19, 22, 28, 0.94)",
-            tile: "linear-gradient(145deg, rgba(255,255,255,0.05), rgba(12,14,19,0.92))",
-            accent: acc1Dark,
-            border: acc1Dark + "4a",
-            text: "#f3f4f6",
-            button: "linear-gradient(135deg, " + btn1Dark + ", " + acc1Dark + ")",
-            optionBg: "#13161c",
-            chartMain: acc1Dark,
-            chartAlt: acc2Dark,
-            chartWarn: acc1Dark,
-            previewBg: "#0b0d11",
-            previewPanel: "#161920"
-          };
-
-          var theme3 = {
-            name: hasC2 ? "3. Secondary Accent Edition" : "3. Monochrome Slate Pro",
-            desc: hasC2 ? "Clean slate + image's 2nd real accent color" : "Refined monochrome slate + soft accent",
-            isLight: false,
-            bg: "radial-gradient(circle at 80% 10%, " + hslToHex(h2, Math.min(26, sat2), 14) + ", #0d1117 68%)",
-            panel: "rgba(20, 25, 33, 0.93)",
-            tile: "linear-gradient(145deg, rgba(255,255,255,0.05), rgba(14,18,24,0.9))",
+            bg: "radial-gradient(circle at 22% 12%, " + hslToHex(h2, Math.min(40, sat2), 16) + ", " + hslToHex(h2, Math.min(28, sat2), 8) + " 68%)",
+            panel: hslToHex(h2, Math.min(24, sat2), 12),
+            tile: "linear-gradient(145deg, " + hslToHex(h2, Math.min(28, sat2), 16) + ", " + hslToHex(h2, Math.min(22, sat2), 10) + ")",
             accent: acc2Dark,
-            border: acc2Dark + "4d",
-            text: "#eef2f6",
+            border: acc2Dark + "54",
+            text: "#f3f4f6",
             button: "linear-gradient(135deg, " + btn2Dark + ", " + acc2Dark + ")",
-            optionBg: "#141921",
+            optionBg: hslToHex(h2, Math.min(24, sat2), 12),
             chartMain: acc2Dark,
             chartAlt: acc1Dark,
+            chartWarn: acc1Dark,
+            previewBg: hslToHex(h2, Math.min(32, sat2), 10),
+            previewPanel: hslToHex(h2, Math.min(26, sat2), 15)
+          };
+
+          // 3rd Theme: Clean Charcoal Slate + Main Accent Contrast (keeps current 3rd style)
+          var theme3 = {
+            name: "3. Clean Slate Contrast",
+            desc: "Clean charcoal slate + crisp primary & secondary accents",
+            isLight: false,
+            bg: "radial-gradient(circle at 80% 10%, " + hslToHex(c1.h, Math.min(22, sat1), 13) + ", #0d1117 68%)",
+            panel: "rgba(20, 25, 33, 0.93)",
+            tile: "linear-gradient(145deg, rgba(255,255,255,0.05), rgba(14,18,24,0.9))",
+            accent: acc1Dark,
+            border: acc1Dark + "4d",
+            text: "#eef2f6",
+            button: "linear-gradient(135deg, " + btn1Dark + ", " + acc1Dark + ")",
+            optionBg: "#141921",
+            chartMain: acc1Dark,
+            chartAlt: acc2Dark,
             chartWarn: acc1Dark,
             previewBg: "#0d1117",
             previewPanel: "#161d27"
