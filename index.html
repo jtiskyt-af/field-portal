@@ -3764,13 +3764,34 @@
       document.body.style.setProperty("--theme-button", palette.button);
       document.body.style.setProperty("--appearance-option-bg", palette.optionBg || "#151c22");
       document.body.style.setProperty("--appearance-option-text", palette.text || "#eef4f7");
+      function shiftHexShade_(hex, delta) {
+        var m = String(hex || "").trim().match(/^#?([0-9a-f]{6})$/i);
+        if (!m) return hex;
+        var n = parseInt(m[1], 16);
+        var r = Math.max(0, Math.min(255, ((n >> 16) & 255) + delta));
+        var g = Math.max(0, Math.min(255, ((n >> 8) & 255) + delta));
+        var b = Math.max(0, Math.min(255, (n & 255) + delta));
+        return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+      }
       if (palette.chartMain) {
+        var mainDark = shiftHexShade_(palette.chartMain, -36);
+        var mainLight = shiftHexShade_(palette.chartMain, 48);
         document.body.style.setProperty("--submitted-main", palette.chartMain);
+        document.body.style.setProperty("--submitted-dark", mainDark);
+        document.body.style.setProperty("--submitted-light", mainLight);
         document.body.style.setProperty("--sup-chart-main", palette.chartMain);
+        document.body.style.setProperty("--sup-chart-dark", mainDark);
+        document.body.style.setProperty("--sup-chart-light", mainLight);
       }
       if (palette.chartAlt) {
+        var altDark = shiftHexShade_(palette.chartAlt, -36);
+        var altLight = shiftHexShade_(palette.chartAlt, 48);
         document.body.style.setProperty("--remaining-main", palette.chartAlt);
+        document.body.style.setProperty("--remaining-dark", altDark);
+        document.body.style.setProperty("--remaining-light", altLight);
         document.body.style.setProperty("--cac-chart-main", palette.chartAlt);
+        document.body.style.setProperty("--cac-chart-dark", altDark);
+        document.body.style.setProperty("--cac-chart-light", altLight);
       }
       if (palette.chartWarn) {
         document.body.style.setProperty("--attrition-color", palette.chartWarn);
@@ -8937,6 +8958,13 @@
           remainingDark: remainingDark
         }
       };
+      function barLabelContrast_(hex) {
+        var m = String(hex || "").trim().match(/^#?([0-9a-f]{6})$/i);
+        if (!m) return "#07111f";
+        var n = parseInt(m[1], 16);
+        var lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+        return lum < 0.52 ? "#ffffff" : "#07111f";
+      }
       ctx.font = "12px Arial, sans-serif";
       ctx.textAlign = "center";
       ctx.fillStyle = chartTextColor;
@@ -8954,7 +8982,7 @@
           ctx.fillStyle = submittedGrad; ctx.fillRect(x, ySubmitted, barWidth, submittedH);
           ctx.fillStyle = colors.submittedDark;
           ctx.beginPath(); ctx.moveTo(x + barWidth, ySubmitted); ctx.lineTo(x + barWidth + depth, ySubmitted - 9); ctx.lineTo(x + barWidth + depth, base - 9); ctx.lineTo(x + barWidth, base); ctx.closePath(); ctx.fill();
-          if (submittedH >= 20) { ctx.fillStyle = "#07111f"; ctx.font = "bold 15px Arial"; ctx.fillText(item.submitted, centerX, ySubmitted + submittedH / 2 + 5); }
+          if (submittedH >= 20) { ctx.fillStyle = barLabelContrast_(colors.submitted); ctx.font = "bold 15px Arial"; ctx.fillText(item.submitted, centerX, ySubmitted + submittedH / 2 + 5); }
         }
         if (remainingH > 0) {
           var remainingGrad = ctx.createLinearGradient(x, 0, x + barWidth, 0);
@@ -8962,7 +8990,7 @@
           ctx.fillStyle = remainingGrad; ctx.fillRect(x, yRemaining, barWidth, remainingH);
           ctx.fillStyle = colors.remainingDark;
           ctx.beginPath(); ctx.moveTo(x + barWidth, yRemaining); ctx.lineTo(x + barWidth + depth, yRemaining - 9); ctx.lineTo(x + barWidth + depth, ySubmitted - 9); ctx.lineTo(x + barWidth, ySubmitted); ctx.closePath(); ctx.fill();
-          if (remainingH >= 20) { ctx.fillStyle = "#07111f"; ctx.font = "bold 15px Arial"; ctx.fillText(item.remaining, centerX, yRemaining + remainingH / 2 + 5); }
+          if (remainingH >= 20) { ctx.fillStyle = barLabelContrast_(colors.remaining); ctx.font = "bold 15px Arial"; ctx.fillText(item.remaining, centerX, yRemaining + remainingH / 2 + 5); }
         }
         var totalHeight = submittedH + remainingH;
         if (totalHeight > 0) {
