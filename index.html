@@ -499,7 +499,8 @@
     .kpi-card, .chart-box { box-shadow:0 5px 0 rgba(4,24,53,.4),0 8px 14px rgba(0,0,0,.3),inset 0 1px 1px rgba(255,255,255,.08); }
     body[data-theme] h2, body[data-theme] h3, body[data-theme] label, body[data-theme] .chart-title, body[data-theme] .developer-badge, body[data-theme] a { color:var(--theme-accent) !important; }
     body[data-theme] button { background:var(--theme-button) !important; color:#fff !important; box-shadow:0 4px 14px rgba(0,0,0,.35); }
-    body[data-theme] input, body[data-theme] select, body[data-theme] textarea { background:#101d2b; border-color:var(--theme-border); }
+    body[data-theme] input, body[data-theme] select, body[data-theme] textarea { background:var(--theme-tile,var(--theme-panel)); color:var(--theme-text); border-color:var(--theme-border); }
+    body[data-theme] input:focus, body[data-theme] select:focus, body[data-theme] textarea:focus { border-color:var(--theme-accent); outline:none; }
     body[data-theme] table th { background:var(--theme-button); color:#fff; }
     /* Shared theme-aware color and subtle glass finish for dashboard panels and cards. */
     body[data-theme] .metric-card { background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.025) 46%,transparent 72%),var(--theme-tile) !important; }
@@ -2240,6 +2241,44 @@
       overflow-y: auto;
       margin: 0 !important;
       z-index: 50;
+    }
+    /* Unified theme-matched tables across all dashboard tabs & popups */
+    body[data-theme] table {
+      background: var(--theme-panel) !important;
+      color: var(--theme-text) !important;
+      border-color: var(--theme-border) !important;
+    }
+    body[data-theme] table th {
+      border-color: color-mix(in srgb, var(--theme-border) 80%, transparent) !important;
+    }
+    body[data-theme] table td {
+      background: transparent !important;
+      color: var(--theme-text) !important;
+      border-color: color-mix(in srgb, var(--theme-border) 62%, transparent) !important;
+    }
+    body[data-theme] table tbody tr:nth-child(even) {
+      background: color-mix(in srgb, var(--theme-accent) 5%, transparent) !important;
+    }
+    body[data-theme] table tbody tr:hover {
+      background: color-mix(in srgb, var(--theme-accent) 13%, transparent) !important;
+    }
+    body[data-theme] .hr-status-table tbody tr.selected-row {
+      background: color-mix(in srgb, var(--theme-accent) 18%, transparent) !important;
+    }
+    body[data-theme] .ab-table th {
+      background: var(--theme-tile, var(--theme-panel)) !important;
+      color: var(--theme-accent, var(--theme-text)) !important;
+      border-bottom: 2px solid var(--theme-accent) !important;
+    }
+    body[data-theme] .ab-table tfoot td {
+      background: color-mix(in srgb, var(--theme-accent) 12%, var(--theme-panel)) !important;
+      color: var(--theme-text) !important;
+    }
+    body[data-theme] .table-wrap,
+    body[data-theme] .hr-status-table-wrap,
+    body[data-theme] .sup-summary-table-wrap {
+      border-color: var(--theme-border) !important;
+      background: var(--theme-panel) !important;
     }
   </style>
 </head>
@@ -9081,7 +9120,7 @@
           "<td>" + escapeHtml_(item.territory) + "</td>" +
           "<td><b>" + escapeHtml_(item.salesPoint) + "</b></td>" +
           "<td><b>" + escapeHtml_(item.baCode) + "</b></td>" +
-          '<td style="color: #e5c158; font-weight: bold; text-align: center;">' + escapeHtml_(item.picSubmitted) + "</td>" +
+          '<td style="color: var(--theme-accent, #e5c158); font-weight: bold; text-align: center;">' + escapeHtml_(item.picSubmitted) + "</td>" +
           vaoCells;
         tbody.appendChild(tr);
       });
