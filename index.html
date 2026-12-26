@@ -1415,6 +1415,24 @@
       border-color: var(--theme-border, rgba(255,255,255,.2)) !important;
       color: var(--theme-text, #eef4f7) !important;
     }
+    body[data-theme="white"] .active-role-card {
+      background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important;
+    }
+    body[data-theme="white"] .active-role-head {
+      background: color-mix(in srgb, var(--theme-accent, #0f766e) 12%, #f8fafc) !important;
+      color: var(--theme-accent, #0f766e) !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+    }
+    body[data-theme="white"] .active-role-head b { color: #0f172a !important; }
+    body[data-theme="white"] .active-role-inline {
+      background: #f8fafc !important; border-color: #e2e8f0 !important; color: #1e293b !important;
+    }
+    body[data-theme="white"] .active-role-attrition {
+      background: color-mix(in srgb, var(--theme-accent, #0f766e) 9%, #ffffff) !important;
+      border-color: color-mix(in srgb, var(--theme-accent, #0f766e) 42%, #cbd5e1) !important;
+      color: #0f172a !important;
+    }
+    body[data-theme="white"] .active-role-attrition .attrition-rate { color: #475569 !important; }
     #adminSection #appearanceTools { display: none !important; }
 
     /* HRX-style Employee Status Directory & Profile View */
@@ -3711,7 +3729,12 @@
     var tsGeneratedSuggestions_ = [];
 
     function clearCustomThemeVars_() {
-      ["--custom-bg","--theme-accent","--theme-border","--theme-panel","--theme-tile","--theme-text","--theme-button","--theme-muted"].forEach(function(v) {
+      [
+        "--custom-bg","--theme-accent","--theme-border","--theme-panel","--theme-tile","--theme-text",
+        "--theme-button","--theme-muted","--submitted-main","--submitted-dark","--submitted-light",
+        "--remaining-main","--remaining-dark","--remaining-light","--sup-chart-main","--sup-chart-dark",
+        "--sup-chart-light","--cac-chart-main","--cac-chart-dark","--cac-chart-light","--attrition-color"
+      ].forEach(function(v) {
         document.body.style.removeProperty(v);
       });
     }
@@ -3728,6 +3751,17 @@
       document.body.style.setProperty("--theme-button", palette.button);
       document.body.style.setProperty("--appearance-option-bg", palette.optionBg || "#151c22");
       document.body.style.setProperty("--appearance-option-text", palette.text || "#eef4f7");
+      if (palette.chartMain) {
+        document.body.style.setProperty("--submitted-main", palette.chartMain);
+        document.body.style.setProperty("--sup-chart-main", palette.chartMain);
+      }
+      if (palette.chartAlt) {
+        document.body.style.setProperty("--remaining-main", palette.chartAlt);
+        document.body.style.setProperty("--cac-chart-main", palette.chartAlt);
+      }
+      if (palette.chartWarn) {
+        document.body.style.setProperty("--attrition-color", palette.chartWarn);
+      }
     }
 
     function applyPortalTheme(theme, customPalette) {
@@ -4019,32 +4053,32 @@
           }).sort(function(a, b) { return b.w - a.w; });
 
           var h1 = ranked.length ? ranked[0].h : 168;
-          var h2Obj = ranked.find(function(x) {
-            var diff = Math.abs(x.h - h1);
-            return Math.min(diff, 360 - diff) >= 35;
-          });
-          var h2 = h2Obj ? h2Obj.h : ((h1 + 38) % 360);
+          // Ensure Option 2 has a genuinely distinct luxury contrast hue (warm gold if cool brand, electric cyan if warm brand)
+          var isCoolBrand = h1 >= 150 && h1 <= 275;
+          var h2 = isCoolBrand ? 42 : 196;
 
-          // 1) Obsidian Accent Glass (neutral slate-black + vivid glowing brand hue — zero muddy brown!)
-          var acc1 = hslToHex(h1, 84, 60);
-          var glow1 = hslToHex(h1, 42, 13);
-          var btn1Dark = hslToHex(h1, 76, 38);
+          // 1) Executive Obsidian (Neutral deep slate + primary brand hue)
+          var acc1 = hslToHex(h1, 82, 58);
+          var glow1 = hslToHex(h1, 38, 12);
+          var btn1Dark = hslToHex(h1, 74, 38);
+          var alt1 = hslToHex((h1 + 150) % 360, 72, 62);
 
-          // 2) Executive Split-Tone (deep midnight tinted slate + harmonious secondary hue)
-          var acc2 = hslToHex(h2, 82, 62);
-          var bg2Base = hslToHex(h2, 28, 7);
-          var bg2Glow = hslToHex(h1, 36, 14);
-          var panel2 = hslToHex(h2, 24, 11);
+          // 2) Midnight Luxury (Deep brand-infused dark + warm gold / cyan executive contrast)
+          var acc2 = hslToHex(h2, 86, 60);
+          var bg2Base = hslToHex(h1, 32, 7);
+          var bg2Glow = hslToHex(h2, 42, 14);
+          var panel2 = hslToHex(h1, 26, 11);
           var btn2Dark = hslToHex(h2, 74, 40);
 
-          // 3) Crisp Daylight Pro (clean white/slate + rich readable brand accent — never black!)
-          var acc3 = hslToHex(h1, 74, 37);
-          var acc3Light = hslToHex(h1, 78, 48);
+          // 3) Corporate Light Pro (Pure daylight white + refined deep brand accent, zero dark clashes)
+          var acc3 = hslToHex(h1, 72, 36);
+          var acc3Light = hslToHex(h1, 76, 46);
+          var alt3 = hslToHex(h2, 70, 42);
 
           tsGeneratedSuggestions_ = [
             {
-              name: "1. Obsidian Accent Glass",
-              desc: "Clean dark obsidian + vivid brand glow",
+              name: "1. Executive Obsidian",
+              desc: "Charcoal dark glass + primary brand accent",
               isLight: false,
               bg: "radial-gradient(circle at 14% 8%, " + glow1 + ", #080c12 62%)",
               panel: "rgba(13, 19, 27, 0.92)",
@@ -4054,27 +4088,33 @@
               text: "#f1f5f9",
               button: "linear-gradient(135deg, " + btn1Dark + ", " + acc1 + ")",
               optionBg: "#0f1620",
+              chartMain: acc1,
+              chartAlt: alt1,
+              chartWarn: "#fbbf24",
               previewBg: "#080c12",
               previewPanel: "#101822"
             },
             {
-              name: "2. Executive Split-Tone",
-              desc: "Deep midnight slate + complementary highlight",
+              name: "2. Midnight Luxury",
+              desc: "Deep brand navy + " + (isCoolBrand ? "executive gold" : "electric cyan") + " highlight",
               isLight: false,
               bg: "radial-gradient(circle at 82% 8%, " + bg2Glow + ", " + bg2Base + " 66%)",
-              panel: "rgba(15, 21, 30, 0.91)",
+              panel: "rgba(14, 20, 30, 0.92)",
               tile: "linear-gradient(145deg, " + panel2 + ", rgba(9,13,19,0.88))",
               accent: acc2,
               border: acc2 + "4d",
-              text: "#f1f5f9",
+              text: "#f8fafc",
               button: "linear-gradient(135deg, " + btn2Dark + ", " + acc2 + ")",
               optionBg: panel2,
+              chartMain: acc2,
+              chartAlt: acc1,
+              chartWarn: acc2,
               previewBg: bg2Base,
               previewPanel: panel2
             },
             {
-              name: "3. Crisp Daylight Pro",
-              desc: "Clean daylight white + rich brand accent",
+              name: "3. Corporate Light Pro",
+              desc: "Crisp daylight white + clean brand identity",
               isLight: true,
               bg: "#f4f7fb",
               panel: "#ffffff",
@@ -4084,6 +4124,9 @@
               text: "#0f172a",
               button: "linear-gradient(135deg, " + acc3 + ", " + acc3Light + ")",
               optionBg: "#ffffff",
+              chartMain: acc3,
+              chartAlt: alt3,
+              chartWarn: "#d97706",
               previewBg: "#eef2f6",
               previewPanel: "#ffffff"
             }
