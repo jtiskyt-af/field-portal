@@ -1967,6 +1967,48 @@
     }
 
     /* Center Login Portal vertically & horizontally in the middle of the screen */
+    /* Option 2: Executive 3-Chart Yearly HR Attrition Grid + Hide/Show Toggle */
+    .attrition-head-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 6px;
+    }
+    body[data-theme] #adminSection button.attrition-toggle-btn,
+    #adminSection button.attrition-toggle-btn {
+      width: auto !important; margin: 0 !important; padding: 5px 12px !important;
+      border-radius: 8px !important; font-size: 12px !important; font-weight: 700 !important;
+      background: rgba(255,255,255,.06) !important; background-image: none !important; box-shadow: none !important;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.2)) !important;
+      color: var(--theme-text, #e8f3f1) !important; cursor: pointer;
+    }
+    body[data-theme="white"] #adminSection button.attrition-toggle-btn {
+      background: #f8fafc !important; color: #0f172a !important; border-color: #cbd5e1 !important;
+    }
+    #attritionChartsGridWrap.hidden { display: none !important; }
+    .attrition-subcard {
+      padding: 10px 12px; border-radius: 10px;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 4%, rgba(6,14,18,.26));
+      border: 1px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 22%, rgba(255,255,255,.1));
+    }
+    body[data-theme="white"] .attrition-subcard { background: #f8fafc; border-color: #cbd5e1; }
+    .attrition-subcard-title { font-size: 13px; font-weight: 800; color: var(--theme-text, #f1f5f9); margin-bottom: 2px; }
+    body[data-theme="white"] .attrition-subcard-title { color: #0f172a; }
+    .attrition-subcard-sub { font-size: 11px; opacity: .74; margin-bottom: 6px; }
+    .attrition-grid-2 {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+    }
+    @media (max-width: 960px) { .attrition-grid-2 { grid-template-columns: 1fr; } }
+    #activeAttritionComboChart { display: block; width: 100%; height: 182px; }
+    #activeJoinVsResignChart, #activeManualVsAutoChart { display: block; width: 100%; height: 170px; }
+    .attrition-mini-legend {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+      margin-top: 5px; font-size: 11.5px; font-weight: 700; opacity: .86;
+    }
+    .attrition-tooltip {
+      position: fixed; pointer-events: none; z-index: 9999; display: none;
+      padding: 9px 12px; border-radius: 9px; font-size: 12px; line-height: 1.5;
+      background: rgba(8, 18, 22, 0.96); color: #f1f5f9;
+      border: 1px solid var(--theme-accent, #14e3a9); box-shadow: 0 10px 28px rgba(0,0,0,.45);
+    }
     #loginSection:not(.hidden) {
       position: fixed;
       top: 50%;
@@ -2500,14 +2542,46 @@
         <div class="metric-card"><small>Total Active Metro</small><h3 id="activeEmployeeMetroCount">0</h3></div>
       </div>
       <div class="chart-box" id="activeAttritionChartBox">
-        <div class="chart-title">📊 Yearly Activity Attrition — All Employees</div>
-        <div id="activeAttritionPeriodLabel" style="font-size:12px;color:#aaa;margin-bottom:4px;">Previous period compared with selected period (15th–14th)</div>
-        <canvas id="activeAttritionComboChart" aria-label="Selected and previous period employee attrition count by Unique ID and attrition percentage"></canvas>
-        <div id="activeAttritionLegend">
-          <span class="attrition-legend-item"><i class="attrition-legend-swatch" id="attritionBarSwatch"></i>Attrition (Unique IDs)</span>
-          <span class="attrition-legend-item"><i class="attrition-legend-line"></i>Attrition %</span>
+        <div class="attrition-head-row">
+          <div>
+            <div class="chart-title" style="margin:0;padding:0;border:0;" id="activeAttritionChartTitle">📊 Yearly HR Attrition &amp; Workforce Analytics — All Employees</div>
+            <div id="activeAttritionPeriodLabel" style="font-size:12px;opacity:.78;margin-top:2px;">Connected to Employee Status (Resign Date, 5-Day Auto-Resign &amp; New Joiners)</div>
+          </div>
+          <button type="button" id="attritionToggleBtn" class="attrition-toggle-btn" onclick="toggleAttritionCharts_()">&#9650; Hide Charts</button>
+        </div>
+        <div id="attritionChartsGridWrap">
+          <div class="attrition-subcard">
+            <div class="attrition-subcard-title">1. Yearly HR Attrition Trend</div>
+            <div class="attrition-subcard-sub">Total Resigned (Bar) &amp; Real HR Attrition % = Resigned &divide; Active Base (Line) &middot; Hover any period for details</div>
+            <canvas id="activeAttritionComboChart" aria-label="Yearly HR Attrition count and percentage"></canvas>
+            <div id="activeAttritionLegend" class="attrition-mini-legend">
+              <span class="attrition-legend-item"><i class="attrition-legend-swatch" id="attritionBarSwatch" style="background:#f87171;"></i>Total Resigned</span>
+              <span class="attrition-legend-item"><i class="attrition-legend-line" style="background:#fbbf24;"></i>Attrition %</span>
+            </div>
+          </div>
+          <div class="attrition-grid-2">
+            <div class="attrition-subcard">
+              <div class="attrition-subcard-title">2. New Joiners / Rejoined vs Resigned</div>
+              <div class="attrition-subcard-sub">Period hiring vs leaving balance (Net Growth)</div>
+              <canvas id="activeJoinVsResignChart" aria-label="New Joiners and Rejoined vs Resigned"></canvas>
+              <div class="attrition-mini-legend">
+                <span class="attrition-legend-item"><i class="attrition-legend-swatch" style="background:#14e3a9;"></i>New Join / Rejoin</span>
+                <span class="attrition-legend-item"><i class="attrition-legend-swatch" style="background:#f87171;"></i>Resigned / Left</span>
+              </div>
+            </div>
+            <div class="attrition-subcard">
+              <div class="attrition-subcard-title">3. Manual Resigned vs Auto-Resigned (5+ Days)</div>
+              <div class="attrition-subcard-sub">Official resignation vs 5-day inactivity auto-resign</div>
+              <canvas id="activeManualVsAutoChart" aria-label="Manual Resigned vs Auto-Resigned 5+ Days"></canvas>
+              <div class="attrition-mini-legend">
+                <span class="attrition-legend-item"><i class="attrition-legend-swatch" style="background:#f87171;"></i>Manual Resigned</span>
+                <span class="attrition-legend-item"><i class="attrition-legend-swatch" style="background:#fbbf24;"></i>Auto-Resigned (5+ Days)</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+      <div id="attritionHoverTooltip" class="attrition-tooltip"></div>
       <div style="margin:10px 0;">
         <input type="text" id="activeEmployeeSearch" onkeyup="filterAdminTableData()" placeholder="Search employee data..." style="max-width:400px;">
       </div>
@@ -6959,6 +7033,47 @@
       });
     }
 
+    function toggleAttritionCharts_() {
+      var wrap = document.getElementById("attritionChartsGridWrap");
+      var btn = document.getElementById("attritionToggleBtn");
+      if (!wrap || !btn) return;
+      var willHide = !wrap.classList.contains("hidden");
+      wrap.classList.toggle("hidden", willHide);
+      btn.innerHTML = willHide ? "&#9660; Show Charts" : "&#9650; Hide Charts";
+      if (!willHide && lastHrAttritionSeries_.length) {
+        setTimeout(function() { renderAllHrAttritionCharts_(lastHrAttritionSeries_); }, 30);
+      }
+    }
+
+    function computeHrPeriodAttrition_(profiles, startIso, endIso, roleFilter) {
+      var base = 0, manual = 0, auto = 0, joined = 0;
+      (profiles || []).forEach(function(p) {
+        var role = String(p.designation || "").trim().toUpperCase();
+        if (["BA", "SUP", "CAC"].indexOf(role) < 0) return;
+        if (roleFilter && role !== roleFilter) return;
+        var joinDate = String(p.joiningDate || "").trim();
+        var rejoinDate = String(p.rejoinDate || "").trim();
+        var resignDate = String(p.resignDate || "").trim();
+        var isInactive = String(p.status || "").toLowerCase() === "inactive";
+        var isJoinedInPeriod = (joinDate && joinDate >= startIso && joinDate <= endIso)
+          || (rejoinDate && rejoinDate >= startIso && rejoinDate <= endIso);
+        if (isJoinedInPeriod) joined++;
+        var isResignedInPeriod = isInactive && resignDate && resignDate >= startIso && resignDate <= endIso;
+        if (isResignedInPeriod) {
+          var isAuto = !!p.autoResigned || String(p.resignRemarks || "").toLowerCase().indexOf("auto") >= 0;
+          if (isAuto) auto++;
+          else manual++;
+        }
+        var startedByEnd = !joinDate || joinDate <= endIso;
+        var stillEmployedAtStart = !isInactive || !resignDate || resignDate >= startIso;
+        if (startedByEnd && stillEmployedAtStart) base++;
+      });
+      var total = manual + auto;
+      if (base < total) base = total;
+      var rate = base > 0 ? (total / base) * 100 : 0;
+      return { base: base, manual: manual, auto: auto, total: total, joined: joined, net: joined - total, rate: rate };
+    }
+
     function renderActiveAttritionComparison(year, month, selectedCampaign, allActivityDates) {
       var roleKeys = ["BA", "SUP", "CAC"];
       var cardIDs = {
@@ -6966,13 +7081,14 @@
         SUP: ["supAttritionCount", "supAttritionRate"],
         CAC: ["cacAttritionCount", "cacAttritionRate"]
       };
+      var hrProfiles = (adminDataCache && Array.isArray(adminDataCache.hrEmployeeProfiles)) ? adminDataCache.hrEmployeeProfiles : [];
       if (allActivityDates || !Number.isFinite(year) || !Number.isFinite(month)) {
         roleKeys.forEach(function(role) {
           document.getElementById(cardIDs[role][0]).textContent = "—";
           document.getElementById(cardIDs[role][1]).textContent = "Select a period";
         });
         if (Number.isFinite(year)) renderYearlyAttritionChart(year, selectedCampaign, null);
-        else drawActiveAttritionComboChart_([]);
+        else renderAllHrAttritionCharts_([]);
         return;
       }
       renderYearlyAttritionChart(year, selectedCampaign, month);
@@ -6984,39 +7100,11 @@
         });
         return;
       }
-      var periodSets = { BA: {}, SUP: {}, CAC: {} };
-      var checkpointSets = { BA: {}, SUP: {}, CAC: {} };
-      var selectedCampaignKey = String(selectedCampaign || "").trim().toLowerCase();
-
-      (adminDataCache.activeEmployeeList || []).forEach(function(row) {
-        var role = String(row.designation || "").trim().toUpperCase();
-        if (!periodSets[role]) return;
-        var uniqueCode = String(row.uniqueCode || "").trim().toLowerCase();
-        var loginID = String(row.loginID || "").trim().toLowerCase();
-        if (!uniqueCode || !loginID) return;
-        var identity = uniqueCode + "|" + loginID;
-        var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly, campaignName: "" }; });
-        details.forEach(function(detail) {
-          var dateOnly = String(detail.dateOnly || "");
-          var campaignMatches = !selectedCampaignKey || String(detail.campaignName || "").trim().toLowerCase() === selectedCampaignKey;
-          if (!campaignMatches) return;
-          if (dateOnly >= bounds.start && dateOnly <= bounds.cutoff) {
-            periodSets[role][identity] = true;
-            if (dateOnly === bounds.cutoff) checkpointSets[role][identity] = true;
-          }
-        });
-      });
-
       roleKeys.forEach(function(role) {
-        var periodTotal = Object.keys(periodSets[role]).length;
-        var checkpointCount = Object.keys(checkpointSets[role]).length;
-        var attritionCount = Math.max(0, periodTotal - checkpointCount);
-        var rate = periodTotal ? (attritionCount / periodTotal) * 100 : 0;
-        document.getElementById(cardIDs[role][0]).textContent = String(attritionCount);
-        document.getElementById(cardIDs[role][1]).textContent = Math.round(rate) + "% · Period total: " + periodTotal + " · Active on " + bounds.cutoff;
+        var m = computeHrPeriodAttrition_(hrProfiles, bounds.start, bounds.end, role);
+        document.getElementById(cardIDs[role][0]).textContent = String(m.total);
+        document.getElementById(cardIDs[role][1]).textContent = m.rate.toFixed(1) + "% · Manual " + m.manual + " · Auto " + m.auto + " · Base " + m.base;
       });
-
-      document.getElementById("activeAttritionPeriodLabel").textContent = "Period total unique submitters − unique submitters on " + bounds.cutoff + " | " + (selectedCampaignKey ? "Campaign: " + selectedCampaign : "All campaigns");
     }
 
     function getActivityPeriodBounds_(year, month) {
@@ -7029,78 +7117,214 @@
       return { start: start, end: end, cutoff: start > todayISO ? "" : (end > todayISO ? todayISO : end) };
     }
 
+    var lastHrAttritionSeries_ = [];
+    var hrChartHitBoxes_ = {};
+
     function renderYearlyAttritionChart(year, selectedCampaign, selectedPeriodMonth) {
       var yearValue = Number(year);
-      if (!Number.isFinite(yearValue)) { drawActiveAttritionComboChart_([]); return; }
-      var campaignKey = String(selectedCampaign || "").trim().toLowerCase();
-      var sourceRows = adminDataCache.activeEmployeeList || [];
-      var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      var periodLabels = ["15-Jan – 14-Feb", "15-Feb – 14-Mar", "15-Mar – 14-Apr", "15-Apr – 14-May", "15-May – 14-Jun", "15-Jun – 14-Jul", "15-Jul – 14-Aug", "15-Aug – 14-Sep", "15-Sep – 14-Oct", "15-Oct – 14-Nov", "15-Nov – 14-Dec", "15-Dec – 14-Jan (next year)"];
+      if (!Number.isFinite(yearValue)) { renderAllHrAttritionCharts_([]); return; }
+      var hrProfiles = (adminDataCache && Array.isArray(adminDataCache.hrEmployeeProfiles)) ? adminDataCache.hrEmployeeProfiles : [];
+      var selectedRole = String((document.getElementById("activeEmployeeDesignation") || {}).value || "").trim().toUpperCase();
+      if (["BA", "SUP", "CAC"].indexOf(selectedRole) < 0) selectedRole = "";
+      var shortLabels = ["Jan–Feb", "Feb–Mar", "Mar–Apr", "Apr–May", "May–Jun", "Jun–Jul", "Jul–Aug", "Aug–Sep", "Sep–Oct", "Oct–Nov", "Nov–Dec", "Dec–Jan"];
+      var fullLabels = ["15-Jan – 14-Feb", "15-Feb – 14-Mar", "15-Mar – 14-Apr", "15-Apr – 14-May", "15-May – 14-Jun", "15-Jun – 14-Jul", "15-Jul – 14-Aug", "15-Aug – 14-Sep", "15-Sep – 14-Oct", "15-Oct – 14-Nov", "15-Nov – 14-Dec", "15-Dec – 14-Jan"];
 
-      function periodParts_(dateOnly) {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOnly)) return null;
-        var date = new Date(dateOnly + "T00:00:00Z");
-        if (isNaN(date.getTime())) return null;
-        var periodYear = date.getUTCFullYear();
-        var periodMonth = date.getUTCMonth();
-        if (date.getUTCDate() < 15) {
-          periodMonth--;
-          if (periodMonth < 0) { periodMonth = 11; periodYear--; }
-        }
-        return { year: periodYear, month: periodMonth };
-      }
-
-      var maxAvailableMonth = -1;
-      sourceRows.forEach(function(row) {
-        var role = String(row.designation || "").trim().toUpperCase();
-        if (["BA", "SUP", "CAC"].indexOf(role) < 0) return;
-        var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly, campaignName: "" }; });
-        details.forEach(function(detail) {
-          if (campaignKey && String(detail.campaignName || "").trim().toLowerCase() !== campaignKey) return;
-          var parts = periodParts_(String(detail.dateOnly || ""));
-          if (parts && parts.year === yearValue) maxAvailableMonth = Math.max(maxAvailableMonth, parts.month);
-        });
-      });
-      var throughMonth = Number.isFinite(selectedPeriodMonth) ? Math.min(Number(selectedPeriodMonth), maxAvailableMonth) : maxAvailableMonth;
-      var data = [];
+      var series = [];
       for (var monthIndex = 0; monthIndex < 12; monthIndex++) {
-        var label = periodLabels[monthIndex];
-        if (monthIndex > throughMonth) {
-          data.push({ label: label, attrition: null, rate: null });
-          continue;
-        }
         var bounds = getActivityPeriodBounds_(yearValue, monthIndex);
         if (!bounds.cutoff) {
-          data.push({ label: label, attrition: null, rate: null });
+          series.push({ label: shortLabels[monthIndex], fullLabel: fullLabels[monthIndex], started: false, base: 0, manual: 0, auto: 0, total: 0, joined: 0, net: 0, rate: 0 });
           continue;
         }
-        var periodParticipants = {}, checkpointParticipants = {};
-        sourceRows.forEach(function(row) {
-          var role = String(row.designation || "").trim().toUpperCase();
-          if (["BA", "SUP", "CAC"].indexOf(role) < 0) return;
-          var uniqueID = String(row.uniqueCode || "").trim().toLowerCase();
-          var loginID = String(row.loginID || "").trim().toLowerCase();
-          if (!uniqueID || !loginID) return;
-          var identity = role + "|" + uniqueID + "|" + loginID;
-          var details = Array.isArray(row.activityDetails) ? row.activityDetails : (row.activityDates || []).map(function(dateOnly) { return { dateOnly: dateOnly, campaignName: "" }; });
-          details.forEach(function(detail) {
-            var dateOnly = String(detail.dateOnly || "");
-            if (campaignKey && String(detail.campaignName || "").trim().toLowerCase() !== campaignKey) return;
-            if (dateOnly >= bounds.start && dateOnly <= bounds.cutoff) {
-              periodParticipants[identity] = true;
-              if (dateOnly === bounds.cutoff) checkpointParticipants[identity] = true;
-            }
-          });
+        var m = computeHrPeriodAttrition_(hrProfiles, bounds.start, bounds.end, selectedRole);
+        series.push({
+          label: shortLabels[monthIndex],
+          fullLabel: fullLabels[monthIndex],
+          started: true,
+          base: m.base,
+          manual: m.manual,
+          auto: m.auto,
+          total: m.total,
+          joined: m.joined,
+          net: m.net,
+          rate: m.rate
         });
-        var periodTotal = Object.keys(periodParticipants).length;
-        var checkpointTotal = Object.keys(checkpointParticipants).length;
-        var attrition = Math.max(0, periodTotal - checkpointTotal);
-        data.push({ label: label, attrition: attrition, rate: periodTotal ? (attrition / periodTotal) * 100 : 0 });
       }
-      var lastDataMonth = throughMonth >= 0 ? monthNames[throughMonth] : "No activity";
-      document.getElementById("activeAttritionPeriodLabel").textContent = "Year: " + yearValue + " | Attrition = period unique submitters − last-day unique submitters | Activity periods through " + lastDataMonth + (campaignKey ? " | Campaign: " + selectedCampaign : " | All campaigns");
-      drawActiveAttritionComboChart_(data);
+      lastHrAttritionSeries_ = series;
+      var titleEl = document.getElementById("activeAttritionChartTitle");
+      if (titleEl) titleEl.textContent = "📊 Yearly HR Attrition & Workforce Analytics — " + (selectedRole || "All Employees");
+      var subEl = document.getElementById("activeAttritionPeriodLabel");
+      if (subEl) {
+        var yrResigned = series.reduce(function(s, d) { return s + d.total; }, 0);
+        var yrJoined = series.reduce(function(s, d) { return s + d.joined; }, 0);
+        var yrManual = series.reduce(function(s, d) { return s + d.manual; }, 0);
+        var yrAuto = series.reduce(function(s, d) { return s + d.auto; }, 0);
+        subEl.textContent = "Year: " + yearValue + " | Total Resigned: " + yrResigned + " (Manual " + yrManual + " · Auto " + yrAuto + ") | Total Joined/Rejoined: " + yrJoined + " | Net: " + (yrJoined - yrResigned >= 0 ? "+" : "") + (yrJoined - yrResigned);
+      }
+      renderAllHrAttritionCharts_(series);
     }
+
+    function renderAllHrAttritionCharts_(series) {
+      drawHrAttritionSingleChart_("activeAttritionComboChart", series, "trend");
+      drawHrAttritionSingleChart_("activeJoinVsResignChart", series, "growth");
+      drawHrAttritionSingleChart_("activeManualVsAutoChart", series, "split");
+    }
+
+    function drawHrAttritionSingleChart_(canvasId, data, mode) {
+      var canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      var dpr = window.devicePixelRatio || 1;
+      var parentW = canvas.parentElement ? (canvas.parentElement.clientWidth - 24) : 640;
+      var w = Math.max(300, parentW);
+      var h = mode === "trend" ? 182 : 170;
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      var ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      var isWhite = document.body.getAttribute("data-theme") === "white";
+      var cs = getComputedStyle(document.body);
+      var accent = (cs.getPropertyValue("--theme-accent") || "").trim() || "#14e3a9";
+      var textClr = isWhite ? "#0f172a" : ((cs.getPropertyValue("--theme-text") || "").trim() || "#eef6f7");
+      var mutedClr = isWhite ? "#475569" : "rgba(226,240,242,.72)";
+      var gridClr = isWhite ? "rgba(15,23,42,.1)" : "rgba(255,255,255,.08)";
+      var red = "#f87171", amber = "#fbbf24";
+
+      if (!data || !data.length) {
+        ctx.fillStyle = mutedClr;
+        ctx.font = "600 12px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("No HR attrition data available for this year.", w / 2, h / 2);
+        return;
+      }
+
+      var padL = 34, padR = (mode === "trend" ? 40 : 12), padT = 20, padB = 26;
+      var plotW = w - padL - padR;
+      var plotH = h - padT - padB;
+      var n = data.length;
+      var slotW = plotW / n;
+
+      var maxBar = Math.max(4, Math.max.apply(null, data.map(function(d) {
+        return mode === "growth" ? Math.max(d.joined, d.total) : d.total;
+      })) * 1.25);
+      var maxRate = Math.max(15, Math.ceil(Math.max.apply(null, data.map(function(d) { return d.rate; })) / 5) * 5 + 5);
+
+      ctx.strokeStyle = gridClr;
+      ctx.lineWidth = 1;
+      ctx.font = "600 10px Segoe UI, sans-serif";
+      ctx.fillStyle = mutedClr;
+      for (var g = 0; g <= 4; g++) {
+        var gy = padT + plotH - (plotH * g / 4);
+        ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
+        ctx.textAlign = "right";
+        ctx.fillText(String(Math.round(maxBar * g / 4)), padL - 5, gy + 3);
+        if (mode === "trend") {
+          ctx.textAlign = "left";
+          ctx.fillText(Math.round(maxRate * g / 4) + "%", w - padR + 5, gy + 3);
+        }
+      }
+
+      var hits = [];
+      var linePts = [];
+      var drawBar = function(x, y, bw, bh, color) {
+        if (bh <= 0) return;
+        ctx.fillStyle = color;
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, y, bw, bh, [4, 4, 0, 0]); ctx.fill(); }
+        else { ctx.fillRect(x, y, bw, bh); }
+      };
+
+      data.forEach(function(d, i) {
+        var cx = padL + slotW * (i + 0.5);
+        hits.push({ x1: padL + slotW * i, x2: padL + slotW * (i + 1), d: d });
+
+        if (d.started) {
+          if (mode === "trend") {
+            var bw = Math.min(30, slotW * 0.46);
+            var bh = (d.total / maxBar) * plotH;
+            drawBar(cx - bw / 2, padT + plotH - bh, bw, bh, red);
+            if (d.total > 0) {
+              ctx.fillStyle = textClr; ctx.textAlign = "center"; ctx.font = "700 10.5px Segoe UI, sans-serif";
+              ctx.fillText(String(d.total), cx, padT + plotH - bh - 4);
+            }
+            var py = padT + plotH - (d.rate / maxRate) * plotH;
+            linePts.push({ x: cx, y: py, rate: d.rate, total: d.total });
+          } else if (mode === "growth") {
+            var bw2 = Math.min(16, slotW * 0.34);
+            var hJ = (d.joined / maxBar) * plotH;
+            var hR = (d.total / maxBar) * plotH;
+            drawBar(cx - bw2 - 1.5, padT + plotH - hJ, bw2, hJ, accent);
+            drawBar(cx + 1.5, padT + plotH - hR, bw2, hR, red);
+            ctx.font = "700 9.5px Segoe UI, sans-serif"; ctx.textAlign = "center";
+            if (d.joined > 0) { ctx.fillStyle = accent; ctx.fillText(String(d.joined), cx - bw2 / 2 - 1.5, padT + plotH - hJ - 3); }
+            if (d.total > 0) { ctx.fillStyle = red; ctx.fillText(String(d.total), cx + bw2 / 2 + 1.5, padT + plotH - hR - 3); }
+          } else {
+            var bw3 = Math.min(26, slotW * 0.46);
+            var hM = (d.manual / maxBar) * plotH;
+            var hA = (d.auto / maxBar) * plotH;
+            var x3 = cx - bw3 / 2;
+            if (hM > 0) { ctx.fillStyle = red; ctx.fillRect(x3, padT + plotH - hM, bw3, hM); }
+            if (hA > 0) { drawBar(x3, padT + plotH - hM - hA, bw3, hA, amber); }
+            if (d.total > 0) {
+              ctx.fillStyle = textClr; ctx.textAlign = "center"; ctx.font = "700 10px Segoe UI, sans-serif";
+              ctx.fillText(String(d.total), cx, padT + plotH - hM - hA - 4);
+            }
+          }
+        }
+        ctx.fillStyle = mutedClr;
+        ctx.font = "600 9.5px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(d.label, cx, h - 8);
+      });
+
+      if (mode === "trend" && linePts.length) {
+        ctx.strokeStyle = amber;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        linePts.forEach(function(p, idx) { if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+        ctx.stroke();
+        linePts.forEach(function(p) {
+          ctx.fillStyle = amber;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2); ctx.fill();
+          if (p.rate > 0) {
+            ctx.fillStyle = amber; ctx.font = "800 10px Segoe UI, sans-serif"; ctx.textAlign = "center";
+            ctx.fillText(p.rate.toFixed(1) + "%", p.x, p.y - 7);
+          }
+        });
+      }
+
+      hrChartHitBoxes_[canvasId] = hits;
+      canvas.onmousemove = function(e) {
+        var rect = canvas.getBoundingClientRect();
+        var mx = e.clientX - rect.left;
+        var tip = document.getElementById("attritionHoverTooltip");
+        if (!tip) return;
+        var hit = (hrChartHitBoxes_[canvasId] || []).find(function(b) { return mx >= b.x1 && mx <= b.x2; });
+        if (!hit || !hit.d.started) { tip.style.display = "none"; return; }
+        var d = hit.d;
+        var netHtml = d.net >= 0 ? ("<b style='color:#34d399;'>+" + d.net + "</b>") : ("<b style='color:#f87171;'>" + d.net + "</b>");
+        tip.innerHTML = "<div style='font-weight:800;color:#14e3a9;margin-bottom:3px;'>" + escapeHtml_(d.fullLabel) + "</div>"
+          + "Active Base: <b>" + d.base + "</b><br>"
+          + "Total Resigned: <b style='color:#f87171;'>" + d.total + "</b> (Manual " + d.manual + " · Auto " + d.auto + ")<br>"
+          + "HR Attrition Rate: <b style='color:#fbbf24;'>" + d.rate.toFixed(1) + "%</b><br>"
+          + "New Join / Rejoin: <b style='color:#34d399;'>" + d.joined + "</b> · Net: " + netHtml;
+        tip.style.display = "block";
+        tip.style.left = Math.min(window.innerWidth - 260, e.clientX + 14) + "px";
+        tip.style.top = Math.max(12, e.clientY - 24) + "px";
+      };
+      canvas.onmouseleave = function() {
+        var tip = document.getElementById("attritionHoverTooltip");
+        if (tip) tip.style.display = "none";
+      };
+    }
+
+    window.addEventListener("resize", function() {
+      if (lastHrAttritionSeries_ && lastHrAttritionSeries_.length) {
+        renderAllHrAttritionCharts_(lastHrAttritionSeries_);
+      }
+    });
     function drawActiveAttritionComboChart_(data) {
       var canvas = document.getElementById("activeAttritionComboChart");
       if (!canvas) return;
