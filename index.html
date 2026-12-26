@@ -5765,9 +5765,9 @@
       if (!box) return;
       var selSet = {};
       (selectedRegions || []).forEach(function(r) { selSet[String(r || "").trim().toLowerCase()] = true; });
-      var list = adminAvailableRegionsCache_.length ? adminAvailableRegionsCache_ : adminAvailableAreasCache_;
+      var list = adminAvailableRegionsCache_.slice();
       if (!list.length) {
-        box.innerHTML = '<span style="font-size:12px;opacity:.7;">No Regions found in MasterData yet.</span>';
+        box.innerHTML = '<span style="font-size:12px;opacity:.7;">No Regions found in MasterData yet (add Region column before Area).</span>';
         return;
       }
       box.innerHTML = list.map(function(reg) {
