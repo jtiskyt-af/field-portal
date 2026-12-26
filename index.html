@@ -3139,7 +3139,11 @@
                   <div class="qt-field"><label>HR &amp; Reports Sheet ID (Employee Info + My Report)</label><input type="text" id="qsHrSheetId" placeholder="Blank = Main Sheet"></div>
                   <div class="qt-field"><label>Activity Logs Sheet ID (Day Wise + SUP_CAC_Data)</label><input type="text" id="qsActivitySheetId" placeholder="Blank = Main Sheet"></div>
                 </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                  <button type="button" id="qsMigrateHrBtn" class="qt-secondary-btn" onclick="migrateTabsToSheet_('hr')">&#128640; Migrate HR Tabs to HR Sheet</button>
+                  <button type="button" id="qsMigrateActBtn" class="qt-secondary-btn" onclick="migrateTabsToSheet_('activity')">&#128640; Migrate Activity Tabs to Activity Sheet</button>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;">
                   <div id="qsSaveStatus" style="font-size:12.5px;font-weight:700;"></div>
                   <button type="button" id="qsSaveBtn" class="qt-action-btn" onclick="savePortalSettingsFromModal_()">&#128190; Save Portal Settings</button>
                 </div>
@@ -5352,6 +5356,47 @@
       var st = document.getElementById("qsSaveStatus");
       if (st) st.textContent = "";
     }
+    function migrateTabsToSheet_(group) {
+      var idEl = document.getElementById(group === "hr" ? "qsHrSheetId" : "qsActivitySheetId");
+      var btn = document.getElementById(group === "hr" ? "qsMigrateHrBtn" : "qsMigrateActBtn");
+      var st = document.getElementById("qsSaveStatus");
+      var destId = String((idEl && idEl.value) || "").trim();
+      if (!destId) {
+        if (st) { st.style.color = "#f87171"; st.textContent = "Please paste the destination Google Sheet ID first."; }
+        return;
+      }
+      var label = group === "hr" ? "Employee Information & My Report Upload" : "Day Wise Information & SUP_CAC_Data";
+      if (!confirm("Copy " + label + " from Main Sheet into Sheet ID:\n" + destId + "\n\nExisting data in Main Sheet will stay untouched until you verify and delete it yourself. Continue?")) return;
+      var adminID = sessionStorage.getItem("adminUserID") || "";
+      var adminToken = sessionStorage.getItem("adminSessionToken") || "";
+      if (btn) { btn.disabled = true; btn.textContent = "Migrating..."; }
+      if (st) { st.style.color = ""; st.textContent = "Copying tabs & linking new Google Sheet..."; }
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = group === "hr" ? "&#128640; Migrate HR Tabs to HR Sheet" : "&#128640; Migrate Activity Tabs to Activity Sheet";
+          }
+          if (res && res.success) {
+            var summary = (res.migrated || []).map(function(m) { return m.tab + " (" + m.rows + " rows)"; }).join(", ");
+            if (st) {
+              st.style.color = "#34d399";
+              st.textContent = "Migrated to \"" + (res.destinationName || destId) + "\": " + summary + ". Verify dashboard, then you may delete old tabs from Main Sheet.";
+            }
+          } else {
+            if (st) { st.style.color = "#f87171"; st.textContent = (res && res.error) || "Migration failed."; }
+          }
+        })
+        .withFailureHandler(function(err) {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = group === "hr" ? "&#128640; Migrate HR Tabs to HR Sheet" : "&#128640; Migrate Activity Tabs to Activity Sheet";
+          }
+          if (st) { st.style.color = "#f87171"; st.textContent = String((err && err.message) || err || "Migration error."); }
+        })
+        .migrateTabsToExternalSheet(adminID, adminToken, group, destId);
+    }
+
     function savePortalSettingsFromModal_() {
       var adminID = sessionStorage.getItem("adminUserID") || "";
       var adminToken = sessionStorage.getItem("adminSessionToken") || "";
