@@ -3754,6 +3754,7 @@
               <select id="usRolePreset" onchange="onUsRolePresetChange_()">
                 <option value="Viewer">Viewer (View Only)</option>
                 <option value="Area Admin">Area Admin</option>
+                <option value="Region Admin">Region Admin</option>
                 <option value="Admin">Admin</option>
                 <option value="Super Admin">Super Admin</option>
                 <option value="Custom">Custom Role...</option>
@@ -3772,22 +3773,25 @@
             <input type="text" id="usCustomRole" autocomplete="off" placeholder="e.g. Regional Manager">
           </div>
 
-          <!-- Assigned Area Access Scope (Client/Area-Wise Data Access) -->
+          <!-- Assigned Regions & Areas Access Scope -->
           <div class="us-scope-bar">
             <div>
-              <div style="font-size:12.5px;font-weight:800;color:var(--theme-accent,#10d3a1);">&#128205; Assigned Areas (Area-Wise Data Access)</div>
-              <div style="font-size:11px;opacity:.74;">User will ONLY see data (Dashboard, Visits, HR &amp; Exports) for selected area(s).</div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--theme-accent,#10d3a1);">&#127758; Assigned Regions &amp; Areas (Region / Area-Wise Data Access)</div>
+              <div style="font-size:11px;opacity:.74;">Assign specific Region(s) and/or Area(s) — selecting a Region grants access to all Areas under it.</div>
             </div>
             <div style="display:flex;gap:14px;font-size:12.5px;align-items:center;">
               <label style="display:inline-flex;align-items:center;gap:5px;font-weight:700;cursor:pointer;margin:0;">
-                <input type="radio" name="usAreaScope" value="all" checked onchange="toggleUserAreaScope_()" style="width:auto;margin:0;"> All Areas
+                <input type="radio" name="usAreaScope" value="all" checked onchange="toggleUserAreaScope_()" style="width:auto;margin:0;"> All Regions / Areas
               </label>
               <label style="display:inline-flex;align-items:center;gap:5px;font-weight:700;cursor:pointer;margin:0;">
-                <input type="radio" name="usAreaScope" value="specific" onchange="toggleUserAreaScope_()" style="width:auto;margin:0;"> Specific Area(s)
+                <input type="radio" name="usAreaScope" value="specific" onchange="toggleUserAreaScope_()" style="width:auto;margin:0;"> Specific Region(s) / Area(s)
               </label>
             </div>
           </div>
           <div id="usAreaListWrap" class="hidden" style="margin-top:8px;">
+            <div style="font-size:11.5px;font-weight:800;color:var(--theme-accent,#10d3a1);margin-bottom:4px;">Assigned Regions</div>
+            <div id="usRegionCheckboxes" class="us-area-box" style="margin-bottom:8px;"></div>
+            <div style="font-size:11.5px;font-weight:800;color:var(--remaining-main,#38bdf8);margin-bottom:4px;">Assigned Areas</div>
             <div id="usAreaCheckboxes" class="us-area-box"></div>
           </div>
 
@@ -3818,10 +3822,12 @@
               <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usPermExport"><span>Excel Export / Downloads</span></span><span class="us-perm-pill view">View</span></label>
             </div>
             <div class="us-perm-group">
-              <div class="us-perm-group-title">Admin &amp; Portal Controls</div>
+              <div class="us-perm-group-title">Notices &amp; Owner Lock</div>
               <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usPermAnnouncement"><span>Announcement Upload (PDF / Image)</span></span><span class="us-perm-pill edit">Edit</span></label>
-              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usPermAppearance"><span>Theme Studio &amp; Portal Settings</span></span><span class="us-perm-pill edit">Edit</span></label>
-              <label class="us-perm-row"><span class="us-perm-left"><input type="checkbox" id="usPermManageUsers"><span>Manage Users &amp; Permissions</span></span><span class="us-perm-pill admin">Admin</span></label>
+              <div style="margin-top:10px;padding:9px 10px;border-radius:8px;border:1px dashed var(--theme-border,rgba(255,255,255,.18));font-size:11.5px;line-height:1.45;opacity:.82;">
+                <b style="color:var(--theme-accent,#10d3a1);">&#128274; Owner Admin Only</b><br>
+                Theme Studio, Portal Settings, MasterData Upload, Manage Users &amp; Audit Log are strictly locked to Owner Admin and cannot be delegated.
+              </div>
             </div>
           </div>
           <div id="usFormStatus" class="us-status" aria-live="polite" style="margin-top:8px;"></div>
@@ -5736,6 +5742,7 @@
       var allRadio = document.querySelector('input[name="usAreaScope"][value="all"]');
       if (allRadio) allRadio.checked = true;
       toggleUserAreaScope_();
+      renderUserRegionCheckboxes_([]);
       renderUserAreaCheckboxes_([]);
       document.getElementById("usTabDaily").checked = true;
       document.getElementById("usTabSalesPoint").checked = true;
@@ -5752,6 +5759,23 @@
       el.className = "us-status" + (type ? (" " + type) : "");
     }
 
+    var adminAvailableRegionsCache_ = [];
+    function renderUserRegionCheckboxes_(selectedRegions) {
+      var box = document.getElementById("usRegionCheckboxes");
+      if (!box) return;
+      var selSet = {};
+      (selectedRegions || []).forEach(function(r) { selSet[String(r || "").trim().toLowerCase()] = true; });
+      var list = adminAvailableRegionsCache_.length ? adminAvailableRegionsCache_ : adminAvailableAreasCache_;
+      if (!list.length) {
+        box.innerHTML = '<span style="font-size:12px;opacity:.7;">No Regions found in MasterData yet.</span>';
+        return;
+      }
+      box.innerHTML = list.map(function(reg) {
+        var checked = selSet[String(reg).trim().toLowerCase()] ? " checked" : "";
+        return '<label class="us-check-item"><input type="checkbox" class="us-region-checkbox" value="' + escapeHtml_(reg) + '"' + checked + '> <span>' + escapeHtml_(reg) + '</span></label>';
+      }).join("");
+    }
+
     function loadAdminUsersList_() {
       var adminID = sessionStorage.getItem("adminUserID") || "";
       var adminToken = sessionStorage.getItem("adminSessionToken") || currentSessionToken || "";
@@ -5763,10 +5787,16 @@
           return;
         }
         adminUsersListCache_ = Array.isArray(res.users) ? res.users : [];
+        if (Array.isArray(res.regions) && res.regions.length) {
+          adminAvailableRegionsCache_ = res.regions.slice();
+          var checkedRegions = Array.from(document.querySelectorAll(".us-region-checkbox:checked")).map(function(cb) { return cb.value; });
+          renderUserRegionCheckboxes_(checkedRegions);
+        }
         if (Array.isArray(res.areas) && res.areas.length) {
           adminAvailableAreasCache_ = res.areas.slice();
           var checkedAreas = Array.from(document.querySelectorAll(".us-area-checkbox:checked")).map(function(cb) { return cb.value; });
           renderUserAreaCheckboxes_(checkedAreas);
+          if (!adminAvailableRegionsCache_.length) renderUserRegionCheckboxes_([]);
         }
         renderAdminUsersTable_();
       }).withFailureHandler(function(err) {
@@ -5801,7 +5831,12 @@
       ];
       tbody.innerHTML = rows.map(function(u) {
         var isSelf = String(u.userID || "").toLowerCase() === currentAdminID;
-        var areaText = (u.allowedAreas && u.allowedAreas.length) ? u.allowedAreas.join(", ") : "All Areas";
+        var regList = Array.isArray(u.allowedRegions) ? u.allowedRegions : [];
+        var areaList = Array.isArray(u.allowedAreas) ? u.allowedAreas : [];
+        var scopeParts = [];
+        if (regList.length) scopeParts.push("Region: " + regList.join(", "));
+        if (areaList.length) scopeParts.push("Area: " + areaList.join(", "));
+        var areaText = scopeParts.length ? scopeParts.join(" · ") : "All Regions & Areas";
         var p = u.permissions || {};
         var tabItems = [
           [p.tabDailyActivities !== false, "Daily"],
@@ -5822,7 +5857,7 @@
         var selfTag = isSelf ? ' <span class="us-badge edit">You</span>' : '';
         return '<tr>'
           + '<td><b>' + escapeHtml_(u.userID) + '</b>' + selfTag + '<div style="font-size:11.5px;opacity:.78;">' + escapeHtml_(u.name) + '</div></td>'
-          + '<td><div><b>' + escapeHtml_(u.role) + '</b></div><div style="font-size:11.5px;opacity:.8;">Area: ' + escapeHtml_(areaText) + '</div></td>'
+          + '<td><div><b>' + escapeHtml_(u.role) + '</b></div><div style="font-size:11.5px;opacity:.8;">' + escapeHtml_(areaText) + '</div></td>'
           + '<td><div style="margin-bottom:4px;">' + modeBadge + statusBadge + '</div><div class="us-perm-tags">' + tags.join("") + '</div></td>'
           + '<td><div class="us-row-btns">'
           + '<button type="button" class="us-mini-btn" onclick="editAdminUser_(\'' + escapeHtml_(u.userID).replace(/'/g, "&#39;") + '\')">Edit</button>'
@@ -5844,7 +5879,7 @@
       document.getElementById("usFullName").value = target.name || "";
       document.getElementById("usStatus").value = target.status === "inactive" ? "inactive" : "active";
 
-      var presetOptions = ["Viewer", "Area Admin", "Admin", "Super Admin"];
+      var presetOptions = ["Viewer", "Area Admin", "Region Admin", "Admin", "Super Admin"];
       if (presetOptions.indexOf(target.role) >= 0) {
         document.getElementById("usRolePreset").value = target.role;
         document.getElementById("usCustomRoleWrap").style.display = "none";
@@ -5855,25 +5890,26 @@
         document.getElementById("usCustomRole").value = target.role || "";
       }
 
+      var hasRegions = Array.isArray(target.allowedRegions) && target.allowedRegions.length > 0;
       var hasAreas = Array.isArray(target.allowedAreas) && target.allowedAreas.length > 0;
-      var scopeRadio = document.querySelector('input[name="usAreaScope"][value="' + (hasAreas ? "specific" : "all") + '"]');
+      var scopeRadio = document.querySelector('input[name="usAreaScope"][value="' + ((hasRegions || hasAreas) ? "specific" : "all") + '"]');
       if (scopeRadio) scopeRadio.checked = true;
       toggleUserAreaScope_();
+      renderUserRegionCheckboxes_(target.allowedRegions || []);
       renderUserAreaCheckboxes_(target.allowedAreas || []);
 
       var p = target.permissions || {};
-      document.getElementById("usTabDaily").checked = p.tabDailyActivities !== false;
-      document.getElementById("usTabSalesPoint").checked = p.tabSalesPointWise !== false;
-      document.getElementById("usTabSupCac").checked = p.tabSupCac !== false;
-      document.getElementById("usTabActiveEmp").checked = p.tabActiveEmployees !== false;
-      document.getElementById("usPermExport").checked = !!p.exportExcel;
-      document.getElementById("usPermEditHr").checked = !!p.editEmployeeHR;
-      document.getElementById("usPermUploadReport").checked = !!p.uploadReport;
-      document.getElementById("usPermAnnouncement").checked = !!p.uploadAnnouncement;
-      document.getElementById("usPermAppearance").checked = !!p.editAppearance;
-      document.getElementById("usPermEmployeeAccess").checked = !!p.employeeAccess;
-      document.getElementById("usPermManageUsers").checked = !!p.manageUsers;
-      setUsFormStatus_("Editing " + target.userID + ". Update fields and click Save User.", "");
+      var setCb = function(id, val) { var el = document.getElementById(id); if (el) el.checked = !!val; };
+      setCb("usTabDaily", p.tabDailyActivities !== false);
+      setCb("usTabSalesPoint", p.tabSalesPointWise !== false);
+      setCb("usTabSupCac", p.tabSupCac !== false);
+      setCb("usTabActiveEmp", p.tabActiveEmployees !== false);
+      setCb("usPermExport", p.exportExcel);
+      setCb("usPermEditHr", p.editEmployeeHR);
+      setCb("usPermUploadReport", p.uploadReport);
+      setCb("usPermAnnouncement", p.uploadAnnouncement);
+      setCb("usPermEmployeeAccess", p.employeeAccess);
+      setUsFormStatus_("Editing " + target.userID + ". Update fields and click Create / Save Account.", "");
     }
 
     function submitAdminUserForm_() {
@@ -5887,28 +5923,33 @@
       var rolePreset = document.getElementById("usRolePreset").value;
       var role = rolePreset === "Custom" ? (document.getElementById("usCustomRole").value.trim() || "Custom User") : rolePreset;
       var scope = (document.querySelector('input[name="usAreaScope"]:checked') || {}).value || "all";
+      var allowedRegions = scope === "specific"
+        ? Array.from(document.querySelectorAll(".us-region-checkbox:checked")).map(function(cb) { return cb.value; })
+        : [];
       var allowedAreas = scope === "specific"
         ? Array.from(document.querySelectorAll(".us-area-checkbox:checked")).map(function(cb) { return cb.value; })
         : [];
       if (!userID) { setUsFormStatus_("User ID is required.", "error"); return; }
       if (!originalUserID && !password) { setUsFormStatus_("Password is required for a new user.", "error"); return; }
-      if (scope === "specific" && !allowedAreas.length) {
-        setUsFormStatus_("Select at least one Area or switch Area Scope to All Areas.", "error");
+      if (scope === "specific" && !allowedRegions.length && !allowedAreas.length) {
+        setUsFormStatus_("Select at least one Region or Area, or switch to All Regions / Areas.", "error");
         return;
       }
+      var isChk = function(id) { var el = document.getElementById(id); return !!(el && el.checked); };
       var permissions = {
         viewDashboard: true,
-        tabDailyActivities: !!document.getElementById("usTabDaily").checked,
-        tabSalesPointWise: !!document.getElementById("usTabSalesPoint").checked,
-        tabSupCac: !!document.getElementById("usTabSupCac").checked,
-        tabActiveEmployees: !!document.getElementById("usTabActiveEmp").checked,
-        exportExcel: !!document.getElementById("usPermExport").checked,
-        editEmployeeHR: !!document.getElementById("usPermEditHr").checked,
-        uploadReport: !!document.getElementById("usPermUploadReport").checked,
-        uploadAnnouncement: !!document.getElementById("usPermAnnouncement").checked,
-        editAppearance: !!document.getElementById("usPermAppearance").checked,
-        employeeAccess: !!document.getElementById("usPermEmployeeAccess").checked,
-        manageUsers: !!document.getElementById("usPermManageUsers").checked
+        tabDailyActivities: isChk("usTabDaily"),
+        tabSalesPointWise: isChk("usTabSalesPoint"),
+        tabSupCac: isChk("usTabSupCac"),
+        tabActiveEmployees: isChk("usTabActiveEmp"),
+        exportExcel: isChk("usPermExport"),
+        editEmployeeHR: isChk("usPermEditHr"),
+        uploadReport: isChk("usPermUploadReport"),
+        uploadAnnouncement: isChk("usPermAnnouncement"),
+        editAppearance: false,
+        employeeAccess: isChk("usPermEmployeeAccess"),
+        manageUsers: false,
+        allowedRegions: allowedRegions
       };
       if (!permissions.tabDailyActivities && !permissions.tabSalesPointWise && !permissions.tabSupCac && !permissions.tabActiveEmployees) {
         setUsFormStatus_("Select at least one Dashboard Tab for this user.", "error");
@@ -5937,6 +5978,7 @@
         name: name,
         role: role,
         status: status,
+        allowedRegions: allowedRegions,
         allowedAreas: allowedAreas,
         permissions: permissions
       });
