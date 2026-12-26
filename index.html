@@ -1706,6 +1706,10 @@
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       padding: 10px 18px; border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.1));
     }
+    #supCacTopDateControls { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    #supCacTopDateControls[hidden] { display:none !important; }
+    #supCacTopDateControls .sup-range-field { display:inline-flex; align-items:center; gap:5px; margin:0; font-size:12px; font-weight:700; }
+    #supCacTopDateControls input[type="date"] { width:130px !important; min-width:124px; height:30px; padding:4px 7px !important; margin:0; }
     .sup-summary-total-pill {
       display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px;
       background: rgba(16,211,161,.16); border: 1px solid rgba(16,211,161,.42);
@@ -2348,6 +2352,92 @@
       background: color-mix(in srgb, var(--theme-accent, #0f766e) 11%, rgba(255, 255, 255, 0.86)) !important;
       color: #0f172a !important;
     }
+
+    /* Unified Sleek Interactive Corporate SaaS Button System (matching topbar style across all tabs & modals) */
+    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn),
+    .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn) {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 7px 13px !important;
+      border-radius: 9px !important;
+      font-size: 12.5px !important;
+      font-weight: 700 !important;
+      line-height: 1.15 !important;
+      letter-spacing: .1px;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      white-space: nowrap;
+      cursor: pointer;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 9%, rgba(255,255,255,.05)) !important;
+      background-image: none !important;
+      color: var(--theme-text, #eef5f3) !important;
+      border: 1px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 34%, rgba(255,255,255,.16)) !important;
+      box-shadow: 0 1px 3px rgba(0,0,0,.18) !important;
+      transition: transform .14s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease, color .16s ease !important;
+    }
+    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):hover,
+    .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn):hover {
+      transform: translateY(-1px);
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 20%, rgba(255,255,255,.08)) !important;
+      border-color: var(--theme-accent, #10d3a1) !important;
+      color: #ffffff !important;
+      box-shadow: 0 5px 14px color-mix(in srgb, var(--theme-accent, #10d3a1) 24%, rgba(0,0,0,.32)) !important;
+    }
+    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):active,
+    .user-settings-backdrop button:active {
+      transform: translateY(0) scale(.985);
+    }
+    body[data-theme="white"] #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn),
+    body[data-theme="white"] .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn) {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 1px 3px rgba(15,23,42,.06) !important;
+    }
+    body[data-theme="white"] #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):hover,
+    body[data-theme="white"] .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn):hover {
+      background: color-mix(in srgb, var(--theme-accent, #0f766e) 9%, #ffffff) !important;
+      border-color: var(--theme-accent, #0f766e) !important;
+      color: var(--theme-accent, #0f766e) !important;
+      box-shadow: 0 4px 12px rgba(15,23,42,.10) !important;
+    }
+    /* Accent-tinted primary & Excel action buttons */
+    #adminSection button.hrx-excel-btn,
+    .user-settings-backdrop button.hrx-excel-btn,
+    .user-settings-backdrop button.qt-action-btn,
+    #adminSection button.sup-summary-btn,
+    #adminSection button.attrition-breakdown-btn {
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 15%, transparent) !important;
+      border-color: color-mix(in srgb, var(--theme-accent, #10d3a1) 48%, transparent) !important;
+      color: var(--theme-accent, #10d3a1) !important;
+    }
+    #adminSection button.hrx-excel-btn:hover,
+    .user-settings-backdrop button.hrx-excel-btn:hover,
+    .user-settings-backdrop button.qt-action-btn:hover,
+    #adminSection button.sup-summary-btn:hover,
+    #adminSection button.attrition-breakdown-btn:hover {
+      background: var(--theme-accent, #10d3a1) !important;
+      border-color: var(--theme-accent, #10d3a1) !important;
+      color: #061317 !important;
+    }
+    body[data-theme="white"] #adminSection button.hrx-excel-btn:hover,
+    body[data-theme="white"] .user-settings-backdrop button.hrx-excel-btn:hover,
+    body[data-theme="white"] .user-settings-backdrop button.qt-action-btn:hover,
+    body[data-theme="white"] #adminSection button.sup-summary-btn:hover,
+    body[data-theme="white"] #adminSection button.attrition-breakdown-btn:hover {
+      color: #ffffff !important;
+    }
+    #supCacTopDateControls { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    #supCacTopDateControls[hidden] { display:none !important; }
+    #supCacTopDateControls .sup-range-field { display:inline-flex; align-items:center; gap:5px; margin:0; font-size:12px; font-weight:700; }
+    #supCacTopDateControls input[type="date"] { width:130px !important; min-width:124px; height:30px; padding:4px 7px !important; margin:0; }
+    .sup-summary-total-pill {
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 15%, transparent) !important;
+      border-color: color-mix(in srgb, var(--theme-accent, #10d3a1) 45%, transparent) !important;
+      color: var(--theme-accent, #10d3a1) !important;
+    }
   </style>
 </head>
 <body>
@@ -2563,6 +2653,11 @@
           <label>Select Date:</label>
           <input type="date" id="adminDateFilter" onfocus="if(this.showPicker){this.showPicker()}" onchange="filterAdminTableData()" style="padding: 6px;">
           <button type="button" class="glass-filter-btn" onclick="showAllDates()">All Dates</button>
+        </div>
+        <div id="supCacTopDateControls" class="sup-range-bar" hidden>
+          <label class="sup-range-field"><span>From:</span><input type="date" id="supCacStartDate" onfocus="if(this.showPicker){this.showPicker()}" onchange="onSupCacDateRangeChange_()"></label>
+          <label class="sup-range-field"><span>To:</span><input type="date" id="supCacEndDate" onfocus="if(this.showPicker){this.showPicker()}" onchange="onSupCacDateRangeChange_()"></label>
+          <button type="button" class="sup-range-btn" onclick="clearSupCacDateRange_()">All Dates</button>
         </div>
         <div id="activitySalesPointControl">
           <label>Sales Point (Filter):</label>
@@ -2797,9 +2892,6 @@
       <div class="detailed-toolbar">
         <input type="text" id="searchInput" onkeyup="filterAdminTableData()" placeholder="Search by keyword...">
         <div id="supCacDateRangeControls" class="sup-range-bar hidden">
-          <label class="sup-range-field"><span>From:</span><input type="date" id="supCacStartDate" onfocus="if(this.showPicker){this.showPicker()}" onchange="onSupCacDateRangeChange_()"></label>
-          <label class="sup-range-field"><span>To:</span><input type="date" id="supCacEndDate" onfocus="if(this.showPicker){this.showPicker()}" onchange="onSupCacDateRangeChange_()"></label>
-          <button type="button" class="sup-range-btn" onclick="clearSupCacDateRange_()">All Dates</button>
           <button type="button" class="sup-summary-btn" onclick="openSupCacDateSummaryModal_()">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <span>Date-wise Summary</span>
@@ -3595,28 +3687,32 @@
     <div class="sup-summary-modal-card" style="width:min(1180px,96vw);">
       <div class="sup-summary-modal-head">
         <div>
-          <h3 style="margin:0;font-size:17px;color:var(--theme-accent,#10d3a1);">&#128260; Login ID Transfer / Switch Summary</h3>
+          <h3 style="margin:0;font-size:17px;color:var(--theme-accent,#10d3a1);">Login ID Transfer / Switch Summary</h3>
           <div id="idTransferSubTitle" style="font-size:12px;opacity:.78;margin-top:2px;">Employees who switched from one Login ID to another (tracked by Unique Code).</div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="hrx-excel-btn" onclick="exportLoginIdTransferExcel_()" style="padding:7px 13px !important;">&#128229; Export Excel</button>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="sup-summary-total-pill">Total Switched: <span id="idTransferTotalCount">0</span></span>
+          <button type="button" class="hrx-excel-btn" onclick="exportLoginIdTransferExcel_()">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export Excel</span>
+          </button>
           <button type="button" class="us-mini-btn" onclick="closeLoginIdTransferModal_()">&times; Close</button>
         </div>
       </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;">
-        <div id="idTransferBadges" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;"></div>
+      <div class="sup-summary-modal-tools">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="idTransferSearch" class="hrx-head-search" style="width:260px !important;" oninput="renderLoginIdTransferTable_()" placeholder="Search Unique ID, Name, Old/New ID, SP...">
           <select id="idTransferRoleFilter" class="hrx-head-select" onchange="renderLoginIdTransferTable_()">
             <option value="">All Roles</option>
             <option value="BA">BA Only</option>
             <option value="SUP">SUP Only</option>
             <option value="CAC">CAC Only</option>
           </select>
-          <input type="text" id="idTransferSearch" class="hrx-head-search" style="width:240px !important;" oninput="renderLoginIdTransferTable_()" placeholder="Search Unique ID, Name, Old/New ID, SP...">
         </div>
+        <div id="idTransferBadges" style="display:flex;align-items:center;gap:8px;font-size:12px;opacity:.82;"></div>
       </div>
-      <div class="hr-status-table-wrap" style="max-height:62vh;overflow:auto;">
-        <table class="hr-status-table ab-table">
+      <div class="sup-summary-table-wrap">
+        <table class="sup-summary-table">
           <thead>
             <tr>
               <th>SL</th>
@@ -3872,7 +3968,12 @@
       loadPortalAppearance();
       var dateInput = document.getElementById("adminDateFilter");
       var today = new Date();
-      dateInput.value = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-");
+      var todayIso = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-");
+      dateInput.value = todayIso;
+      var supStartEl = document.getElementById("supCacStartDate");
+      var supEndEl = document.getElementById("supCacEndDate");
+      if (supStartEl) supStartEl.value = todayIso;
+      if (supEndEl) supEndEl.value = todayIso;
       var yearSelect = document.getElementById("activeEmployeeYear");
       for (var year = 2025; year <= 2050; year++) {
         var yearOption = document.createElement("option");
@@ -6637,10 +6738,10 @@
       });
       loginIdTransferRowsCache_ = rows.slice();
       var actCnt = rows.filter(function(r) { return r.status !== "Inactive"; }).length;
+      var totEl = document.getElementById("idTransferTotalCount");
+      if (totEl) totEl.textContent = String(rows.length);
       if (badgesEl) {
-        badgesEl.innerHTML = '<span class="hrx-count-badge">Switched: ' + rows.length + '</span>'
-          + '<span class="hrx-count-badge">Active: ' + actCnt + '</span>'
-          + '<span class="hrx-count-badge">Inactive: ' + (rows.length - actCnt) + '</span>';
+        badgesEl.innerHTML = '<span>Active: <strong>' + actCnt + '</strong></span><span>&middot;</span><span>Inactive: <strong>' + (rows.length - actCnt) + '</strong></span>';
       }
       if (!rows.length) {
         tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:24px;opacity:.74;">No Login ID transfers found matching your filter.</td></tr>';
@@ -7850,6 +7951,7 @@
       });
       document.getElementById("executiveDashboardSection").classList.toggle("hidden", isActiveEmployeeReport);
       setReportControlHidden("activityDateControls", isActiveEmployeeReport || selectedType === "SUP_CAC");
+      setReportControlHidden("supCacTopDateControls", selectedType !== "SUP_CAC");
       setReportControlHidden("activitySalesPointControl", isActiveEmployeeReport);
       setReportControlHidden("activeEmployeeFilters", !isActiveEmployeeReport);
       setReportControlHidden("allEmployeePeriodsButton", !isActiveEmployeeReport);
