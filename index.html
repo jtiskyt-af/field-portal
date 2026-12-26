@@ -553,10 +553,18 @@
       background-image:linear-gradient(160deg, color-mix(in srgb, var(--remaining-main, #38bdf8) 8%, rgba(6,14,18,.38)), rgba(6,14,18,.26) 75%) !important;
       box-shadow:0 5px 16px rgba(0,0,0,.22), inset 4px 0 14px -7px var(--remaining-main, #38bdf8) !important;
     }
-    body[data-theme="white"] #adminSection .metric-card {
+    body[data-theme="white"] #adminSection .metric-card,
+    body[data-theme="white"] #adminSection .metric-card:nth-child(even) {
       background-image:linear-gradient(160deg, #ffffff, #f8fafc) !important;
       border-color:#cbd5e1 !important;
+      border-left-width:4px !important;
       box-shadow:0 2px 10px rgba(15,23,42,.08) !important;
+    }
+    body[data-theme="white"] #adminSection .metric-card:nth-child(odd) {
+      border-left-color:var(--theme-accent, #0f766e) !important;
+    }
+    body[data-theme="white"] #adminSection .metric-card:nth-child(even) {
+      border-left-color:var(--remaining-main, #475569) !important;
     }
     #adminSection .metric-card > small {
       display:flex !important; align-items:center !important; gap:7px !important;
@@ -570,7 +578,12 @@
       background:color-mix(in srgb, var(--remaining-main, #38bdf8) 11%, rgba(0,0,0,.16)) !important;
     }
     body[data-theme="white"] #adminSection .metric-card > small {
-      background:#f8fafc !important; border-bottom-color:#e2e8f0 !important; color:#0f172a !important;
+      background:color-mix(in srgb, var(--theme-accent, #0f766e) 8%, #ffffff) !important;
+      border-bottom-color:#e2e8f0 !important; color:#0f172a !important;
+    }
+    body[data-theme="white"] #adminSection .metric-card:nth-child(even) > small {
+      background:color-mix(in srgb, var(--remaining-main, #475569) 9%, #ffffff) !important;
+      border-bottom-color:#e2e8f0 !important; color:#0f172a !important;
     }
     #adminSection .metric-card > h3 {
       padding:10px 13px 12px !important; margin:0 !important;
@@ -1533,8 +1546,9 @@
       transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
     }
     .hr-kpi-card.alt {
-      border-left-color: #38bdf8 !important;
-      box-shadow: 0 6px 18px rgba(0,0,0,.22), inset 4px 0 14px -7px #38bdf8;
+      border-left-color: var(--remaining-main, #38bdf8) !important;
+      background-image: linear-gradient(160deg, color-mix(in srgb, var(--remaining-main, #38bdf8) 8%, rgba(6,14,18,.40)), rgba(6,14,18,.26) 75%) !important;
+      box-shadow: 0 6px 18px rgba(0,0,0,.22), inset 4px 0 14px -7px var(--remaining-main, #38bdf8);
     }
     .hr-kpi-card.warn {
       border-left-color: #fbbf24 !important;
@@ -1548,10 +1562,11 @@
       transform: translateY(-2px); border-color: var(--theme-accent, #10d3a1) !important;
       box-shadow: 0 10px 24px rgba(0,0,0,.28), inset 4px 0 16px -6px var(--theme-accent, #10d3a1);
     }
-    body[data-theme="white"] .hr-kpi-card {
+    body[data-theme="white"] .hr-kpi-card,
+    body[data-theme="white"] .hr-kpi-card.alt {
       background-image: linear-gradient(160deg, #ffffff, #f8fafc) !important;
       border-color: #cbd5e1 !important; border-left-width: 4px !important;
-      box-shadow: 0 2px 10px rgba(15,23,42,.08);
+      box-shadow: 0 2px 10px rgba(15,23,42,.08) !important;
     }
     .hr-kpi-head {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -1559,10 +1574,13 @@
       background: color-mix(in srgb, var(--theme-accent, #10d3a1) 11%, rgba(0,0,0,.15));
       border-bottom: 1px solid rgba(255,255,255,.07);
     }
-    .hr-kpi-card.alt .hr-kpi-head { background: rgba(56,189,248,.10); }
+    .hr-kpi-card.alt .hr-kpi-head { background: color-mix(in srgb, var(--remaining-main, #38bdf8) 11%, rgba(0,0,0,.15)); }
     .hr-kpi-card.warn .hr-kpi-head { background: rgba(251,191,36,.10); }
     .hr-kpi-card.danger .hr-kpi-head { background: rgba(248,113,113,.10); }
-    body[data-theme="white"] .hr-kpi-head { background: #f8fafc; border-bottom-color: #e2e8f0; }
+    body[data-theme="white"] .hr-kpi-head { background: color-mix(in srgb, var(--theme-accent, #0f766e) 8%, #ffffff); border-bottom-color: #e2e8f0; }
+    body[data-theme="white"] .hr-kpi-card.alt .hr-kpi-head { background: color-mix(in srgb, var(--remaining-main, #475569) 9%, #ffffff); }
+    body[data-theme="white"] .hr-kpi-card.warn .hr-kpi-head { background: rgba(251,191,36,.12); }
+    body[data-theme="white"] .hr-kpi-card.danger .hr-kpi-head { background: rgba(248,113,113,.12); }
     .hr-kpi-title-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .hr-kpi-ico {
       width: 18px; height: 18px; border-radius: 0; flex: none;
@@ -1570,7 +1588,7 @@
       background: transparent !important; border: 0 !important;
       color: var(--theme-accent, #10d3a1);
     }
-    .hr-kpi-card.alt .hr-kpi-ico { color: #38bdf8; }
+    .hr-kpi-card.alt .hr-kpi-ico { color: var(--remaining-main, #38bdf8); }
     .hr-kpi-card.warn .hr-kpi-ico { color: #fbbf24; }
     .hr-kpi-card.danger .hr-kpi-ico { color: #f87171; }
     .hr-kpi-ico svg { width: 16px; height: 16px; display: block; }
@@ -1590,7 +1608,7 @@
       letter-spacing: .25px; position: relative; z-index: 1;
     }
     .hr-kpi-val .mint { color: var(--theme-accent, #10d3a1); }
-    .hr-kpi-val .sky { color: #60a5fa; }
+    .hr-kpi-val .sky { color: var(--remaining-main, #60a5fa); }
     .hr-kpi-val .red { color: #f87171; }
     .hr-kpi-val .amber { color: #fbbf24; }
     .hr-kpi-val .sep { opacity: .45; margin: 0 5px; font-weight: 600; font-size: 22px; }
@@ -2266,49 +2284,49 @@
       border-color: color-mix(in srgb, var(--theme-accent) 55%, var(--theme-border)) !important;
       color: var(--theme-text) !important;
     }
-    /* Unified theme-matched translucent 2nd-color tables across all dashboard tabs & popups */
+    /* Unified theme-matched translucent 1st-color tables across all dashboard tabs & popups */
     body[data-theme] table {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 6%, transparent) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 5%, transparent) !important;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       color: var(--theme-text) !important;
-      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 28%, transparent) !important;
+      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 26%, transparent) !important;
     }
     body[data-theme] #adminSection table th,
     body[data-theme] table th {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 14%, rgba(10, 14, 20, 0.55)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 13%, rgba(10, 14, 20, 0.50)) !important;
       color: var(--portal-heading-color, var(--theme-text)) !important;
-      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 30%, transparent) !important;
-      border-bottom: 2px solid color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 72%, transparent) !important;
+      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 28%, transparent) !important;
+      border-bottom: 2px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 68%, transparent) !important;
     }
     body[data-theme] table td {
       background: transparent !important;
       color: var(--theme-text) !important;
-      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 20%, transparent) !important;
+      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 18%, transparent) !important;
     }
     body[data-theme] table tbody tr:nth-child(even) {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 5%, transparent) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 4%, transparent) !important;
     }
     body[data-theme] table tbody tr:hover {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 13%, transparent) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 12%, transparent) !important;
     }
     body[data-theme] .hr-status-table tbody tr.selected-row {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 18%, transparent) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 18%, transparent) !important;
     }
     body[data-theme] .ab-table th {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 16%, rgba(10, 14, 20, 0.62)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 15%, rgba(10, 14, 20, 0.56)) !important;
       color: var(--theme-text) !important;
-      border-bottom: 2px solid color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 75%, transparent) !important;
+      border-bottom: 2px solid color-mix(in srgb, var(--theme-accent, #10d3a1) 70%, transparent) !important;
     }
     body[data-theme] .ab-table tfoot td {
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 12%, rgba(10, 14, 20, 0.45)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 10%, rgba(10, 14, 20, 0.42)) !important;
       color: var(--theme-text) !important;
     }
     body[data-theme] .table-wrap,
     body[data-theme] .hr-status-table-wrap,
     body[data-theme] .sup-summary-table-wrap {
-      border-color: color-mix(in srgb, var(--remaining-main, var(--theme-border)) 28%, transparent) !important;
-      background: color-mix(in srgb, var(--remaining-main, var(--theme-accent)) 4%, transparent) !important;
+      border-color: color-mix(in srgb, var(--theme-accent, var(--theme-border)) 26%, transparent) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 3%, transparent) !important;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
@@ -2316,11 +2334,11 @@
     body[data-theme="white"] .table-wrap,
     body[data-theme="white"] .hr-status-table-wrap,
     body[data-theme="white"] .sup-summary-table-wrap {
-      background: color-mix(in srgb, var(--remaining-main, #0f766e) 5%, rgba(255, 255, 255, 0.78)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #0f766e) 4%, rgba(255, 255, 255, 0.80)) !important;
     }
     body[data-theme="white"] #adminSection table th,
     body[data-theme="white"] table th {
-      background: color-mix(in srgb, var(--remaining-main, #0f766e) 12%, rgba(255, 255, 255, 0.90)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #0f766e) 11%, rgba(255, 255, 255, 0.90)) !important;
       color: #0f172a !important;
     }
   </style>
