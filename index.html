@@ -1997,7 +1997,30 @@
     #adminSection button.attrition-breakdown-btn:hover {
       background: var(--theme-accent, #10d3a1) !important; color: #051316 !important;
     }
-    #attritionBreakdownModal.hidden { display: none !important; }
+    #attritionBreakdownModal.hidden, #changePasswordModal.hidden { display: none !important; }
+    .cp-modal-card {
+      width: min(440px, 94vw); border-radius: 14px; overflow: hidden;
+      background: var(--theme-panel, #0f1f26); color: var(--theme-text, #e8f3f1);
+      border: 1px solid var(--theme-border, rgba(45,212,191,.35));
+      box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    }
+    body[data-theme="white"] .cp-modal-card { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .cp-modal-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 11px; }
+    .cp-modal-body label { display: block; font-size: 12px; font-weight: 700; opacity: .86; margin-bottom: 4px; }
+    .cp-modal-body input[type="password"], .cp-modal-body input[type="text"] {
+      width: 100%; box-sizing: border-box; margin: 0; padding: 9px 11px; font-size: 13.5px; border-radius: 8px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)); background: rgba(0,0,0,.22); color: inherit;
+    }
+    body[data-theme="white"] .cp-modal-body input[type="password"],
+    body[data-theme="white"] .cp-modal-body input[type="text"] { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
+    body[data-theme] #changePasswordModal button.us-mini-btn,
+    #changePasswordModal button.us-mini-btn {
+      width: auto !important; margin: 0 !important; padding: 7px 13px !important; border-radius: 8px !important;
+      font-size: 12.5px !important; font-weight: 700 !important;
+      background: rgba(255,255,255,.08) !important; background-image: none !important; box-shadow: none !important;
+      color: var(--theme-text, #e8f3f1) !important; border: 1px solid var(--theme-border, rgba(255,255,255,.22)) !important;
+    }
+    body[data-theme="white"] #changePasswordModal button.us-mini-btn { background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
     body[data-theme] #attritionBreakdownModal button.hrx-excel-btn,
     #attritionBreakdownModal button.hrx-excel-btn {
       width: auto !important; margin: 0 !important; padding: 7px 13px !important;
@@ -2207,6 +2230,7 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button id="fieldLeaderHrButton" type="button" class="glass-filter-btn hidden" onclick="openFieldLeaderHrView_()">HR / Employee Data</button>
         <button id="myReportButton" type="button" class="glass-filter-btn" onclick="openMyReport()">My Report (7 Days, Fri off)</button>
+        <button id="fieldChangePassBtn" type="button" class="glass-filter-btn" onclick="openChangePasswordModal_('field')" title="Change your login password">&#128273; Password</button>
       </div>
     </div>
     <p>Logged in as: <b id="displayUser" style="color: #f0ad4e;"></b></p>
@@ -2302,7 +2326,7 @@
       </nav>
     </div>
     <div class="admin-header-line">
-      <span id="adminTopbarUserCluster" class="admin-topbar-right"><button id="adminQuickToolsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminQuickToolsModal_()" title="Daily Excel, Announcement & Employee Lookup">&#9889; Quick Tools</button><button id="adminUserSettingsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminUserSettingsModal()" title="Create & Manage Admin / Area Admin / Viewer Users"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Users &amp; Access</span></button><span class="admin-user-chip"><b id="adminWelcomeName">Admin</b><span id="adminRoleBadge" class="admin-role-pill hidden"></span></span><a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a></span>
+      <span id="adminTopbarUserCluster" class="admin-topbar-right"><button id="adminQuickToolsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminQuickToolsModal_()" title="Daily Excel, Announcement & Employee Lookup">&#9889; Quick Tools</button><button id="adminUserSettingsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminUserSettingsModal()" title="Create & Manage Admin / Area Admin / Viewer Users"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Users &amp; Access</span></button><button id="adminChangePassBtn" type="button" class="admin-users-trigger" onclick="openChangePasswordModal_('admin')" title="Change your own password">&#128273; Password</button><span class="admin-user-chip"><b id="adminWelcomeName">Admin</b><span id="adminRoleBadge" class="admin-role-pill hidden"></span></span><a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a></span>
       <div class="admin-filter-controls">
         <div id="activityDateControls">
           <label>Select Date:</label>
@@ -3131,7 +3155,7 @@
                 <span style="font-size:12px;opacity:.82;font-weight:700;" id="hrLeadersSpLabel">Sales Point: —</span>
               </div>
               <div id="hrBaLeadersWrap">
-                <div class="hr-leaders-grid">
+                <div class="hr-leaders-grid" id="hrBaLeadersGrid">
                   <div class="hr-leader-card role-cac-card">
                     <div class="hr-leader-photo" id="hrCacPhoto"><div class="hr-photo-empty">No Photo</div></div>
                     <div class="hr-leader-info">
@@ -3140,12 +3164,14 @@
                       <div class="hr-leader-meta" id="hrCacMeta"></div>
                     </div>
                   </div>
-                  <div class="hr-leader-card role-sup-card">
-                    <div class="hr-leader-photo" id="hrSupPhoto"><div class="hr-photo-empty">No Photo</div></div>
-                    <div class="hr-leader-info">
-                      <div class="hr-leader-role">SUP</div>
-                      <div class="hr-leader-name" id="hrSupName">Not Assigned</div>
-                      <div class="hr-leader-meta" id="hrSupMeta"></div>
+                  <div id="hrSupCardsSlot" style="display:grid;gap:14px;">
+                    <div class="hr-leader-card role-sup-card">
+                      <div class="hr-leader-photo" id="hrSupPhoto"><div class="hr-photo-empty">No Photo</div></div>
+                      <div class="hr-leader-info">
+                        <div class="hr-leader-role">SUP</div>
+                        <div class="hr-leader-name" id="hrSupName">Not Assigned</div>
+                        <div class="hr-leader-meta" id="hrSupMeta"></div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -3390,6 +3416,41 @@
           <tbody id="abTableBody"></tbody>
           <tfoot id="abTableFoot"></tfoot>
         </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Self-Service Change Password Modal (Admin & Field Users) -->
+  <div id="changePasswordModal" class="user-settings-backdrop hidden" aria-hidden="true" onclick="if(event.target===this) closeChangePasswordModal_()">
+    <div class="cp-modal-card">
+      <div class="sup-summary-modal-head">
+        <div>
+          <h3 style="margin:0;font-size:16px;color:var(--theme-accent,#10d3a1);">&#128273; Change Password</h3>
+          <div id="cpModalSub" style="font-size:12px;opacity:.78;margin-top:2px;">Update your account login password</div>
+        </div>
+        <button type="button" class="us-mini-btn" onclick="closeChangePasswordModal_()">&times; Close</button>
+      </div>
+      <div class="cp-modal-body">
+        <div>
+          <label for="cpCurrentPass">Current Password</label>
+          <input type="password" id="cpCurrentPass" autocomplete="current-password" placeholder="Enter current password">
+        </div>
+        <div>
+          <label for="cpNewPass">New Password (min 4 characters)</label>
+          <input type="password" id="cpNewPass" autocomplete="new-password" placeholder="Enter new password">
+        </div>
+        <div>
+          <label for="cpConfirmPass">Confirm New Password</label>
+          <input type="password" id="cpConfirmPass" autocomplete="new-password" placeholder="Re-enter new password" onkeydown="if(event.key==='Enter'){event.preventDefault();submitOwnPasswordChange_();}">
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:7px;font-weight:600;cursor:pointer;margin:0;">
+          <input type="checkbox" id="cpShowToggle" onchange="toggleCpVisibility_(this.checked)" style="width:auto;margin:0;"> Show passwords
+        </label>
+        <div id="cpStatusMsg" style="font-size:12.5px;font-weight:700;min-height:18px;"></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:2px;">
+          <button type="button" class="us-mini-btn" onclick="closeChangePasswordModal_()">Cancel</button>
+          <button type="button" id="cpSaveBtn" class="us-mini-btn" style="background:var(--theme-accent,#10d3a1) !important;color:#051316 !important;border-color:var(--theme-accent,#10d3a1) !important;" onclick="submitOwnPasswordChange_()">Update Password</button>
+        </div>
       </div>
     </div>
   </div>
@@ -5850,6 +5911,10 @@
       }
     }
 
+    function normalizePlaceKey_(val) {
+      return String(val || "").toLowerCase().replace(/[.,\-_/]+/g, " ").replace(/\s+/g, " ").trim();
+    }
+
     function renderHrSalesPointLeaders_(emp) {
       var salesPoint = emp ? (emp.salesPoint || "") : "";
       var desig = emp ? String(emp.designation || "").toUpperCase() : "";
@@ -5862,34 +5927,52 @@
       var chipsEl = document.getElementById("hrLeaderTeamChips");
 
       if (!emp || (desig !== "SUP" && desig !== "CAC")) {
-        if (titleEl) titleEl.textContent = "Sales Point Information (SUP & CAC)";
+        if (titleEl) titleEl.textContent = "Sales Point Information (CAC & SUP)";
         if (baWrap) baWrap.classList.remove("hidden");
         if (teamWrap) teamWrap.classList.add("hidden");
         var leadersMap = (adminDataCache && adminDataCache.salesPointLeaders) || {};
-        var pair = salesPoint ? (leadersMap[salesPoint.toLowerCase()] || {}) : {};
-        var fillSlot = function(roleKey, photoId, nameId, metaId) {
-          var leader = pair[roleKey];
-          var photoEl = document.getElementById(photoId);
-          var nameEl = document.getElementById(nameId);
-          var metaEl = document.getElementById(metaId);
-          if (!leader) {
-            if (photoEl) photoEl.innerHTML = '<div class="hr-photo-empty">No Photo</div>';
-            if (nameEl) nameEl.textContent = "Not Assigned";
-            if (metaEl) metaEl.textContent = "";
-            return;
+        var pair = salesPoint ? (leadersMap[salesPoint.toLowerCase()] || leadersMap[normalizePlaceKey_(salesPoint)] || {}) : {};
+        var cac = pair.cac || null;
+        var cacPhotoEl = document.getElementById("hrCacPhoto");
+        var cacNameEl = document.getElementById("hrCacName");
+        var cacMetaEl = document.getElementById("hrCacMeta");
+        if (!cac) {
+          if (cacPhotoEl) cacPhotoEl.innerHTML = '<div class="hr-photo-empty">No Photo</div>';
+          if (cacNameEl) cacNameEl.textContent = "Not Assigned";
+          if (cacMetaEl) cacMetaEl.textContent = "";
+        } else {
+          if (cacPhotoEl) {
+            cacPhotoEl.innerHTML = cac.profilePictureUrl
+              ? '<img src="' + escapeHtml_(getDirectImageUrl(cac.profilePictureUrl)) + '" alt="CAC photo" onclick="showImageZoom(this)">'
+              : '<div class="hr-photo-empty">No Photo</div>';
           }
-          if (photoEl) {
-            if (leader.profilePictureUrl) {
-              photoEl.innerHTML = '<img src="' + escapeHtml_(getDirectImageUrl(leader.profilePictureUrl)) + '" alt="' + roleKey.toUpperCase() + ' photo" onclick="showImageZoom(this)">';
-            } else {
-              photoEl.innerHTML = '<div class="hr-photo-empty">No Photo</div>';
-            }
+          if (cacNameEl) cacNameEl.textContent = cac.name || cac.loginID || "—";
+          if (cacMetaEl) cacMetaEl.textContent = [cac.loginID, cac.phoneNumber].filter(Boolean).join(" · ");
+        }
+        // Multi-SUP support: show all active SUPs at this Sales Point (fallback to pair.sup)
+        var supList = Array.isArray(pair.sups) && pair.sups.length
+          ? pair.sups.filter(function(s) { return s.status !== "Inactive"; })
+          : [];
+        if (!supList.length && Array.isArray(pair.sups) && pair.sups.length) supList = [pair.sups[0]];
+        if (!supList.length && pair.sup) supList = [pair.sup];
+        var supSlot = document.getElementById("hrSupCardsSlot");
+        if (supSlot) {
+          if (!supList.length) {
+            supSlot.innerHTML = '<div class="hr-leader-card role-sup-card"><div class="hr-leader-photo"><div class="hr-photo-empty">No Photo</div></div><div class="hr-leader-info"><div class="hr-leader-role">SUP</div><div class="hr-leader-name">Not Assigned</div><div class="hr-leader-meta"></div></div></div>';
+          } else {
+            supSlot.innerHTML = supList.map(function(s, idx) {
+              var photoHtml = s.profilePictureUrl
+                ? '<img src="' + escapeHtml_(getDirectImageUrl(s.profilePictureUrl)) + '" alt="SUP photo" onclick="showImageZoom(this)">'
+                : '<div class="hr-photo-empty">No Photo</div>';
+              var roleTag = supList.length > 1 ? ("SUP " + (idx + 1)) : "SUP";
+              var meta = [s.loginID, s.phoneNumber].filter(Boolean).join(" · ");
+              return '<div class="hr-leader-card role-sup-card"><div class="hr-leader-photo">' + photoHtml + '</div>'
+                + '<div class="hr-leader-info"><div class="hr-leader-role">' + roleTag + '</div>'
+                + '<div class="hr-leader-name">' + escapeHtml_(s.name || s.loginID || "—") + '</div>'
+                + '<div class="hr-leader-meta">' + escapeHtml_(meta) + '</div></div></div>';
+            }).join("");
           }
-          if (nameEl) nameEl.textContent = leader.name || leader.loginID || "—";
-          if (metaEl) metaEl.textContent = [leader.loginID, leader.phoneNumber].filter(Boolean).join(" · ");
-        };
-        fillSlot("sup", "hrSupPhoto", "hrSupName", "hrSupMeta");
-        fillSlot("cac", "hrCacPhoto", "hrCacName", "hrCacMeta");
+        }
         return;
       }
 
@@ -5902,12 +5985,13 @@
       var leadersMap = (adminDataCache && adminDataCache.salesPointLeaders) || {};
       var empLoginKey = String(emp.loginID || "").trim().toLowerCase();
 
-      // Collect EVERY Sales Point assigned to this SUP or CAC (not just the single primary salesPoint!)
+      // Collect EVERY Sales Point assigned to this SUP or CAC (normalized so B.Baria === B,baria)
       var assignedSpMap = {};
       var addSp = function(spRaw) {
         String(spRaw || "").split(",").forEach(function(part) {
           var s = part.trim();
-          if (s) assignedSpMap[s.toLowerCase()] = s;
+          var nk = normalizePlaceKey_(s);
+          if (nk && !assignedSpMap[nk]) assignedSpMap[nk] = s;
         });
       };
       addSp(salesPoint);
@@ -5945,7 +6029,7 @@
         var inactiveList = [];
         var seenUnique = {};
         allProfiles.forEach(function(p) {
-          var spK = String(p.salesPoint || "").trim().toLowerCase();
+          var spK = normalizePlaceKey_(p.salesPoint);
           if (!assignedSpMap[spK] || String(p.designation || "").toUpperCase() !== roleTarget) return;
           var uk = String(p.uniqueCode || p.loginID || "").toLowerCase();
           if (!uk || seenUnique[uk]) return;
@@ -7418,6 +7502,81 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    var cpContextMode_ = "admin";
+
+    function openChangePasswordModal_(mode) {
+      cpContextMode_ = mode === "field" ? "field" : "admin";
+      var modal = document.getElementById("changePasswordModal");
+      if (!modal) return;
+      ["cpCurrentPass", "cpNewPass", "cpConfirmPass"].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) { el.value = ""; el.type = "password"; }
+      });
+      var chk = document.getElementById("cpShowToggle");
+      if (chk) chk.checked = false;
+      var msg = document.getElementById("cpStatusMsg");
+      if (msg) { msg.textContent = ""; msg.style.color = ""; }
+      var uid = cpContextMode_ === "admin" ? (sessionStorage.getItem("adminUserID") || "") : (currentUserID || "");
+      var sub = document.getElementById("cpModalSub");
+      if (sub) sub.textContent = "Account: " + (uid || "Current User");
+      modal.classList.remove("hidden");
+      modal.setAttribute("aria-hidden", "false");
+      setTimeout(function() { var c = document.getElementById("cpCurrentPass"); if (c) c.focus(); }, 60);
+    }
+
+    function closeChangePasswordModal_() {
+      var modal = document.getElementById("changePasswordModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function toggleCpVisibility_(show) {
+      ["cpCurrentPass", "cpNewPass", "cpConfirmPass"].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.type = show ? "text" : "password";
+      });
+    }
+
+    function submitOwnPasswordChange_() {
+      var cur = String((document.getElementById("cpCurrentPass") || {}).value || "").trim();
+      var next = String((document.getElementById("cpNewPass") || {}).value || "").trim();
+      var conf = String((document.getElementById("cpConfirmPass") || {}).value || "").trim();
+      var msg = document.getElementById("cpStatusMsg");
+      var btn = document.getElementById("cpSaveBtn");
+      var setMsg = function(text, isErr) {
+        if (!msg) return;
+        msg.textContent = text;
+        msg.style.color = isErr ? "#f87171" : "#34d399";
+      };
+      if (!cur) { setMsg("Please enter your current password.", true); return; }
+      if (next.length < 4) { setMsg("New password must be at least 4 characters.", true); return; }
+      if (next !== conf) { setMsg("New password and confirm password do not match.", true); return; }
+      if (next === cur) { setMsg("New password must be different from current password.", true); return; }
+
+      var uid = cpContextMode_ === "admin" ? (sessionStorage.getItem("adminUserID") || "") : (currentUserID || "");
+      var tok = cpContextMode_ === "admin" ? (sessionStorage.getItem("adminSessionToken") || "") : (currentSessionToken || "");
+      if (!uid || !tok) { setMsg("Session expired. Please log in again.", true); return; }
+      if (btn) { btn.disabled = true; btn.textContent = "Updating..."; }
+      setMsg("Updating password...", false);
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (btn) { btn.disabled = false; btn.textContent = "Update Password"; }
+          if (res && res.success) {
+            setMsg("Password updated successfully!", false);
+            setTimeout(closeChangePasswordModal_, 1100);
+          } else {
+            setMsg((res && res.error) || "Could not update password.", true);
+          }
+        })
+        .withFailureHandler(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = "Update Password"; }
+          setMsg(String((err && err.message) || err || "Failed to update password."), true);
+        })
+        .changeOwnPassword(uid, tok, cur, next);
     }
 
     function toggleAttritionCharts_() {
