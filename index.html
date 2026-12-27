@@ -1711,6 +1711,24 @@
     #supCacTopDateControls .sup-range-field { display:inline-flex; align-items:center; gap:5px; margin:0; font-size:12px; font-weight:700; }
     #supCacTopDateControls input[type="date"] { width:130px !important; min-width:124px; height:30px; padding:4px 7px !important; margin:0; }
     /* SUP / CAC Date-wise Summary Popup KPI Strip & <3 Alert Highlight */
+    .ts-dot-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 7px 0 8px;
+    }
+    .ts-dot-label { font-size: 10.5px; opacity: .72; font-weight: 700; margin-right: 2px; }
+    .ts-dot-btn {
+      width: 19px !important; height: 19px !important; min-width: 19px !important;
+      padding: 0 !important; margin: 0 !important; border-radius: 50% !important;
+      border: 2px solid rgba(255,255,255,.35) !important; cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,.35) !important;
+      transition: transform .13s ease, box-shadow .13s ease, border-color .13s ease !important;
+    }
+    .ts-dot-btn:hover { transform: scale(1.18) !important; border-color: #ffffff !important; }
+    .ts-dot-btn.active {
+      border-color: var(--theme-accent, #10d3a1) !important;
+      box-shadow: 0 0 0 2px var(--theme-accent, #10d3a1), 0 2px 6px rgba(0,0,0,.4) !important;
+      transform: scale(1.14) !important;
+    }
+    body[data-theme="white"] .ts-dot-btn { border-color: rgba(15,23,42,.28) !important; }
     .sup-sum-kpi-row {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
       padding: 12px 18px 4px;
@@ -2578,6 +2596,24 @@
     #supCacTopDateControls .sup-range-field { display:inline-flex; align-items:center; gap:5px; margin:0; font-size:12px; font-weight:700; }
     #supCacTopDateControls input[type="date"] { width:130px !important; min-width:124px; height:30px; padding:4px 7px !important; margin:0; }
     /* SUP / CAC Date-wise Summary Popup KPI Strip & <3 Alert Highlight */
+    .ts-dot-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 7px 0 8px;
+    }
+    .ts-dot-label { font-size: 10.5px; opacity: .72; font-weight: 700; margin-right: 2px; }
+    .ts-dot-btn {
+      width: 19px !important; height: 19px !important; min-width: 19px !important;
+      padding: 0 !important; margin: 0 !important; border-radius: 50% !important;
+      border: 2px solid rgba(255,255,255,.35) !important; cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,.35) !important;
+      transition: transform .13s ease, box-shadow .13s ease, border-color .13s ease !important;
+    }
+    .ts-dot-btn:hover { transform: scale(1.18) !important; border-color: #ffffff !important; }
+    .ts-dot-btn.active {
+      border-color: var(--theme-accent, #10d3a1) !important;
+      box-shadow: 0 0 0 2px var(--theme-accent, #10d3a1), 0 2px 6px rgba(0,0,0,.4) !important;
+      transform: scale(1.14) !important;
+    }
+    body[data-theme="white"] .ts-dot-btn { border-color: rgba(15,23,42,.28) !important; }
     .sup-sum-kpi-row {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
       padding: 12px 18px 4px;
@@ -4612,188 +4648,314 @@
         }).join("");
       };
 
+      var tsExtractedDots_ = [];
+      var tsLastImageMood_ = { isLight: false, isMono: false };
+
+      function rgbToHex_(r, g, b) {
+        var c = function(v) { return Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0"); };
+        return "#" + c(r) + c(g) + c(b);
+      }
+
+      function buildThemeVariantFromDot_(cardIdx, dot, altDot, isLightMood) {
+        var hsl = rgbToHsl(dot.r, dot.g, dot.b);
+        var altHsl = altDot ? rgbToHsl(altDot.r, altDot.g, altDot.b) : null;
+        var isMonoDot = hsl.s < 0.12;
+        var altIsMono = !altHsl || altHsl.s < 0.12;
+        var h1 = Math.round(hsl.h);
+        var s1 = Math.max(34, Math.min(78, Math.round(hsl.s * 100)));
+        var l1 = Math.round(hsl.l * 100);
+        var accDark = isMonoDot ? (l1 >= 55 ? "#ffffff" : "#e4e4e7") : hslToHex(h1, s1, Math.max(56, Math.min(72, l1 + 8)));
+        var accLight = isMonoDot ? "#111827" : hslToHex(h1, Math.min(82, s1 + 8), 35);
+        var btnDark = isMonoDot ? "#3f3f46" : hslToHex(h1, s1, 40);
+        var h2 = altHsl ? Math.round(altHsl.h) : ((h1 + 36) % 360);
+        var s2 = altHsl ? Math.max(36, Math.min(76, Math.round(altHsl.s * 100))) : 24;
+        var altDark = altIsMono ? "#a1a1aa" : hslToHex(h2, s2, 62);
+        var altLight = altIsMono ? "#475569" : hslToHex(h2, s2, 36);
+
+        if (cardIdx === 0) {
+          if (isMonoDot && !isLightMood) {
+            return {
+              name: "1. Pure Obsidian & White",
+              desc: "True monochrome black + crisp white accent",
+              isLight: false,
+              bg: "radial-gradient(circle at 50% 0%, #1a1a1d 0%, #050506 72%)",
+              panel: "#0d0d10",
+              tile: "linear-gradient(145deg, #16161a, #0a0a0d)",
+              accent: "#ffffff",
+              border: "rgba(255,255,255,0.22)",
+              text: "#f4f4f5",
+              button: "linear-gradient(135deg, #27272a, #52525b)",
+              optionBg: "#111114",
+              chartMain: "#f4f4f5",
+              chartAlt: "#71717a",
+              chartWarn: "#d4d4d8",
+              previewBg: "#060608",
+              previewPanel: "#121216"
+            };
+          }
+          if (isLightMood) {
+            return {
+              name: isMonoDot ? "1. Monochrome Daylight" : "1. Main Color Daylight",
+              desc: isMonoDot ? "Crisp white canvas + jet-black accent" : "Image's 1st main color · soft tinted light canvas",
+              isLight: true,
+              bg: isMonoDot ? "#f8fafc" : hslToHex(h1, Math.min(30, s1), 94),
+              panel: "#ffffff",
+              tile: isMonoDot ? "#f1f5f9" : hslToHex(h1, Math.min(24, s1), 97),
+              accent: accLight,
+              border: isMonoDot ? "#cbd5e1" : hslToHex(h1, Math.min(28, s1), 80),
+              text: "#0f172a",
+              button: "linear-gradient(135deg, " + accLight + ", " + (isMonoDot ? "#334155" : hslToHex(h1, s1, 45)) + ")",
+              optionBg: "#ffffff",
+              chartMain: accLight,
+              chartAlt: altLight,
+              chartWarn: "#b45309",
+              previewBg: isMonoDot ? "#f1f5f9" : hslToHex(h1, Math.min(30, s1), 93),
+              previewPanel: "#ffffff"
+            };
+          }
+          return {
+            name: "1. Main Color Glass",
+            desc: "Image's 1st true color · rich brand-infused dark glass",
+            isLight: false,
+            bg: "radial-gradient(circle at 18% 10%, " + hslToHex(h1, Math.min(48, s1), 17) + ", " + hslToHex(h1, Math.min(34, s1), 8) + " 68%)",
+            panel: hslToHex(h1, Math.min(28, s1), 12),
+            tile: "linear-gradient(145deg, " + hslToHex(h1, Math.min(32, s1), 16) + ", " + hslToHex(h1, Math.min(26, s1), 9) + ")",
+            accent: accDark,
+            border: accDark + "58",
+            text: "#f1f5f9",
+            button: "linear-gradient(135deg, " + btnDark + ", " + accDark + ")",
+            optionBg: hslToHex(h1, Math.min(28, s1), 12),
+            chartMain: accDark,
+            chartAlt: altDark,
+            chartWarn: accDark,
+            previewBg: hslToHex(h1, Math.min(36, s1), 10),
+            previewPanel: hslToHex(h1, Math.min(30, s1), 15)
+          };
+        }
+
+        if (cardIdx === 1) {
+          if (isMonoDot) {
+            return {
+              name: "2. Graphite & Silver Glass",
+              desc: "Refined dark graphite + platinum silver glow",
+              isLight: false,
+              bg: "radial-gradient(circle at 25% 10%, #242429 0%, #0d0d10 70%)",
+              panel: "#16161b",
+              tile: "linear-gradient(145deg, #202026, #121216)",
+              accent: "#e4e4e7",
+              border: "rgba(228,228,231,0.24)",
+              text: "#f4f4f5",
+              button: "linear-gradient(135deg, #3f3f46, #71717a)",
+              optionBg: "#18181c",
+              chartMain: "#e4e4e7",
+              chartAlt: "#71717a",
+              chartWarn: "#a1a1aa",
+              previewBg: "#111115",
+              previewPanel: "#1c1c22"
+            };
+          }
+          return {
+            name: "2. Secondary Color Edition",
+            desc: "Selected true color · deep executive surface",
+            isLight: false,
+            bg: "radial-gradient(circle at 22% 12%, " + hslToHex(h1, Math.min(40, s1), 16) + ", " + hslToHex(h1, Math.min(26, s1), 8) + " 68%)",
+            panel: hslToHex(h1, Math.min(24, s1), 12),
+            tile: "linear-gradient(145deg, " + hslToHex(h1, Math.min(28, s1), 16) + ", " + hslToHex(h1, Math.min(22, s1), 10) + ")",
+            accent: accDark,
+            border: accDark + "54",
+            text: "#f3f4f6",
+            button: "linear-gradient(135deg, " + btnDark + ", " + accDark + ")",
+            optionBg: hslToHex(h1, Math.min(24, s1), 12),
+            chartMain: accDark,
+            chartAlt: altDark,
+            chartWarn: accDark,
+            previewBg: hslToHex(h1, Math.min(32, s1), 10),
+            previewPanel: hslToHex(h1, Math.min(26, s1), 15)
+          };
+        }
+
+        // Card 3: Clean Slate Contrast (or Monochrome Daylight if mono dark image)
+        if (isMonoDot && !isLightMood) {
+          return {
+            name: "3. Monochrome Daylight",
+            desc: "Clean white corporate surface + jet-black accent",
+            isLight: true,
+            bg: "#f4f4f5",
+            panel: "#ffffff",
+            tile: "#f8fafc",
+            accent: "#18181b",
+            border: "#d4d4d8",
+            text: "#09090b",
+            button: "linear-gradient(135deg, #18181b, #3f3f46)",
+            optionBg: "#ffffff",
+            chartMain: "#18181b",
+            chartAlt: "#71717a",
+            chartWarn: "#52525b",
+            previewBg: "#f4f4f5",
+            previewPanel: "#ffffff"
+          };
+        }
+        return {
+          name: "3. Clean Slate Contrast",
+          desc: "Clean charcoal slate + selected color accent",
+          isLight: false,
+          bg: isMonoDot ? "linear-gradient(160deg, #141418 0%, #09090c 100%)" : ("radial-gradient(circle at 80% 10%, " + hslToHex(h1, Math.min(22, s1), 13) + ", #0d1117 68%)"),
+          panel: "rgba(20, 24, 31, 0.94)",
+          tile: "linear-gradient(145deg, rgba(255,255,255,0.05), rgba(14,18,24,0.9))",
+          accent: accDark,
+          border: isMonoDot ? "rgba(255,255,255,0.22)" : (accDark + "4d"),
+          text: "#eef2f6",
+          button: "linear-gradient(135deg, " + btnDark + ", " + accDark + ")",
+          optionBg: "#141921",
+          chartMain: accDark,
+          chartAlt: altDark,
+          chartWarn: accDark,
+          previewBg: "#0d1117",
+          previewPanel: "#161d27"
+        };
+      }
+
+      window.renderThemeSuggestionCards_ = function() {
+        var grid = document.getElementById("tsSuggestionsGrid");
+        if (!grid || !tsGeneratedSuggestions_.length) return;
+        grid.innerHTML = tsGeneratedSuggestions_.map(function(s, idx) {
+          var miniHtml = '<div class="ts-mini-dash" style="background:' + s.previewBg + ';border-color:' + s.border + ';color:' + s.text + ';">'
+            + '<div class="ts-mini-top" style="background:' + s.previewPanel + ';border:1px solid ' + s.border + ';">'
+            + '<span style="font-size:9px;font-weight:900;color:' + s.accent + ';">PORTAL</span>'
+            + '<span style="padding:1px 6px;border-radius:99px;font-size:8px;font-weight:800;background:' + s.accent + ';color:' + (s.isLight ? "#ffffff" : "#071014") + ';">Active</span>'
+            + '</div>'
+            + '<div class="ts-mini-kpis">'
+            + '<div class="ts-mini-kpi" style="background:' + s.previewPanel + ';border:1px solid ' + s.border + ';border-left:3px solid ' + s.accent + ';"><div style="opacity:.7;font-size:7px;">TOTAL</div><div style="color:' + s.accent + ';font-size:11px;">292</div></div>'
+            + '<div class="ts-mini-kpi" style="background:' + s.previewPanel + ';border:1px solid ' + s.border + ';border-left:3px solid ' + (s.chartAlt || s.accent) + ';"><div style="opacity:.7;font-size:7px;">VISITS</div><div style="color:' + (s.chartAlt || s.accent) + ';font-size:11px;">416</div></div>'
+            + '<div class="ts-mini-kpi" style="background:' + s.previewPanel + ';border:1px solid ' + s.border + ';border-left:3px solid ' + s.accent + ';"><div style="opacity:.7;font-size:7px;">RATE</div><div style="color:' + s.accent + ';font-size:11px;">89%</div></div>'
+            + '</div>'
+            + '<div class="ts-mini-rows"><div class="ts-mini-row" style="background:' + s.accent + ';width:100%;opacity:.35;"></div><div class="ts-mini-row" style="background:' + s.text + ';width:82%;"></div><div class="ts-mini-row" style="background:' + s.text + ';width:66%;"></div></div>'
+            + '</div>';
+          var dotsHtml = tsExtractedDots_.length ? ('<div class="ts-dot-row"><span class="ts-dot-label">Color:</span>' + tsExtractedDots_.map(function(d, dIdx) {
+            var isAct = (s._dotIdx === dIdx) ? " active" : "";
+            return '<button type="button" class="ts-dot-btn' + isAct + '" style="background:' + d.hex + ' !important;" title="Use ' + d.hex + ' for Card ' + (idx + 1) + '" onclick="pickThemeCardDot_(' + idx + ',' + dIdx + ')"></button>';
+          }).join("") + '</div>') : "";
+          return '<div class="ts-card" style="cursor:default;">'
+            + '<div style="font-weight:800;font-size:13px;">' + escapeHtml_(s.name) + '</div>'
+            + '<div style="font-size:11px;opacity:.76;">' + escapeHtml_(s.desc) + '</div>'
+            + miniHtml
+            + dotsHtml
+            + '<div style="display:flex;gap:6px;flex-wrap:wrap;">'
+            + '<button type="button" class="qt-secondary-btn" style="padding:5px 10px !important;font-size:11.5px !important;" onclick="previewGeneratedTheme_(' + idx + ')">Preview</button>'
+            + '<button type="button" class="qt-action-btn" style="padding:5px 10px !important;font-size:11.5px !important;" onclick="applyAndSaveGeneratedTheme_(' + idx + ')">Apply &amp; Save</button>'
+            + '</div></div>';
+        }).join("");
+      };
+
+      window.pickThemeCardDot_ = function(cardIdx, dotIdx) {
+        var dot = tsExtractedDots_[dotIdx];
+        if (!dot) return;
+        var altDot = tsExtractedDots_.find(function(d, i) {
+          if (i === dotIdx) return false;
+          var dist = Math.hypot(d.r - dot.r, d.g - dot.g, d.b - dot.b);
+          return dist >= 55;
+        }) || tsExtractedDots_[dotIdx === 0 ? 1 : 0] || dot;
+        var updated = buildThemeVariantFromDot_(cardIdx, dot, altDot, tsLastImageMood_.isLight);
+        updated._dotIdx = dotIdx;
+        tsGeneratedSuggestions_[cardIdx] = updated;
+        window.renderThemeSuggestionCards_();
+      };
+
       var reader = new FileReader();
       reader.onload = function(e) {
         var img = new Image();
         img.onload = function() {
           if (thumb) { thumb.src = e.target.result; thumb.style.display = "inline-block"; }
           var c = document.createElement("canvas");
-          c.width = 72; c.height = 72;
+          c.width = 64; c.height = 64;
           var ctx = c.getContext("2d");
-          ctx.drawImage(img, 0, 0, 72, 72);
-          var px = ctx.getImageData(0, 0, 72, 72).data;
+          ctx.drawImage(img, 0, 0, 64, 64);
+          var px = ctx.getImageData(0, 0, 64, 64).data;
 
-          var totalPx = 0, lightPx = 0, darkPx = 0;
-          var lightR = 0, lightG = 0, lightB = 0;
-          var darkR = 0, darkG = 0, darkB = 0;
-          var hueBins = {};
-
+          var samples = [];
+          var totalPx = 0, lightPx = 0, darkPx = 0, chromPx = 0;
           for (var i = 0; i < px.length; i += 4) {
             if (px[i + 3] < 180) continue;
             totalPx++;
             var r = px[i], g = px[i + 1], b = px[i + 2];
             var hsl = rgbToHsl(r, g, b);
-            if (hsl.l >= 0.72) {
-              lightPx++; lightR += r; lightG += g; lightB += b;
-            } else if (hsl.l <= 0.25) {
-              darkPx++; darkR += r; darkG += g; darkB += b;
-            }
-            // Collect real chromatic colors present in the image using CIRCULAR hue averaging (prevents Red 358° + 2° wrapping to Yellow!)
-            if (hsl.s >= 0.16 && hsl.l >= 0.14 && hsl.l <= 0.88) {
-              var bin = (Math.round(hsl.h / 12) * 12) % 360;
-              if (!hueBins[bin]) hueBins[bin] = { cosSum: 0, sinSum: 0, sSum: 0, lSum: 0, w: 0, count: 0 };
-              var weight = (0.35 + Math.pow(hsl.s, 1.4) * 2.6) * (1 - Math.abs(hsl.l - 0.50) * 0.7);
-              var rad = (hsl.h * Math.PI) / 180;
-              hueBins[bin].cosSum += Math.cos(rad) * weight;
-              hueBins[bin].sinSum += Math.sin(rad) * weight;
-              hueBins[bin].sSum += hsl.s * weight;
-              hueBins[bin].lSum += hsl.l * weight;
-              hueBins[bin].w += weight;
-              hueBins[bin].count++;
-            }
+            if (hsl.l >= 0.72) lightPx++;
+            else if (hsl.l <= 0.24) darkPx++;
+            if (hsl.s >= 0.14 && hsl.l >= 0.10 && hsl.l <= 0.90) chromPx++;
+            samples.push([r, g, b]);
           }
 
           var lightRatio = totalPx ? (lightPx / totalPx) : 0;
-          var avgL = totalPx ? ((lightPx * 0.85 + (totalPx - lightPx - darkPx) * 0.55 + darkPx * 0.15) / totalPx) : 0.4;
-          var isLightImage = lightRatio >= 0.30 || avgL >= 0.56;
+          var chromRatio = totalPx ? (chromPx / totalPx) : 0;
+          var isMonoImage = chromRatio < 0.04;
+          var isLightImage = lightRatio >= 0.34;
+          tsLastImageMood_ = { isLight: isLightImage, isMono: isMonoImage };
 
-          var ranked = Object.keys(hueBins).map(function(k) {
-            var bk = hueBins[k];
-            var avgHue = (Math.round((Math.atan2(bk.sinSum, bk.cosSum) * 180) / Math.PI) + 360) % 360;
-            return {
-              h: avgHue,
-              s: Math.round((bk.sSum / bk.w) * 100),
-              l: Math.round((bk.lSum / bk.w) * 100),
-              w: bk.w,
-              count: bk.count
-            };
-          }).sort(function(a, b) { return b.w - a.w; });
+          // K-Means Clustering (K=6, 8 iterations) on ALL true image pixels
+          var K = Math.min(6, Math.max(1, samples.length));
+          var centroids = [];
+          var step = Math.max(1, Math.floor(samples.length / K));
+          for (var k = 0; k < K; k++) centroids.push(samples[Math.min(k * step, samples.length - 1)].slice());
+          var counts = new Array(K).fill(0);
+          for (var iter = 0; iter < 8; iter++) {
+            var sums = Array.from({ length: K }, function() { return [0, 0, 0]; });
+            counts = new Array(K).fill(0);
+            for (var s = 0; s < samples.length; s++) {
+              var p = samples[s], best = 0, bestD = 1e12;
+              for (var j = 0; j < K; j++) {
+                var dr = p[0] - centroids[j][0], dg = p[1] - centroids[j][1], db = p[2] - centroids[j][2];
+                var d2 = dr * dr + dg * dg + db * db;
+                if (d2 < bestD) { bestD = d2; best = j; }
+              }
+              sums[best][0] += p[0]; sums[best][1] += p[1]; sums[best][2] += p[2]; counts[best]++;
+            }
+            for (var j2 = 0; j2 < K; j2++) {
+              if (counts[j2] > 0) {
+                centroids[j2] = [sums[j2][0] / counts[j2], sums[j2][1] / counts[j2], sums[j2][2] / counts[j2]];
+              }
+            }
+          }
 
-          var c1 = ranked[0] || { h: 215, s: 24, l: 55 };
-          // Pick a genuinely distinct 2nd REAL color actually found in the image
-          var c2 = ranked.find(function(x) {
-            var diff = Math.abs(x.h - c1.h);
-            return Math.min(diff, 360 - diff) >= 28 && x.count >= 3;
-          }) || null;
+          // Build distinct real dots (merge near-duplicates within RGB distance < 26)
+          var rawDots = centroids.map(function(ct, ci) {
+            var hsl = rgbToHsl(ct[0], ct[1], ct[2]);
+            var isSkin = hsl.h >= 12 && hsl.h <= 38 && hsl.s >= 0.16 && hsl.s <= 0.62 && hsl.l >= 0.48 && hsl.l <= 0.86;
+            var score = counts[ci] * (isMonoImage ? 1 : (0.5 + hsl.s * 2.4)) * (isSkin ? 0.35 : 1);
+            return { r: ct[0], g: ct[1], b: ct[2], hex: rgbToHex_(ct[0], ct[1], ct[2]), count: counts[ci], hsl: hsl, score: score };
+          }).filter(function(d) { return d.count > 0; }).sort(function(a, b) { return b.score - a.score; });
 
-          // Keep real natural saturation
-          var sat1 = Math.max(36, Math.min(78, c1.s));
-          var acc1Dark = hslToHex(c1.h, sat1, Math.max(56, Math.min(72, c1.l + 6)));
-          var acc1Light = hslToHex(c1.h, Math.min(80, sat1 + 6), 36);
-          var btn1Dark = hslToHex(c1.h, sat1, 42);
+          var distinctDots = [];
+          rawDots.forEach(function(d) {
+            var tooClose = distinctDots.some(function(ex) { return Math.hypot(ex.r - d.r, ex.g - d.g, ex.b - d.b) < 26; });
+            if (!tooClose) distinctDots.push(d);
+          });
+          if (!distinctDots.length) distinctDots.push({ r: 18, g: 18, b: 20, hex: "#121214", count: 1, hsl: { h: 0, s: 0, l: 0.08 }, score: 1 });
+          tsExtractedDots_ = distinctDots.slice(0, 6);
 
-          // 2nd real color from the image (or harmonious warm/cool silver-tint if single-hue)
-          var hasC2 = !!c2;
-          var h2 = hasC2 ? c2.h : ((c1.h + 32) % 360);
-          var sat2 = hasC2 ? Math.max(40, Math.min(76, c2.s)) : 28;
-          var acc2Dark = hasC2 ? hslToHex(h2, sat2, 60) : hslToHex(h2, 24, 70);
-          var acc2Light = hasC2 ? hslToHex(h2, sat2, 36) : "#1e293b";
-          var btn2Dark = hasC2 ? hslToHex(h2, sat2, 40) : hslToHex(h2, 26, 44);
+          var idx1 = 0;
+          var idx2 = tsExtractedDots_.findIndex(function(d, i) {
+            if (i === 0) return false;
+            var d0 = tsExtractedDots_[0];
+            return Math.hypot(d.r - d0.r, d.g - d0.g, d.b - d0.b) >= 48;
+          });
+          if (idx2 < 0) idx2 = tsExtractedDots_.length > 1 ? 1 : 0;
 
-          // 1st Theme: Image's 1st / Main Color
-          var theme1 = isLightImage ? {
-            name: "1. Main Color Daylight",
-            desc: "Image's 1st main color · soft tinted light canvas",
-            isLight: true,
-            bg: hslToHex(c1.h, Math.min(34, sat1), 94),
-            panel: "#ffffff",
-            tile: hslToHex(c1.h, Math.min(26, sat1), 97),
-            accent: acc1Light,
-            border: hslToHex(c1.h, Math.min(28, sat1), 80),
-            text: "#0f172a",
-            button: "linear-gradient(135deg, " + acc1Light + ", " + hslToHex(c1.h, sat1, 46) + ")",
-            optionBg: "#ffffff",
-            chartMain: acc1Light,
-            chartAlt: hasC2 ? acc2Light : "#334155",
-            chartWarn: "#b45309",
-            previewBg: hslToHex(c1.h, Math.min(34, sat1), 93),
-            previewPanel: "#ffffff"
-          } : {
-            name: "1. Main Color Glass",
-            desc: "Image's 1st main color · rich brand-infused dark glass",
-            isLight: false,
-            bg: "radial-gradient(circle at 18% 10%, " + hslToHex(c1.h, Math.min(48, sat1), 18) + ", " + hslToHex(c1.h, Math.min(36, sat1), 9) + " 68%)",
-            panel: hslToHex(c1.h, Math.min(30, sat1), 13),
-            tile: "linear-gradient(145deg, " + hslToHex(c1.h, Math.min(34, sat1), 17) + ", " + hslToHex(c1.h, Math.min(28, sat1), 10) + ")",
-            accent: acc1Dark,
-            border: acc1Dark + "58",
-            text: "#f1f5f9",
-            button: "linear-gradient(135deg, " + btn1Dark + ", " + acc1Dark + ")",
-            optionBg: hslToHex(c1.h, Math.min(30, sat1), 13),
-            chartMain: acc1Dark,
-            chartAlt: acc2Dark,
-            chartWarn: acc1Dark,
-            previewBg: hslToHex(c1.h, Math.min(38, sat1), 11),
-            previewPanel: hslToHex(c1.h, Math.min(32, sat1), 16)
-          };
-
-          // 2nd Theme: Image's 2nd Real Color
-          var theme2 = {
-            name: hasC2 ? "2. Secondary Color Edition" : "2. Harmonized Tone Edition",
-            desc: hasC2 ? "Image's 2nd real color · deep executive surface" : "Soft secondary harmony · deep executive surface",
-            isLight: false,
-            bg: "radial-gradient(circle at 22% 12%, " + hslToHex(h2, Math.min(40, sat2), 16) + ", " + hslToHex(h2, Math.min(28, sat2), 8) + " 68%)",
-            panel: hslToHex(h2, Math.min(24, sat2), 12),
-            tile: "linear-gradient(145deg, " + hslToHex(h2, Math.min(28, sat2), 16) + ", " + hslToHex(h2, Math.min(22, sat2), 10) + ")",
-            accent: acc2Dark,
-            border: acc2Dark + "54",
-            text: "#f3f4f6",
-            button: "linear-gradient(135deg, " + btn2Dark + ", " + acc2Dark + ")",
-            optionBg: hslToHex(h2, Math.min(24, sat2), 12),
-            chartMain: acc2Dark,
-            chartAlt: acc1Dark,
-            chartWarn: acc1Dark,
-            previewBg: hslToHex(h2, Math.min(32, sat2), 10),
-            previewPanel: hslToHex(h2, Math.min(26, sat2), 15)
-          };
-
-          // 3rd Theme: Clean Charcoal Slate + Main Accent Contrast (keeps current 3rd style)
-          var theme3 = {
-            name: "3. Clean Slate Contrast",
-            desc: "Clean charcoal slate + crisp primary & secondary accents",
-            isLight: false,
-            bg: "radial-gradient(circle at 80% 10%, " + hslToHex(c1.h, Math.min(22, sat1), 13) + ", #0d1117 68%)",
-            panel: "rgba(20, 25, 33, 0.93)",
-            tile: "linear-gradient(145deg, rgba(255,255,255,0.05), rgba(14,18,24,0.9))",
-            accent: acc1Dark,
-            border: acc1Dark + "4d",
-            text: "#eef2f6",
-            button: "linear-gradient(135deg, " + btn1Dark + ", " + acc1Dark + ")",
-            optionBg: "#141921",
-            chartMain: acc1Dark,
-            chartAlt: acc2Dark,
-            chartWarn: acc1Dark,
-            previewBg: "#0d1117",
-            previewPanel: "#161d27"
-          };
+          var dot1 = tsExtractedDots_[idx1];
+          var dot2 = tsExtractedDots_[idx2];
+          var theme1 = buildThemeVariantFromDot_(0, dot1, dot2, isLightImage);
+          theme1._dotIdx = idx1;
+          var theme2 = buildThemeVariantFromDot_(1, dot2, dot1, isLightImage);
+          theme2._dotIdx = idx2;
+          var theme3 = buildThemeVariantFromDot_(2, dot1, dot2, isLightImage);
+          theme3._dotIdx = idx1;
 
           tsGeneratedSuggestions_ = [theme1, theme2, theme3];
-
-          grid.innerHTML = tsGeneratedSuggestions_.map(function(s, idx) {
-            var miniHtml = '<div class="ts-mini-dash" style="background:' + s.previewBg + ';border-color:' + s.border + ';color:' + s.text + ';">'
-              + '<div class="ts-mini-top" style="background:' + s.previewPanel + ';border:1px solid ' + s.border + ';">'
-              + '<span style="font-size:9px;font-weight:900;color:' + s.accent + ';">PORTAL</span>'
-              + '<span style="padding:1px 6px;border-radius:99px;font-size:8px;font-weight:800;background:' + s.accent + ';color:' + (s.isLight ? "#ffffff" : "#071014") + ';">Active</span>'
-              + '</div>'
-              + '<div class="ts-mini-kpis">'
-              + '<div class="ts-mini-kpi" style="background:' + s.previewPanel + ';border:1px solid ' + s.border + ';border-left:3px solid ' + s.accent + ';"><div style="opacity:.7;font-size:7px;">TOTAL</div><div style="color:' + s.accent + ';font-size:11px;">292</div></div>'
-              + '<div class="ts-mini-kpi" style="background:' + s.previewPanel + ';border:1px solid ' + s.border + ';border-left:3px solid ' + (s.chartAlt || s.accent) + ';"><div style="opacity:.7;font-size:7px;">VISITS</div><div style="color:' + (s.chartAlt || s.accent) + ';font-size:11px;">416</div></div>'
-              + '<div class="ts-mini-kpi" style="background:' + s.previewPanel + ';border:1px solid ' + s.border + ';border-left:3px solid ' + s.accent + ';"><div style="opacity:.7;font-size:7px;">RATE</div><div style="color:' + s.accent + ';font-size:11px;">89%</div></div>'
-              + '</div>'
-              + '<div class="ts-mini-rows"><div class="ts-mini-row" style="background:' + s.accent + ';width:100%;opacity:.35;"></div><div class="ts-mini-row" style="background:' + s.text + ';width:82%;"></div><div class="ts-mini-row" style="background:' + s.text + ';width:66%;"></div></div>'
-              + '</div>';
-            return '<div class="ts-card" style="cursor:default;">'
-              + '<div style="font-weight:800;font-size:13px;">' + escapeHtml_(s.name) + '</div>'
-              + '<div style="font-size:11px;opacity:.76;">' + escapeHtml_(s.desc) + '</div>'
-              + miniHtml
-              + '<div style="display:flex;gap:6px;flex-wrap:wrap;">'
-              + '<button type="button" class="qt-secondary-btn" style="padding:5px 10px !important;font-size:11.5px !important;" onclick="previewGeneratedTheme_(' + idx + ')">Preview</button>'
-              + '<button type="button" class="qt-action-btn" style="padding:5px 10px !important;font-size:11.5px !important;" onclick="applyAndSaveGeneratedTheme_(' + idx + ')">Apply &amp; Save</button>'
-              + '</div></div>';
-          }).join("");
+          window.renderThemeSuggestionCards_();
           if (st) {
             st.style.color = "#34d399";
-            st.textContent = "Detected " + (isLightImage ? "Light/Bright" : "Dark") + " mood & real image colors — 3 true-match themes ready!";
+            st.textContent = isMonoImage
+              ? "Detected True Monochrome (Black & White) — 3 monochrome themes + interactive color dots ready!"
+              : ("Detected " + (isLightImage ? "Light/Bright" : "Dark") + " mood & " + tsExtractedDots_.length + " true colors — click any color dot on each card to customize independently!");
           }
         };
         img.src = e.target.result;
