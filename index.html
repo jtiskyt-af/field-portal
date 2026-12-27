@@ -2410,7 +2410,7 @@
       border-color: color-mix(in srgb, var(--theme-accent) 55%, var(--theme-border)) !important;
       color: var(--theme-text) !important;
     }
-    html, body { min-height: 100dvh; }
+    html, body { min-height: 100dvh; box-sizing: border-box; }
     body { background-attachment: fixed; }
     /* Crisp high-contrast native dropdown option menus on all dark & light themes */
     body:not([data-theme="white"]) select { color-scheme: dark; }
@@ -4627,7 +4627,7 @@
     function savePortalAppearance(customPalOverride) {
       var status = document.getElementById("tsStatusMsg") || document.getElementById("appearanceSaveStatus");
       var adminID = sessionStorage.getItem("adminUserID") || "";
-      var theme = (document.getElementById("themeSelect") || {}).value || "current";
+      var theme = customPalOverride ? "custom" : ((document.getElementById("themeSelect") || {}).value || "current");
       var font = document.body.dataset.portalFont || "roboto";
       var fontColor = "auto";
       var customPal = theme === "custom" ? (customPalOverride || activeCustomThemePalette_) : null;
@@ -4696,162 +4696,102 @@
         return "#" + c(r) + c(g) + c(b);
       }
 
-      function buildThemeVariantFromDot_(cardIdx, dot, altDot, isLightMood) {
+      function buildThemeVariantFromDot_(cardIdx, dot, altDot) {
         var hsl = rgbToHsl(dot.r, dot.g, dot.b);
         var altHsl = altDot ? rgbToHsl(altDot.r, altDot.g, altDot.b) : null;
-        var isMonoDot = hsl.s < 0.12;
-        var altIsMono = !altHsl || altHsl.s < 0.12;
+        var isMono = hsl.s < 0.12;
+        var altMono = !altHsl || altHsl.s < 0.12;
         var h1 = Math.round(hsl.h);
-        var s1 = Math.max(34, Math.min(78, Math.round(hsl.s * 100)));
-        var l1 = Math.round(hsl.l * 100);
-        var accDark = isMonoDot ? (l1 >= 55 ? "#ffffff" : "#e4e4e7") : hslToHex(h1, s1, Math.max(56, Math.min(72, l1 + 8)));
-        var accLight = isMonoDot ? "#111827" : hslToHex(h1, Math.min(82, s1 + 8), 35);
-        var btnDark = isMonoDot ? "#3f3f46" : hslToHex(h1, s1, 40);
+        var s1Raw = Math.round(hsl.s * 100);
+        var l1Raw = Math.round(hsl.l * 100);
         var h2 = altHsl ? Math.round(altHsl.h) : ((h1 + 36) % 360);
-        var s2 = altHsl ? Math.max(36, Math.min(76, Math.round(altHsl.s * 100))) : 24;
-        var altDark = altIsMono ? "#a1a1aa" : hslToHex(h2, s2, 62);
-        var altLight = altIsMono ? "#475569" : hslToHex(h2, s2, 36);
+        var s2Raw = altHsl ? Math.round(altHsl.s * 100) : 20;
 
+        // 30% Primary & 10% Secondary vibrant dark-mode accents
+        var s1Acc = isMono ? 0 : Math.max(46, Math.min(88, s1Raw));
+        var l1Acc = isMono ? (l1Raw < 30 ? 96 : 82) : Math.max(54, Math.min(72, l1Raw < 42 ? 62 : l1Raw + 4));
+        var acc1Dark = isMono ? hslToHex(0, 0, l1Acc) : hslToHex(h1, s1Acc, l1Acc);
+        var btn1Dark = isMono ? hslToHex(0, 0, 30) : hslToHex(h1, Math.min(84, s1Acc), Math.max(32, l1Acc - 20));
+
+        var s2Acc = altMono ? 0 : Math.max(46, Math.min(84, s2Raw));
+        var acc2Dark = altMono ? "#a1a1aa" : hslToHex(h2, s2Acc, 62);
+        var btn2Dark = altMono ? "#3f3f46" : hslToHex(h2, Math.min(80, s2Acc), 40);
+
+        // 60% Dark surface saturation & lightness (rich enough that every hue is unmistakably distinct!)
+        var surfSat = isMono ? 0 : Math.max(28, Math.min(54, Math.round(s1Raw * 0.72)));
+        var surfL1 = isMono ? (l1Raw < 25 ? 11 : (l1Raw < 55 ? 18 : 24)) : 18;
+        var surfL2 = isMono ? (l1Raw < 25 ? 4 : (l1Raw < 55 ? 9 : 13)) : 9;
+        var panL = isMono ? (l1Raw < 25 ? 7 : (l1Raw < 55 ? 13 : 17)) : 13;
+
+        // Card 1: 60-30-10 Deep Brand Dark (60% dot dark surface + 30% dot accent + 10% alt accent)
         if (cardIdx === 0) {
-          if (isMonoDot && !isLightMood) {
-            return {
-              name: "1. Pure Obsidian & White",
-              desc: "True monochrome black + crisp white accent",
-              isLight: false,
-              bg: "radial-gradient(circle at 50% 0%, #1a1a1d 0%, #050506 72%)",
-              panel: "#0d0d10",
-              tile: "linear-gradient(145deg, #16161a, #0a0a0d)",
-              accent: "#ffffff",
-              border: "rgba(255,255,255,0.22)",
-              text: "#f4f4f5",
-              button: "linear-gradient(135deg, #27272a, #52525b)",
-              optionBg: "#111114",
-              chartMain: "#f4f4f5",
-              chartAlt: "#71717a",
-              chartWarn: "#d4d4d8",
-              previewBg: "#060608",
-              previewPanel: "#121216"
-            };
-          }
-          if (isLightMood) {
-            return {
-              name: isMonoDot ? "1. Monochrome Daylight" : "1. Main Color Daylight",
-              desc: isMonoDot ? "Crisp white canvas + jet-black accent" : "Image's 1st main color · soft tinted light canvas",
-              isLight: true,
-              bg: isMonoDot ? "#f8fafc" : hslToHex(h1, Math.min(30, s1), 94),
-              panel: "#ffffff",
-              tile: isMonoDot ? "#f1f5f9" : hslToHex(h1, Math.min(24, s1), 97),
-              accent: accLight,
-              border: isMonoDot ? "#cbd5e1" : hslToHex(h1, Math.min(28, s1), 80),
-              text: "#0f172a",
-              button: "linear-gradient(135deg, " + accLight + ", " + (isMonoDot ? "#334155" : hslToHex(h1, s1, 45)) + ")",
-              optionBg: "#ffffff",
-              chartMain: accLight,
-              chartAlt: altLight,
-              chartWarn: "#b45309",
-              previewBg: isMonoDot ? "#f1f5f9" : hslToHex(h1, Math.min(30, s1), 93),
-              previewPanel: "#ffffff"
-            };
-          }
           return {
-            name: "1. Main Color Glass",
-            desc: "Image's 1st true color · rich brand-infused dark glass",
+            name: "1. Deep Brand Dark",
+            desc: "60-30-10 · Deep " + dot.hex + " surface + primary accent",
             isLight: false,
-            bg: "radial-gradient(circle at 18% 10%, " + hslToHex(h1, Math.min(48, s1), 17) + ", " + hslToHex(h1, Math.min(34, s1), 8) + " 68%)",
-            panel: hslToHex(h1, Math.min(28, s1), 12),
-            tile: "linear-gradient(145deg, " + hslToHex(h1, Math.min(32, s1), 16) + ", " + hslToHex(h1, Math.min(26, s1), 9) + ")",
-            accent: accDark,
-            border: accDark + "58",
-            text: "#f1f5f9",
-            button: "linear-gradient(135deg, " + btnDark + ", " + accDark + ")",
-            optionBg: hslToHex(h1, Math.min(28, s1), 12),
-            chartMain: accDark,
-            chartAlt: altDark,
-            chartWarn: accDark,
-            previewBg: hslToHex(h1, Math.min(36, s1), 10),
-            previewPanel: hslToHex(h1, Math.min(30, s1), 15)
+            bg: "radial-gradient(circle at 18% 8%, " + hslToHex(h1, surfSat, surfL1) + ", " + hslToHex(h1, Math.round(surfSat * 0.8), surfL2) + " 70%)",
+            panel: hslToHex(h1, Math.round(surfSat * 0.82), panL),
+            tile: "linear-gradient(145deg, " + hslToHex(h1, Math.round(surfSat * 0.9), panL + 5) + ", " + hslToHex(h1, Math.round(surfSat * 0.75), Math.max(5, panL - 3)) + ")",
+            accent: acc1Dark,
+            border: isMono ? "rgba(255,255,255,0.22)" : (acc1Dark + "58"),
+            text: "#f4f4f5",
+            button: "linear-gradient(135deg, " + btn1Dark + ", " + acc1Dark + ")",
+            optionBg: hslToHex(h1, Math.round(surfSat * 0.8), panL),
+            chartMain: acc1Dark,
+            chartAlt: acc2Dark,
+            chartWarn: acc1Dark,
+            previewBg: hslToHex(h1, surfSat, surfL2 + 3),
+            previewPanel: hslToHex(h1, Math.round(surfSat * 0.88), panL + 4)
           };
         }
 
+        // Card 2: 60-30-10 Rich Glass Duo (60% deeper dot surface + 30% alt accent + 10% dot accent)
         if (cardIdx === 1) {
-          if (isMonoDot) {
-            return {
-              name: "2. Graphite & Silver Glass",
-              desc: "Refined dark graphite + platinum silver glow",
-              isLight: false,
-              bg: "radial-gradient(circle at 25% 10%, #242429 0%, #0d0d10 70%)",
-              panel: "#16161b",
-              tile: "linear-gradient(145deg, #202026, #121216)",
-              accent: "#e4e4e7",
-              border: "rgba(228,228,231,0.24)",
-              text: "#f4f4f5",
-              button: "linear-gradient(135deg, #3f3f46, #71717a)",
-              optionBg: "#18181c",
-              chartMain: "#e4e4e7",
-              chartAlt: "#71717a",
-              chartWarn: "#a1a1aa",
-              previewBg: "#111115",
-              previewPanel: "#1c1c22"
-            };
-          }
+          var duoLead = altMono ? (isMono ? "#e4e4e7" : acc1Dark) : acc2Dark;
+          var duoBtn = altMono ? btn1Dark : btn2Dark;
+          var duoAlt = altMono ? "#71717a" : acc1Dark;
           return {
-            name: "2. Secondary Color Edition",
-            desc: "Selected true color · deep executive surface",
+            name: "2. Rich Glass Duo",
+            desc: "60-30-10 · " + dot.hex + " glass + dual-tone accent",
             isLight: false,
-            bg: "radial-gradient(circle at 22% 12%, " + hslToHex(h1, Math.min(40, s1), 16) + ", " + hslToHex(h1, Math.min(26, s1), 8) + " 68%)",
-            panel: hslToHex(h1, Math.min(24, s1), 12),
-            tile: "linear-gradient(145deg, " + hslToHex(h1, Math.min(28, s1), 16) + ", " + hslToHex(h1, Math.min(22, s1), 10) + ")",
-            accent: accDark,
-            border: accDark + "54",
+            bg: "radial-gradient(circle at 80% 10%, " + hslToHex(h1, Math.round(surfSat * 0.9), Math.max(10, surfL1 - 2)) + ", " + hslToHex(h1, Math.round(surfSat * 0.7), Math.max(4, surfL2 - 2)) + " 72%)",
+            panel: hslToHex(h1, Math.round(surfSat * 0.72), Math.max(7, panL - 2)),
+            tile: "linear-gradient(145deg, " + hslToHex(h1, Math.round(surfSat * 0.8), panL + 3) + ", " + hslToHex(h1, Math.round(surfSat * 0.65), Math.max(4, panL - 4)) + ")",
+            accent: duoLead,
+            border: altMono && isMono ? "rgba(228,228,231,0.24)" : (duoLead + "58"),
             text: "#f3f4f6",
-            button: "linear-gradient(135deg, " + btnDark + ", " + accDark + ")",
-            optionBg: hslToHex(h1, Math.min(24, s1), 12),
-            chartMain: accDark,
-            chartAlt: altDark,
-            chartWarn: accDark,
-            previewBg: hslToHex(h1, Math.min(32, s1), 10),
-            previewPanel: hslToHex(h1, Math.min(26, s1), 15)
+            button: "linear-gradient(135deg, " + duoBtn + ", " + duoLead + ")",
+            optionBg: hslToHex(h1, Math.round(surfSat * 0.72), Math.max(7, panL - 2)),
+            chartMain: duoLead,
+            chartAlt: duoAlt,
+            chartWarn: duoLead,
+            previewBg: hslToHex(h1, Math.round(surfSat * 0.85), Math.max(6, surfL2 + 1)),
+            previewPanel: hslToHex(h1, Math.round(surfSat * 0.78), panL + 2)
           };
         }
 
-        // Card 3: Clean Slate Contrast (or Monochrome Daylight if mono dark image)
-        if (isMonoDot && !isLightMood) {
-          return {
-            name: "3. Monochrome Daylight",
-            desc: "Clean white corporate surface + jet-black accent",
-            isLight: true,
-            bg: "#f4f4f5",
-            panel: "#ffffff",
-            tile: "#f8fafc",
-            accent: "#18181b",
-            border: "#d4d4d8",
-            text: "#09090b",
-            button: "linear-gradient(135deg, #18181b, #3f3f46)",
-            optionBg: "#ffffff",
-            chartMain: "#18181b",
-            chartAlt: "#71717a",
-            chartWarn: "#52525b",
-            previewBg: "#f4f4f5",
-            previewPanel: "#ffffff"
-          };
-        }
+        // Card 3: 60-30-10 Soft Tinted Light (60% tinted light surface in dot's hue + 30% rich dark accent + 10% alt)
+        var acc1Light = isMono ? "#18181b" : hslToHex(h1, Math.max(52, Math.min(86, s1Raw)), 34);
+        var acc2Light = altMono ? "#475569" : hslToHex(h2, Math.max(48, Math.min(82, s2Raw)), 38);
+        var lightBgSat = isMono ? 0 : Math.max(24, Math.min(46, Math.round(s1Raw * 0.65)));
+        var lightPanSat = isMono ? 0 : Math.max(16, Math.min(32, Math.round(s1Raw * 0.45)));
         return {
-          name: "3. Clean Slate Contrast",
-          desc: "Clean charcoal slate + selected color accent",
-          isLight: false,
-          bg: isMonoDot ? "linear-gradient(160deg, #141418 0%, #09090c 100%)" : ("radial-gradient(circle at 80% 10%, " + hslToHex(h1, Math.min(22, s1), 13) + ", #0d1117 68%)"),
-          panel: "rgba(20, 24, 31, 0.94)",
-          tile: "linear-gradient(145deg, rgba(255,255,255,0.05), rgba(14,18,24,0.9))",
-          accent: accDark,
-          border: isMonoDot ? "rgba(255,255,255,0.22)" : (accDark + "4d"),
-          text: "#eef2f6",
-          button: "linear-gradient(135deg, " + btnDark + ", " + accDark + ")",
-          optionBg: "#141921",
-          chartMain: accDark,
-          chartAlt: altDark,
-          chartWarn: accDark,
-          previewBg: "#0d1117",
-          previewPanel: "#161d27"
+          name: "3. Soft Tinted Light",
+          desc: "60-30-10 · Soft " + dot.hex + " daylight + bold accent",
+          isLight: true,
+          bg: isMono ? "#f1f5f9" : hslToHex(h1, lightBgSat, 91),
+          panel: isMono ? "#ffffff" : hslToHex(h1, lightPanSat, 97),
+          tile: isMono ? "#f8fafc" : hslToHex(h1, lightBgSat, 94),
+          accent: acc1Light,
+          border: isMono ? "#cbd5e1" : hslToHex(h1, Math.min(44, lightBgSat + 8), 76),
+          text: "#0f172a",
+          button: "linear-gradient(135deg, " + acc1Light + ", " + (isMono ? "#3f3f46" : hslToHex(h1, Math.min(84, s1Acc), 44)) + ")",
+          optionBg: "#ffffff",
+          chartMain: acc1Light,
+          chartAlt: acc2Light,
+          chartWarn: "#b45309",
+          previewBg: isMono ? "#e8edf3" : hslToHex(h1, lightBgSat, 89),
+          previewPanel: isMono ? "#ffffff" : hslToHex(h1, lightPanSat, 97)
         };
       }
 
