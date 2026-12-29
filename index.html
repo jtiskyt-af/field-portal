@@ -2504,7 +2504,7 @@
     }
 
     /* Unified Sleek Interactive Corporate SaaS Button System (matching topbar style across all tabs & modals) */
-    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):not(.ts-dot-btn):not(.hidden):not([hidden]),
+    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):not(.ts-dot-btn):not(.kpi-subtab-btn):not(.kpi-pill):not(.hidden):not([hidden]),
     .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn):not(.ts-dot-btn):not(.hidden):not([hidden]) {
       width: auto !important;
       margin: 0 !important;
@@ -2527,7 +2527,7 @@
       box-shadow: 0 1px 3px rgba(0,0,0,.18) !important;
       transition: transform .14s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease, color .16s ease !important;
     }
-    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):not(.ts-dot-btn):not(.hidden):not([hidden]):hover,
+    #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):not(.ts-dot-btn):not(.kpi-subtab-btn):not(.kpi-pill):not(.hidden):not([hidden]):hover,
     .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn):not(.ts-dot-btn):not(.hidden):not([hidden]):hover {
       transform: translateY(-1px);
       background: color-mix(in srgb, var(--theme-accent, #10d3a1) 20%, rgba(255,255,255,.08)) !important;
@@ -2539,14 +2539,14 @@
     .user-settings-backdrop button:active {
       transform: translateY(0) scale(.985);
     }
-    body[data-theme="white"] #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):not(.ts-dot-btn):not(.hidden):not([hidden]),
+    body[data-theme="white"] #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):not(.ts-dot-btn):not(.kpi-subtab-btn):not(.kpi-pill):not(.hidden):not([hidden]),
     body[data-theme="white"] .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn):not(.ts-dot-btn):not(.hidden):not([hidden]) {
       background: #ffffff !important;
       color: #0f172a !important;
       border: 1px solid #cbd5e1 !important;
       box-shadow: 0 1px 3px rgba(15,23,42,.06) !important;
     }
-    body[data-theme="white"] #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):not(.ts-dot-btn):not(.hidden):not([hidden]):hover,
+    body[data-theme="white"] #adminSection button:not(.dashboard-sidebar button):not(.hrx-eye-btn):not(.emp-subtab-btn):not(.hr-subtab-btn):not(.hrx-inner-tab):not(.ab-tab-btn):not(.qt-tab-btn):not(.ts-dot-btn):not(.kpi-subtab-btn):not(.kpi-pill):not(.hidden):not([hidden]):hover,
     body[data-theme="white"] .user-settings-backdrop button:not(.qt-tab-btn):not(.ab-tab-btn):not(.us-tab-btn):not(.ts-dot-btn):not(.hidden):not([hidden]):hover {
       background: color-mix(in srgb, var(--theme-accent, #0f766e) 9%, #ffffff) !important;
       border-color: var(--theme-accent, #0f766e) !important;
@@ -10900,11 +10900,27 @@
       return isNaN(dt.getTime()) ? "" : days[dt.getUTCDay()];
     }
 
+    function applyKpiAnalyticsPayload_(res) {
+      var badge = document.getElementById("kpiStatusBadge");
+      kpiAnalyticsCache_ = res;
+      kpiSelectedMonth_ = res.activePeriod || res.activeMonth || "";
+      var sel = document.getElementById("kpiMonthSelect");
+      if (sel) {
+        var periods = Array.isArray(res.availablePeriods) ? res.availablePeriods : (res.availableMonths || []).map(function(m) { return { key: m, label: m }; });
+        var opts = periods.map(function(p) {
+          return "<option value='" + escapeHtml_(p.key) + "'" + (p.key === kpiSelectedMonth_ ? " selected" : "") + ">" + escapeHtml_(p.label) + "</option>";
+        }).join("") + "<option value='ALL'" + (kpiSelectedMonth_ === "ALL" ? " selected" : "") + ">All Stored Periods</option>";
+        sel.innerHTML = opts;
+      }
+      if (badge) badge.textContent = (res.activePeriodLabel || "") + " · " + (res.dates ? res.dates.length : 0) + " active days · " + (res.salesPoints ? res.salesPoints.length : 0) + " SPs";
+      renderKpiActiveSubtab_();
+    }
+
     function loadAdminKpiAnalytics_(forceRefresh) {
       var content = document.getElementById("kpiReportsContent");
       var badge = document.getElementById("kpiStatusBadge");
       if (!content) return;
-      if (!forceRefresh && kpiAnalyticsCache_ && (!kpiSelectedMonth_ || kpiAnalyticsCache_.activeMonth === kpiSelectedMonth_)) {
+      if (!forceRefresh && kpiAnalyticsCache_ && (!kpiSelectedMonth_ || kpiAnalyticsCache_.activePeriod === kpiSelectedMonth_ || kpiAnalyticsCache_.activeMonth === kpiSelectedMonth_)) {
         renderKpiActiveSubtab_();
         return;
       }
@@ -10914,29 +10930,33 @@
         content.innerHTML = "<p class='error'>Admin session expired. Please log in again.</p>";
         return;
       }
-      if (badge) badge.textContent = "Loading KPI data…";
-      content.innerHTML = "<div style='padding:26px;text-align:center;opacity:.85;'>Loading KPI Analytics on-demand…</div>";
+      var lsKey = "portal_kpi_cache_v2_" + adminID.toLowerCase() + "_" + (kpiSelectedMonth_ || "latest");
+      var showedCache = false;
+      if (!forceRefresh) {
+        try {
+          var raw = localStorage.getItem(lsKey);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.success) {
+              applyKpiAnalyticsPayload_(parsed);
+              showedCache = true;
+            }
+          }
+        } catch (ignored) {}
+      }
+      if (badge) badge.textContent = showedCache ? "Refreshing KPI…" : "Loading KPI data…";
+      if (!showedCache) content.innerHTML = "<div style='padding:26px;text-align:center;opacity:.85;'>Loading KPI Analytics…</div>";
       google.script.run.withSuccessHandler(function(res) {
         if (!res || !res.success) {
           if (badge) badge.textContent = "";
-          content.innerHTML = "<div style='padding:22px;border:1px solid var(--theme-border);border-radius:10px;'>" + escapeHtml_((res && res.message) || "No KPI data available. Upload your Daily Excel (.xlsb / .xlsx) from Quick Tools.") + "</div>";
+          if (!showedCache) content.innerHTML = "<div style='padding:22px;border:1px solid var(--theme-border);border-radius:10px;'>" + escapeHtml_((res && res.message) || "No KPI data available. Upload your Daily Excel (.xlsb / .xlsx) from Quick Tools.") + "</div>";
           return;
         }
-        kpiAnalyticsCache_ = res;
-        kpiSelectedMonth_ = res.activePeriod || res.activeMonth || "";
-        var sel = document.getElementById("kpiMonthSelect");
-        if (sel) {
-          var periods = Array.isArray(res.availablePeriods) ? res.availablePeriods : (res.availableMonths || []).map(function(m) { return { key: m, label: m }; });
-          var opts = periods.map(function(p) {
-            return "<option value='" + escapeHtml_(p.key) + "'" + (p.key === kpiSelectedMonth_ ? " selected" : "") + ">" + escapeHtml_(p.label) + "</option>";
-          }).join("") + "<option value='ALL'" + (kpiSelectedMonth_ === "ALL" ? " selected" : "") + ">All Stored Periods</option>";
-          sel.innerHTML = opts;
-        }
-        if (badge) badge.textContent = (res.activePeriodLabel || "") + " · " + (res.dates ? res.dates.length : 0) + " active days · " + (res.salesPoints ? res.salesPoints.length : 0) + " SPs";
-        renderKpiActiveSubtab_();
+        applyKpiAnalyticsPayload_(res);
+        try { localStorage.setItem(lsKey, JSON.stringify(res)); } catch (ignored) {}
       }).withFailureHandler(function(err) {
         if (badge) badge.textContent = "";
-        content.innerHTML = "<p class='error'>KPI Analytics failed: " + escapeHtml_(err && err.message ? err.message : String(err)) + "</p>";
+        if (!showedCache) content.innerHTML = "<p class='error'>KPI Analytics failed: " + escapeHtml_(err && err.message ? err.message : String(err)) + "</p>";
       }).getAdminKpiAnalytics(adminID, adminToken, kpiSelectedMonth_);
     }
 
@@ -11240,7 +11260,15 @@
     function renderKpiWow_() {
       var data = kpiAnalyticsCache_;
       var container = document.getElementById("kpiReportsContent");
-      var daily = Array.isArray(data.dailyBuckets) ? data.dailyBuckets : [];
+      var rawDaily = Array.isArray(data.dailyBuckets) ? data.dailyBuckets : [];
+      var areasList = data.areas || [];
+      var spsList = data.salesPoints || [];
+      var daily = rawDaily.map(function(b) {
+        if (Array.isArray(b)) {
+          return { d: b[0], a: areasList[b[1]] || "", sp: spsList[b[2]] || "", bt: b[3] === 0 ? "Prime" : "Campaign", s: b.slice(4, 24), p: b[24] || 0, p20: b[25] || 0, t: b[26] || 0 };
+        }
+        return b;
+      });
       var areaPills = (data.areas || []).map(function(a) {
         var act = kpiWowAreaFilter_.has(a) ? " active" : "";
         return "<button type='button' class='kpi-pill" + act + "' onclick='toggleKpiWowArea_(" + JSON.stringify(a) + ")'>" + escapeHtml_(a) + "</button>";
