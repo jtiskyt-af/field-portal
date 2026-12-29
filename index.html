@@ -3947,7 +3947,13 @@
         <div class="kpi-toolbar-left">
           <strong style="color:var(--theme-accent,#10d3a1);font-size:15px;">&#128202; Executive KPI Analytics</strong>
           <label for="kpiMonthSelect" style="margin:0 0 0 8px;font-size:12px;">Period (15th–14th):</label>
-          <select id="kpiMonthSelect" onchange="onKpiMonthChange_()" style="width:auto;min-width:190px;padding:6px 10px;margin:0;"></select>
+          <select id="kpiMonthSelect" onchange="onKpiMonthChange_()" style="width:auto;min-width:185px;padding:6px 10px;margin:0;"></select>
+          <label for="kpiGlobalFrom" style="margin:0 0 0 8px;font-size:12px;">From:</label>
+          <input type="date" id="kpiGlobalFrom" style="width:auto;padding:5px 8px;margin:0;font-size:12px;">
+          <label for="kpiGlobalTo" style="margin:0 0 0 4px;font-size:12px;">To:</label>
+          <input type="date" id="kpiGlobalTo" style="width:auto;padding:5px 8px;margin:0;font-size:12px;">
+          <button type="button" class="kpi-pill active" onclick="applyKpiGlobalDateRange_()">Apply</button>
+          <button type="button" class="kpi-pill" onclick="clearKpiGlobalDateRange_()">Reset</button>
         </div>
         <div class="kpi-toolbar-right">
           <span id="kpiStatusBadge" style="font-size:12px;opacity:.82;"></span>
@@ -10874,6 +10880,8 @@
     var kpiAnalyticsCache_ = null;
     var kpiActiveSubtab_ = "wow";
     var kpiSelectedMonth_ = "";
+    var kpiGlobalFrom_ = "";
+    var kpiGlobalTo_ = "";
     var kpiWowAreaFilter_ = new Set();
     var kpiWowSpFilter_ = new Set();
 
@@ -10930,7 +10938,7 @@
         content.innerHTML = "<p class='error'>Admin session expired. Please log in again.</p>";
         return;
       }
-      var lsKey = "portal_kpi_cache_v2_" + adminID.toLowerCase() + "_" + (kpiSelectedMonth_ || "latest");
+      var lsKey = "portal_kpi_cache_v3_" + adminID.toLowerCase() + "_" + (kpiSelectedMonth_ || "latest") + "_" + (kpiGlobalFrom_ || "") + "_" + (kpiGlobalTo_ || "");
       var showedCache = false;
       if (!forceRefresh) {
         try {
@@ -10957,13 +10965,80 @@
       }).withFailureHandler(function(err) {
         if (badge) badge.textContent = "";
         if (!showedCache) content.innerHTML = "<p class='error'>KPI Analytics failed: " + escapeHtml_(err && err.message ? err.message : String(err)) + "</p>";
-      }).getAdminKpiAnalytics(adminID, adminToken, kpiSelectedMonth_);
+      }).getAdminKpiAnalytics(adminID, adminToken, kpiSelectedMonth_, kpiGlobalFrom_, kpiGlobalTo_);
     }
 
     function onKpiMonthChange_() {
       var sel = document.getElementById("kpiMonthSelect");
       kpiSelectedMonth_ = sel ? sel.value : "";
+      kpiGlobalFrom_ = "";
+      kpiGlobalTo_ = "";
+      var fEl = document.getElementById("kpiGlobalFrom");
+      var tEl = document.getElementById("kpiGlobalTo");
+      if (fEl) fEl.value = "";
+      if (tEl) tEl.value = "";
       loadAdminKpiAnalytics_(true);
+    }
+
+    function applyKpiGlobalDateRange_() {
+      var fEl = document.getElementById("kpiGlobalFrom");
+      var tEl = document.getElementById("kpiGlobalTo");
+      kpiGlobalFrom_ = fEl ? fEl.value : "";
+      kpiGlobalTo_ = tEl ? tEl.value : "";
+      if (!kpiGlobalFrom_ && !kpiGlobalTo_) { alert("Select at least From or To date first."); return; }
+      // Also sync WoW custom mode if currently on WoW tab
+      if (kpiActiveSubtab_ === "wow") {
+        kpiCustomFrom_ = kpiGlobalFrom_;
+        kpiCustomTo_ = kpiGlobalTo_;
+        kpiWowMode_ = "custom";
+      }
+      loadAdminKpiAnalytics_(true);
+    }
+
+    function clearKpiGlobalDateRange_() {
+      kpiGlobalFrom_ = "";
+      kpiGlobalTo_ = "";
+      var fEl = document.getElementById("kpiGlobalFrom");
+      var tEl = document.getElementById("kpiGlobalTo");
+      if (fEl) fEl.value = "";
+      if (tEl) tEl.value = "";
+      if (kpiActiveSubtab_ === "wow" && kpiWowMode_ === "custom") kpiWowMode_ = "6w";
+      loadAdminKpiAnalytics_(true);
+    }
+
+    function filterKpiSearchCards_(inputEl, isBaScorecard) {
+      var q = String((inputEl && inputEl.value) || "").trim().toLowerCase();
+      var container = document.getElementById("kpiReportsContent");
+      if (!container) return;
+      var cards = container.querySelectorAll(".kpi-matrix-card[data-kpi-search]");
+      var visibleCount = 0;
+      cards.forEach(function(card) {
+        var key = String(card.getAttribute("data-kpi-search") || "").toLowerCase();
+        if (!q) {
+          card.style.display = "";
+          if (isBaScorecard) card.querySelectorAll("tbody tr").forEach(function(tr) { tr.style.display = ""; });
+          visibleCount++;
+          return;
+        }
+        if (isBaScorecard) {
+          var spMatch = key.indexOf(q) >= 0;
+          var anyRow = false;
+          card.querySelectorAll("tbody tr").forEach(function(tr) {
+            var rowTxt = String(tr.textContent || "").toLowerCase();
+            var showRow = spMatch || rowTxt.indexOf(q) >= 0;
+            tr.style.display = showRow ? "" : "none";
+            if (showRow) anyRow = true;
+          });
+          card.style.display = anyRow ? "" : "none";
+          if (anyRow) visibleCount++;
+        } else {
+          var show = key.indexOf(q) >= 0;
+          card.style.display = show ? "" : "none";
+          if (show) visibleCount++;
+        }
+      });
+      var cntEl = document.getElementById("kpiSearchMatchCount");
+      if (cntEl) cntEl.textContent = visibleCount + " / " + cards.length + " shown";
     }
 
     function switchKpiSubtab_(tabKey) {
@@ -11455,8 +11530,17 @@
         { k: "succCall", label: "Successful Call" }
       ];
       var html = "";
+      if (labelPrefix === "SUP" || labelPrefix === "Sales Point" || labelPrefix === "CAC") {
+        html += "<div class='kpi-mode-bar' style='justify-content:space-between;'>"
+          + "<div style='display:flex;align-items:center;gap:8px;flex:1;min-width:220px;'>"
+          + "<strong style='font-size:12px;color:var(--theme-accent,#10d3a1);'>&#128269; Search " + escapeHtml_(labelPrefix) + ":</strong>"
+          + "<input type='text' id='kpiDimSearchInput' placeholder='Type " + escapeHtml_(labelPrefix) + " name or code…' oninput='filterKpiSearchCards_(this,false)' style='max-width:300px;margin:0;padding:6px 10px;font-size:12.5px;'>"
+          + "</div>"
+          + "<span id='kpiSearchMatchCount' style='font-size:12px;opacity:.8;'>" + items.length + " / " + items.length + " shown</span>"
+          + "</div>";
+      }
       items.forEach(function(item, idx) {
-        html += "<div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>" + escapeHtml_(labelPrefix) + ": " + escapeHtml_(item.name) + "</span><span style='font-size:11.5px;opacity:.8;'>" + escapeHtml_(data.activePeriodLabel || data.activeMonth) + "</span></div>"
+        html += "<div class='kpi-matrix-card' data-kpi-search='" + escapeHtml_(item.name) + "'><div class='kpi-matrix-title'><span>" + escapeHtml_(labelPrefix) + ": " + escapeHtml_(item.name) + "</span><span style='font-size:11.5px;opacity:.8;'>" + escapeHtml_(data.activePeriodLabel || data.activeMonth) + "</span></div>"
           + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead>"
           + "<tr><th></th><th>AVG</th>" + dates.map(function(d) {
               var dn = kpiDayName_(d);
@@ -11622,9 +11706,15 @@
         container.innerHTML = "<div style='padding:18px;'>No BA Scorecard rows found for this month.</div>";
         return;
       }
-      var html = "<div class='kpi-scorecard-grid'>";
+      var html = "<div class='kpi-mode-bar' style='justify-content:space-between;'>"
+        + "<div style='display:flex;align-items:center;gap:8px;flex:1;min-width:220px;'>"
+        + "<strong style='font-size:12px;color:var(--theme-accent,#10d3a1);'>&#128269; Search Sales Point / BA ID:</strong>"
+        + "<input type='text' id='kpiBaSearchInput' placeholder='Type Sales Point or BA ID (e.g. Mymensingh or CPB1112)…' oninput='filterKpiSearchCards_(this,true)' style='max-width:340px;margin:0;padding:6px 10px;font-size:12.5px;'>"
+        + "</div>"
+        + "<span id='kpiSearchMatchCount' style='font-size:12px;opacity:.8;'>" + groups.length + " / " + groups.length + " shown</span>"
+        + "</div><div class='kpi-scorecard-grid'>";
       groups.forEach(function(grp) {
-        html += "<div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>" + escapeHtml_(grp.salesPoint) + "</span><span style='font-size:11px;opacity:.8;'>" + escapeHtml_(grp.area) + " · " + grp.rows.length + " BAs</span></div>"
+        html += "<div class='kpi-matrix-card' data-kpi-search='" + escapeHtml_(grp.salesPoint + " " + grp.area) + "'><div class='kpi-matrix-title'><span>" + escapeHtml_(grp.salesPoint) + "</span><span style='font-size:11px;opacity:.8;'>" + escapeHtml_(grp.area) + " · " + grp.rows.length + " BAs</span></div>"
           + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead><tr>"
           + "<th>BA ID</th><th>Trial Ach</th><th>Trial Acc</th><th>All Star</th><th>VAO Succ%</th><th>VAO Acc%</th><th>NON VAO%</th><th>Non Smk%</th><th>Below 18</th><th>Fake Call</th><th>Succ Call</th>"
           + "</tr></thead><tbody>";
