@@ -2875,7 +2875,7 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button id="fieldLeaderHrButton" type="button" class="glass-filter-btn hidden" onclick="openFieldLeaderHrView_()">HR / Employee Data</button>
         <button id="myReportButton" type="button" class="glass-filter-btn" onclick="openMyReport()">My Report (7 Days, Fri off)</button>
-        <button id="fieldChangePassBtn" type="button" class="glass-filter-btn" onclick="openChangePasswordModal_('field')" title="Change your login password">&#128273; Password</button>
+        <button id="fieldChangePassBtn" type="button" class="glass-filter-btn hidden" style="display:none !important;" onclick="openChangePasswordModal_('field')" title="Change your login password">&#128273; Password</button>
       </div>
     </div>
     <p>Logged in as: <b id="displayUser" style="color: #f0ad4e;"></b></p>
@@ -6302,6 +6302,8 @@
       });
       var topBackBtn = document.getElementById("leaderTopBackBtn");
       if (topBackBtn) topBackBtn.classList.remove("hidden");
+      var admPassBtn = document.getElementById("adminChangePassBtn");
+      if (admPassBtn) admPassBtn.classList.add("hidden");
       var welcomeEl = document.getElementById("adminWelcomeName");
       if (welcomeEl) welcomeEl.textContent = currentUserName || currentUserID;
       document.getElementById("activeEmployeeSection").classList.remove("hidden");
@@ -6361,6 +6363,8 @@
       });
       var topBackBtn = document.getElementById("leaderTopBackBtn");
       if (topBackBtn) topBackBtn.classList.add("hidden");
+      var admPassBtn = document.getElementById("adminChangePassBtn");
+      if (admPassBtn) admPassBtn.classList.remove("hidden");
       var listBtnEl = document.getElementById("empSubtabListBtn");
       if (listBtnEl) listBtnEl.style.display = "";
       var hrBtnEl = document.getElementById("empSubtabHrBtn");
