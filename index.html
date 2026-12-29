@@ -2762,6 +2762,100 @@
       border-color: color-mix(in srgb, var(--theme-accent, #10d3a1) 45%, transparent) !important;
       color: var(--theme-accent, #10d3a1) !important;
     }
+
+    /* ===== On-Demand Admin KPI Reports (v87) ===== */
+    #kpiReportsSection { margin-top: 8px; }
+    .kpi-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 14px; margin-bottom: 12px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.16));
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--theme-surface, #10202b) 78%, transparent);
+    }
+    .kpi-toolbar-left, .kpi-toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .kpi-subtabs {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+    }
+    body[data-theme] .kpi-subtab-btn, .kpi-subtab-btn {
+      width: auto !important; margin: 0 !important; padding: 7px 13px !important;
+      border-radius: 999px !important; font-size: 12.5px !important; font-weight: 700 !important;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.18)) !important;
+      background: color-mix(in srgb, var(--theme-surface, #10202b) 60%, transparent) !important;
+      color: var(--theme-text, #e8f3fb) !important; cursor: pointer;
+    }
+    body[data-theme] .kpi-subtab-btn.active, .kpi-subtab-btn.active {
+      background: var(--theme-accent, #10d3a1) !important;
+      border-color: var(--theme-accent, #10d3a1) !important;
+      color: #06131a !important;
+    }
+    .kpi-slicer-grid {
+      display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-bottom: 12px;
+    }
+    @media (max-width: 900px) { .kpi-slicer-grid { grid-template-columns: 1fr; } }
+    .kpi-slicer-box {
+      border: 1px solid var(--theme-border, rgba(255,255,255,.16));
+      border-radius: 10px; padding: 10px 12px;
+      background: color-mix(in srgb, var(--theme-surface, #10202b) 65%, transparent);
+    }
+    .kpi-slicer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; font-size: 12px; font-weight: 800; color: var(--theme-accent, #10d3a1);
+    }
+    .kpi-slicer-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    body[data-theme] .kpi-pill, .kpi-pill {
+      width: auto !important; margin: 0 !important; padding: 5px 11px !important;
+      border-radius: 7px !important; font-size: 12px !important; font-weight: 600 !important;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.2)) !important;
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 12%, transparent) !important;
+      color: var(--theme-text, #e8f3fb) !important; cursor: pointer;
+    }
+    body[data-theme] .kpi-pill.active, .kpi-pill.active {
+      background: var(--theme-accent, #10d3a1) !important;
+      border-color: var(--theme-accent, #10d3a1) !important;
+      color: #06131a !important; font-weight: 800 !important;
+    }
+    .kpi-matrix-card {
+      margin-bottom: 14px; border: 1px solid var(--theme-border, rgba(255,255,255,.16));
+      border-radius: 11px; overflow: hidden;
+      background: color-mix(in srgb, var(--theme-surface, #10202b) 40%, transparent);
+    }
+    .kpi-matrix-title {
+      padding: 8px 14px; font-weight: 800; font-size: 13.5px;
+      color: var(--theme-accent, #10d3a1);
+      border-bottom: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      background: color-mix(in srgb, var(--theme-accent, #10d3a1) 10%, transparent);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .kpi-tbl-wrap { overflow-x: auto; width: 100%; }
+    table.kpi-table {
+      width: 100%; border-collapse: collapse; font-size: 12px;
+      background: transparent !important;
+    }
+    table.kpi-table th, table.kpi-table td {
+      border: 1px solid var(--theme-border, rgba(255,255,255,.14));
+      padding: 6px 8px; text-align: center; white-space: nowrap;
+    }
+    table.kpi-table td:first-child, table.kpi-table th:first-child {
+      text-align: left; font-weight: 700; position: sticky; left: 0; z-index: 1;
+      background: color-mix(in srgb, var(--theme-surface, #0e1c26) 92%, transparent);
+    }
+    table.kpi-table thead th { font-weight: 800; }
+    .kpi-cell-good { background: rgba(16, 185, 129, 0.24) !important; color: #34d399 !important; font-weight: 700; }
+    .kpi-cell-bad { background: rgba(239, 68, 68, 0.24) !important; color: #fca5a5 !important; font-weight: 700; }
+    body[data-theme="white"] .kpi-cell-good { background: #dcfce7 !important; color: #166534 !important; }
+    body[data-theme="white"] .kpi-cell-bad { background: #fee2e2 !important; color: #991b1b !important; }
+    .kpi-delta-up { color: #22c55e; font-weight: 800; }
+    .kpi-delta-down { color: #ef4444; font-weight: 800; }
+    .kpi-delta-flat { color: #eab308; font-weight: 800; }
+    .kpi-chart-box {
+      margin-top: 12px; padding: 14px; border-radius: 12px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.16));
+      background: color-mix(in srgb, var(--theme-surface, #10202b) 55%, transparent);
+    }
+    .kpi-scorecard-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 12px;
+    }
+    @media (max-width: 640px) { .kpi-scorecard-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -2874,7 +2968,7 @@
       <h2 id="formTitle">Field Activities & Collage Photo</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button id="fieldLeaderHrButton" type="button" class="glass-filter-btn hidden" onclick="openFieldLeaderHrView_()">HR / Employee Data</button>
-        <button id="myReportButton" type="button" class="glass-filter-btn" onclick="openMyReport()">My Report (7 Days, Fri off)</button>
+        <button id="myReportButton" type="button" class="glass-filter-btn" onclick="openMyReport()">My Report (7-Day &amp; Monthly)</button>
         <button id="fieldChangePassBtn" type="button" class="glass-filter-btn hidden" style="display:none !important;" onclick="openChangePasswordModal_('field')" title="Change your login password">&#128273; Password</button>
       </div>
     </div>
@@ -2968,6 +3062,7 @@
         <button type="button" data-report="SUP_CAC" onclick="switchAdminDashboard_('SUP_CAC')">SUP / CAC</button>
         <button type="button" data-report="active_employees" onclick="switchAdminDashboard_('active_employees')">Active Employees</button>
         <button type="button" data-report="employee_profile" onclick="switchAdminDashboard_('employee_profile')">Employee Profile</button>
+        <button type="button" data-report="kpi_reports" onclick="switchAdminDashboard_('kpi_reports')">KPI Reports</button>
       </nav>
     </div>
     <div class="admin-header-line">
@@ -2997,6 +3092,7 @@
             <option value="SUP_CAC">SUP / CAC Visit Reports</option>
             <option value="active_employees">Active Employee Data</option>
             <option value="employee_profile">Employee Profile</option>
+            <option value="kpi_reports">KPI Reports (Analytics)</option>
           </select>
         </div>
         <div id="campaignFilterControl">
@@ -3057,8 +3153,8 @@
     <div id="adminLoadError" class="error"></div>
     <div id="adminQuickControls" style="display:flex;align-items:center;gap:9px;flex-wrap:nowrap;overflow-x:auto;margin:8px 0 12px;padding:8px;border:1px solid var(--theme-border);border-radius:7px;white-space:nowrap;">
       <div id="myReportUploadControl" class="hidden" style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;flex:0 0 auto;">
-        <label for="myReportExcelFile" style="margin:0;white-space:nowrap;">Daily Excel:</label>
-        <input id="myReportExcelFile" type="file" accept=".xlsx,.xls" style="width:180px;max-width:180px;margin:0;padding:4px;">
+        <label for="myReportExcelFile" style="margin:0;white-space:nowrap;">Daily Excel (.xlsb/.xlsx):</label>
+        <input id="myReportExcelFile" type="file" accept=".xlsb,.xlsx,.xls" style="width:180px;max-width:180px;margin:0;padding:4px;">
         <button id="myReportUploadButton" type="button" class="glass-filter-btn" onclick="uploadMyReportExcel()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">Upload / Replace</button>
         <span id="myReportUploadStatus" aria-live="polite"></span>
       </div>
@@ -3813,6 +3909,34 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- On-Demand KPI Reports Section (v87) -->
+    <div id="kpiReportsSection" class="hidden">
+      <div class="kpi-toolbar">
+        <div class="kpi-toolbar-left">
+          <strong style="color:var(--theme-accent,#10d3a1);font-size:15px;">&#128202; Executive KPI Analytics</strong>
+          <label for="kpiMonthSelect" style="margin:0 0 0 8px;font-size:12px;">Period (15th–14th):</label>
+          <select id="kpiMonthSelect" onchange="onKpiMonthChange_()" style="width:auto;min-width:190px;padding:6px 10px;margin:0;"></select>
+        </div>
+        <div class="kpi-toolbar-right">
+          <span id="kpiStatusBadge" style="font-size:12px;opacity:.82;"></span>
+          <button type="button" class="glass-filter-btn" style="width:auto;margin:0;padding:6px 12px;" onclick="loadAdminKpiAnalytics_(true)">&#8635; Refresh KPI</button>
+          <button type="button" class="glass-filter-btn" style="width:auto;margin:0;padding:6px 12px;" onclick="exportKpiReportsExcel_()">&#128229; Export Excel</button>
+        </div>
+      </div>
+      <div class="kpi-subtabs" id="kpiSubtabsBar">
+        <button type="button" class="kpi-subtab-btn active" data-kpi-tab="wow" onclick="switchKpiSubtab_('wow')">WoW Summary</button>
+        <button type="button" class="kpi-subtab-btn" data-kpi-tab="period" onclick="switchKpiSubtab_('period')">Period Summary</button>
+        <button type="button" class="kpi-subtab-btn" data-kpi-tab="region" onclick="switchKpiSubtab_('region')">Region + Chart</button>
+        <button type="button" class="kpi-subtab-btn" data-kpi-tab="area" onclick="switchKpiSubtab_('area')">Area-wise</button>
+        <button type="button" class="kpi-subtab-btn" data-kpi-tab="cac" onclick="switchKpiSubtab_('cac')">CAC-wise</button>
+        <button type="button" class="kpi-subtab-btn" data-kpi-tab="sup" onclick="switchKpiSubtab_('sup')">SUP-wise</button>
+        <button type="button" class="kpi-subtab-btn" data-kpi-tab="sp" onclick="switchKpiSubtab_('sp')">Sales Point-wise</button>
+        <button type="button" class="kpi-subtab-btn" data-kpi-tab="vao" onclick="switchKpiSubtab_('vao')">VAO Heatmap</button>
+        <button type="button" class="kpi-subtab-btn" data-kpi-tab="ba" onclick="switchKpiSubtab_('ba')">BA Scorecard</button>
+      </div>
+      <div id="kpiReportsContent"></div>
     </div>
   </div>
 
@@ -5833,7 +5957,8 @@
         sales_point_wise: !!perms.tabSalesPointWise,
         SUP_CAC: !!perms.tabSupCac,
         active_employees: !!perms.tabActiveEmployees,
-        employee_profile: !!perms.tabActiveEmployees
+        employee_profile: !!perms.tabActiveEmployees,
+        kpi_reports: !!(perms.tabDailyActivities || perms.tabSalesPointWise || perms.tabSupCac || perms.tabActiveEmployees)
       };
       var allowedTabs = Object.keys(tabPermMap).filter(function(k) { return tabPermMap[k]; });
       document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(btn) {
@@ -8011,33 +8136,62 @@
       var status = document.getElementById("myReportUploadStatus");
       var button = document.getElementById("myReportUploadButton");
       var file = input && input.files && input.files[0];
-      if (!file) { status.textContent = "Choose an Excel file first."; return; }
+      if (!file) { status.textContent = "Choose an Excel (.xlsb / .xlsx) file first."; return; }
       if (!window.XLSX) { status.textContent = "Excel reader did not load. Refresh and try again."; return; }
-      button.disabled = true; status.textContent = "Reading Excel…";
+      button.disabled = true; status.textContent = "Reading Excel (" + Math.round(file.size / 1024) + " KB)…";
       var reader = new FileReader();
       reader.onerror = function() { button.disabled = false; status.textContent = "Could not read the selected file."; };
       reader.onload = function(event) {
         try {
           var workbook = XLSX.read(event.target.result, { type: "array", cellDates: true });
-          var sheet = workbook.Sheets["Activation Raw"];
-          if (!sheet) throw new Error('The workbook must contain an "Activation Raw" sheet.');
+          var sheetName = workbook.Sheets["Details"] ? "Details" : (workbook.Sheets["Activation Raw"] ? "Activation Raw" : workbook.SheetNames[0]);
+          var sheet = workbook.Sheets[sheetName];
+          if (!sheet) throw new Error('The workbook must contain a "Details" or "Activation Raw" sheet.');
           var rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: true, defval: "" });
-          var map = { date:-1, loginID:-1, supID:-1, cacID:-1, attGap:16, trialTarget:23, trialAch:24, sensoGold:25, sensoPlatinum:26,
-            totalDial:52, vaoDial:53, successfulCall:55, easAbove18:56, smoker:57, talked:58, brandMessage:59,
-            rightBrand:63, fakeCall:87, trialAccuracy:88, allStarAccuracy:89, vaoSuccessful:92,
-            vaoAccuracy:94, nonVaoCount:96, nonVaoAccuracy:97 };
+          var normH = function(v) { return String(v || "").toLowerCase().replace(/[^a-z0-9]/g, ""); };
           var headerRowIndex = -1;
-          for (var h = 0; h < Math.min(rows.length, 20); h++) {
-            var headers = (rows[h] || []).map(function(value) { return String(value || "").toLowerCase().replace(/[^a-z0-9]/g, ""); });
-            var dateCol = headers.indexOf("date");
-            var userCol = headers.indexOf("userid");
-            var supCol = headers.indexOf("supcode");
-            var cacCol = headers.indexOf("caccode");
-            if (dateCol >= 0 && userCol >= 0 && supCol >= 0 && cacCol >= 0) {
-              map.date = dateCol; map.loginID = userCol; map.supID = supCol; map.cacID = cacCol; headerRowIndex = h; break;
-            }
+          var hdr = [];
+          for (var h = 0; h < Math.min(rows.length, 25); h++) {
+            var cand = (rows[h] || []).map(normH);
+            var hasDate = cand.indexOf("date") >= 0 || cand.indexOf("activitydate") >= 0;
+            var hasUser = cand.indexOf("userid") >= 0 || cand.indexOf("baid") >= 0 || cand.indexOf("loginid") >= 0;
+            if (hasDate && hasUser) { headerRowIndex = h; hdr = cand; break; }
           }
-          if (headerRowIndex < 0) throw new Error('Could not find the required Date, User ID, Sup Code, and CAC Code headers in "Activation Raw".');
+          if (headerRowIndex < 0) throw new Error('Could not find Date and User ID headers in sheet "' + sheetName + '".');
+          var findCol = function(names, fallbackIdx) {
+            for (var n = 0; n < names.length; n++) {
+              var idx = hdr.indexOf(names[n]);
+              if (idx >= 0) return idx;
+            }
+            return (sheetName === "Activation Raw" && typeof fallbackIdx === "number") ? fallbackIdx : -1;
+          };
+          var map = {
+            date: findCol(["date", "activitydate"], 0),
+            loginID: findCol(["userid", "baid", "loginid", "bacode"], 1),
+            present: findCol(["present", "attendance"], -1),
+            present20: findCol(["20trialspresent", "20trialpresent", "trials20present"], -1),
+            weekLabel: findCol(["weekbyweek", "weeklabel", "week"], -1),
+            attGap: findCol(["attgap", "attendancegap"], 16),
+            trialTarget: findCol(["trialtarget"], 23),
+            trialAch: findCol(["trialach", "trialachievement"], 24),
+            sensoGold: findCol(["camelsensogold", "sensogold"], 25),
+            sensoPlatinum: findCol(["camelsensoplatinum", "sensoplatinum"], 26),
+            totalDial: findCol(["totaldialcall", "dialcall"], 52),
+            vaoDial: findCol(["totalvaocalldialled", "vaocalldialled", "vaodialcall"], 53),
+            successfulCall: findCol(["successfulcall"], 55),
+            easAbove18: findCol(["easabove18", "above18"], 56),
+            smoker: findCol(["easisasmoker", "eassmoker", "smoker"], 57),
+            talked: findCol(["didbatalktoeas", "batalkedtoeas", "consumermeetba"], 58),
+            brandMessage: findCol(["didbacommunicatedbrandmessages", "brandmessages", "brandmessagesrecall"], 59),
+            rightBrand: findCol(["easrightbrandsobfranchise", "rightbrand", "rightsob"], 63),
+            fakeCall: findCol(["fakecall"], 87),
+            trialAccuracy: findCol(["trialaccuracy"], 88),
+            allStarAccuracy: findCol(["allstaraccuracy"], 89),
+            vaoSuccessful: findCol(["vaosuccessfulcall"], 92),
+            vaoAccuracy: findCol(["vaoaccuracy"], 94),
+            nonVaoCount: findCol(["nonvaocallcount", "nonvaocount"], 96),
+            nonVaoAccuracy: findCol(["nonvaoaccuracy"], 97)
+          };
           function dateISO(value) {
             if (value instanceof Date && !isNaN(value.getTime())) return [value.getFullYear(), String(value.getMonth()+1).padStart(2,"0"), String(value.getDate()).padStart(2,"0")].join("-");
             if (typeof value === "number" && isFinite(value)) {
@@ -8051,25 +8205,54 @@
             if (dmy) return dmy[3] + "-" + String(dmy[2]).padStart(2,"0") + "-" + String(dmy[1]).padStart(2,"0");
             return "";
           }
-          var source = [];
-          var maxDate = "";
+          // Build known portal BA ID set to filter huge national .xlsb files cleanly
+          var knownBaSet = {};
+          var knownBaCount = 0;
+          if (adminDataCache && Array.isArray(adminDataCache.staffRosterBySalesPoint)) {
+            adminDataCache.staffRosterBySalesPoint.forEach(function(p) {
+              var lid = String(p.loginID || "").trim().toLowerCase();
+              if (lid) { knownBaSet[lid] = true; knownBaCount++; }
+            });
+          }
+          var getV = function(row, col) { return col >= 0 ? row[col] : ""; };
+          var allRecords = [];
+          var filteredRecords = [];
+          var seenKey = {};
           for (var i = headerRowIndex + 1; i < rows.length; i++) {
             var row = rows[i] || [];
-            var date = dateISO(row[map.date]);
-            var linkedLoginIDs = [row[map.loginID], row[map.supID], row[map.cacID]].map(function(value) { return String(value || "").trim(); }).filter(function(value, index, all) { return value && all.indexOf(value) === index; });
-            if (!date || !linkedLoginIDs.length) continue;
-            if (date > maxDate) maxDate = date;
-            var metricValues = [row[map.attGap],row[map.trialTarget],row[map.trialAch],row[map.sensoGold],row[map.sensoPlatinum],row[map.totalDial],row[map.vaoDial],row[map.successfulCall],row[map.easAbove18],row[map.smoker],row[map.talked],row[map.brandMessage],row[map.rightBrand],row[map.fakeCall],row[map.trialAccuracy],row[map.allStarAccuracy],row[map.vaoSuccessful],row[map.vaoAccuracy],row[map.nonVaoCount],row[map.nonVaoAccuracy]];
-            linkedLoginIDs.forEach(function(login) { source.push({ date: date, loginID: login, values: metricValues }); });
+            var date = dateISO(getV(row, map.date));
+            var loginID = String(getV(row, map.loginID) || "").trim();
+            if (!date || !loginID) continue;
+            var recKey = date + "|" + loginID.toLowerCase();
+            if (seenKey[recKey]) continue;
+            seenKey[recKey] = true;
+            var rec = {
+              date: date,
+              loginID: loginID,
+              present: getV(row, map.present),
+              present20: getV(row, map.present20),
+              weekLabel: String(getV(row, map.weekLabel) || "").trim(),
+              values: [
+                getV(row, map.attGap), getV(row, map.trialTarget), getV(row, map.trialAch),
+                getV(row, map.sensoGold), getV(row, map.sensoPlatinum), getV(row, map.totalDial),
+                getV(row, map.vaoDial), getV(row, map.successfulCall), getV(row, map.easAbove18),
+                getV(row, map.smoker), getV(row, map.talked), getV(row, map.brandMessage),
+                getV(row, map.rightBrand), getV(row, map.fakeCall), getV(row, map.trialAccuracy),
+                getV(row, map.allStarAccuracy), getV(row, map.vaoSuccessful), getV(row, map.vaoAccuracy),
+                getV(row, map.nonVaoCount), getV(row, map.nonVaoAccuracy)
+              ]
+            };
+            allRecords.push(rec);
+            if (knownBaCount > 0 && knownBaSet[loginID.toLowerCase()]) filteredRecords.push(rec);
           }
-          if (!source.length) throw new Error("No rows with both Date and Login ID were found.");
-          var maxTime = new Date(maxDate + "T00:00:00Z").getTime();
-          var minTime = maxTime - 6 * 86400000;
-          var records = source.filter(function(item) { var t = new Date(item.date + "T00:00:00Z").getTime(); return t >= minTime && t <= maxTime; });
-          status.textContent = "Uploading " + records.length + " rows…";
+          var records = (knownBaCount > 0 && filteredRecords.length > 0 && allRecords.length > 1000) ? filteredRecords : allRecords;
+          if (!records.length) throw new Error("No rows with both Date and Login ID were found.");
+          if (records.length > 40000) records = records.slice(0, 40000);
+          status.textContent = "Merging " + records.length + " rows from " + sheetName + "…";
           google.script.run.withSuccessHandler(function(result) {
             button.disabled = false;
-            status.textContent = "Uploaded " + result.rows + " rows for " + result.from + " to " + result.to + ". Previous data replaced.";
+            kpiAnalyticsCache_ = null;
+            status.textContent = "Merged " + result.rows + " rows (" + (result.totalStored || result.rows) + " total stored) for " + result.from + " to " + result.to + ".";
             input.value = "";
           }).withFailureHandler(function(error) {
             button.disabled = false; status.textContent = "Upload failed: " + (error && error.message ? error.message : error);
@@ -8084,28 +8267,107 @@
     function renderMyReportWindow_(reportWindow, data) {
       if (!data || !data.success) { reportWindow.document.body.innerHTML = "<button type='button' style='padding:8px 13px;border:1px solid #1687a4;border-radius:7px;background:#0c2d3e;color:#8bdcff;font-weight:bold;cursor:pointer' onclick='if(window.opener&&!window.opener.closed){window.opener.focus();window.close()}else{history.back()}'>← Back to Field Activities</button><p>" + escapeHtml_(data && data.message || "No report data available.") + "</p>"; return; }
       var labels = ["Att-Gap","Trial Ach","Trial Accuracy","All Star Accuracy","VAO Successful Call %","VAO Accuracy %","Non-VAO Accuracy %","Non-Smoker %","Below 18 %","Fake Call %","Successful Call %","Consumer Meet BA %","Brand Messages Recall %","Right SOB %","Senso Platinum %","Senso Gold %"];
+      var shortCols = [
+        { i: 1, t: "Trial Ach" }, { i: 2, t: "Trial Acc" }, { i: 3, t: "All Star" },
+        { i: 4, t: "VAO Succ%" }, { i: 5, t: "VAO Acc%" }, { i: 6, t: "Non-VAO%" },
+        { i: 7, t: "Non-Smk%" }, { i: 8, t: "Below18%" }, { i: 9, t: "Fake Call%" }, { i: 10, t: "Succ Call%" }
+      ];
       var percentRows = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]);
-      var roundWhole = function(value) {
-        var number = Number(value);
-        return Number.isFinite(number) ? String(Math.round(number)) : String(value);
-      };
+      var roundWhole = function(value) { var n = Number(value); return Number.isFinite(n) ? String(Math.round(n)) : String(value); };
       var fmt = function(value, rowIndex) {
         if (value === null || value === undefined || value === "") return "-";
-        var number = Number(value);
-        if (!Number.isFinite(number)) return String(value);
-        return percentRows.has(rowIndex) ? roundWhole(number * 100) + "%" : roundWhole(number);
+        var n = Number(value);
+        if (!Number.isFinite(n)) return String(value);
+        return percentRows.has(rowIndex) ? roundWhole(n * 100) + "%" : roundWhole(n);
       };
-      var heading = data.adminView ? "Employee Report — 7 Days (Friday excluded)" : "My Report — 7 Days (Friday excluded)";
-      var html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>" + heading + "</title><style>body{font:14px Arial,sans-serif;background:#0b1d2a;color:#e8f3fb;padding:20px}h2{color:#67c7ef}.backBtn{display:inline-block;margin:0 0 10px;padding:8px 13px;border:1px solid #1687a4;border-radius:7px;background:rgba(12,45,62,.72);color:#8bdcff;font-weight:bold;cursor:pointer}.backBtn:hover{background:#126c79;color:#fff}p{color:#b8d5e5}.wrap{overflow:auto;border:1px solid #167c93;border-radius:8px}table{border-collapse:collapse;min-width:1100px;width:100%}th,td{border:1px solid #29404e;padding:9px;text-align:center;white-space:nowrap}th{background:#126c79}td:first-child{text-align:left;font-weight:bold}tbody tr:nth-child(even){background:#152733}</style></head><body><button class='backBtn' type='button' onclick='if(window.opener&&!window.opener.closed){window.opener.focus();window.close()}else{history.back()}'>← Back to Field Activities</button><h2>" + heading + "</h2><p>Login ID: <b>" + escapeHtml_(data.loginID) + "</b> · " + escapeHtml_(data.from) + " to " + escapeHtml_(data.to) + (data.adminView ? " · Admin view" : "") + "</p><div class='wrap'><table><thead><tr><th>Metric</th>";
-      html += "<th>7 Non-Friday Days Total / Rate</th>";
-      for (var dateIndex = data.dates.length - 1; dateIndex >= 0; dateIndex--) html += "<th>" + escapeHtml_(data.dates[dateIndex]) + "</th>";
-      html += "</tr></thead><tbody>";
+      var roleBadge = data.role ? (" [" + data.role + (data.isTeamRole ? (" · " + (data.teamBaCount || 0) + " BAs") : "") + "]") : "";
+      var heading = (data.adminView ? "Employee Report" : "My Report") + roleBadge;
+      var months = (data.monthly && Array.isArray(data.monthly.months)) ? data.monthly.months : [];
+      var hasSupTab = !!(data.role === "CAC" && Array.isArray(data.supBreakdown) && data.supBreakdown.length);
+      var hasBaTab = !!(data.isTeamRole && Array.isArray(data.baBreakdown) && data.baBreakdown.length);
+
+      // Build 7-Day Table HTML
+      var tbl7d = "<div class='wrap'><table><thead><tr><th>Metric</th><th>7 Non-Friday Days Total / Rate</th>";
+      for (var dIdx = data.dates.length - 1; dIdx >= 0; dIdx--) tbl7d += "<th>" + escapeHtml_(data.dates[dIdx]) + "</th>";
+      tbl7d += "</tr></thead><tbody>";
       labels.forEach(function(label, ri) {
-        html += "<tr><td>" + escapeHtml_(label) + "</td><td><b>" + fmt(data.totals[ri], ri) + "</b></td>";
-        for (var dayIndex = data.dates.length - 1; dayIndex >= 0; dayIndex--) html += "<td>" + fmt(data.metrics[ri][dayIndex], ri) + "</td>";
-        html += "</tr>";
+        tbl7d += "<tr><td>" + escapeHtml_(label) + "</td><td><b>" + fmt(data.totals[ri], ri) + "</b></td>";
+        for (var dayI = data.dates.length - 1; dayI >= 0; dayI--) tbl7d += "<td>" + fmt(data.metrics[ri][dayI], ri) + "</td>";
+        tbl7d += "</tr>";
       });
-      html += "</tbody></table></div></body></html>";
+      tbl7d += "</tbody></table></div>";
+
+      // Build Monthly Summary Table HTML
+      var tblMonthly = "";
+      if (months.length) {
+        tblMonthly = "<div class='wrap'><table><thead><tr><th>Metric</th>";
+        months.forEach(function(ym) {
+          var mObj = data.monthly.byMonth[ym] || {};
+          tblMonthly += "<th>" + escapeHtml_(mObj.label || ym) + "<br><small style='opacity:.8'>(" + (mObj.daysCount || 0) + " days)</small></th>";
+        });
+        tblMonthly += "</tr></thead><tbody>";
+        labels.forEach(function(label, ri) {
+          tblMonthly += "<tr><td>" + escapeHtml_(label) + "</td>";
+          months.forEach(function(ym) {
+            var mArr = (data.monthly.byMonth[ym] && data.monthly.byMonth[ym].totals) || [];
+            tblMonthly += "<td><b>" + fmt(mArr[ri], ri) + "</b></td>";
+          });
+          tblMonthly += "</tr>";
+        });
+        tblMonthly += "</tbody></table></div>";
+      } else {
+        tblMonthly = "<p>No monthly data available yet.</p>";
+      }
+
+      // Build Breakdown helper for SUP-wise & BA-wise
+      function buildBreakdownHtml_(list, kind, periodKey) {
+        var h = "<div class='wrap'><table><thead><tr>";
+        if (kind === "sup") h += "<th>SUP Code</th><th>BAs</th><th>Sales Points</th>";
+        else h += "<th>BA ID</th><th>Sales Point</th>" + (data.role === "CAC" ? "<th>SUP</th>" : "");
+        shortCols.forEach(function(c) { h += "<th>" + c.t + "</th>"; });
+        h += "</tr></thead><tbody>";
+        list.forEach(function(item) {
+          var arr = periodKey === "7d" ? item.totals7d : ((item.monthlyTotals && item.monthlyTotals[periodKey]) || []);
+          h += "<tr>";
+          if (kind === "sup") h += "<td><b>" + escapeHtml_(item.supCode) + "</b></td><td>" + item.baCount + "</td><td>" + escapeHtml_(item.salesPoints || "-") + "</td>";
+          else h += "<td><b>" + escapeHtml_(item.baId) + "</b></td><td>" + escapeHtml_(item.salesPoint || "-") + "</td>" + (data.role === "CAC" ? ("<td>" + escapeHtml_(item.supCode || "-") + "</td>") : "");
+          shortCols.forEach(function(c) {
+            var v = arr[c.i];
+            var bad = (c.i === 7 && v > 0.1) || (c.i === 8 && v > 0.05) || (c.i === 9 && v >= 0.25);
+            h += "<td" + (bad ? " class='bad'" : "") + ">" + fmt(v, c.i) + "</td>";
+          });
+          h += "</tr>";
+        });
+        h += "</tbody></table></div>";
+        return h;
+      }
+
+      var periodOpts = "<option value='7d'>Last 7 Days (Fri off)</option>" + months.map(function(ym) { var lbl = (data.monthly.byMonth[ym] && data.monthly.byMonth[ym].label) || ym; return "<option value='" + escapeHtml_(ym) + "'>Period: " + escapeHtml_(lbl) + "</option>"; }).join("");
+      var supSections = hasSupTab ? ("<div style='margin-bottom:10px'>Period: <select id='supPeriodSel' onchange='showPeriodBlock(\"sup\",this.value)'>" + periodOpts + "</select></div>" +
+        "<div class='sup-p' data-p='7d'>" + buildBreakdownHtml_(data.supBreakdown, "sup", "7d") + "</div>" +
+        months.map(function(ym) { return "<div class='sup-p' data-p='" + escapeHtml_(ym) + "' style='display:none'>" + buildBreakdownHtml_(data.supBreakdown, "sup", ym) + "</div>"; }).join("")) : "";
+      var baSections = hasBaTab ? ("<div style='margin-bottom:10px'>Period: <select id='baPeriodSel' onchange='showPeriodBlock(\"ba\",this.value)'>" + periodOpts + "</select></div>" +
+        "<div class='ba-p' data-p='7d'>" + buildBreakdownHtml_(data.baBreakdown, "ba", "7d") + "</div>" +
+        months.map(function(ym) { return "<div class='ba-p' data-p='" + escapeHtml_(ym) + "' style='display:none'>" + buildBreakdownHtml_(data.baBreakdown, "ba", ym) + "</div>"; }).join("")) : "";
+
+      var html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>" + escapeHtml_(heading) + "</title>"
+        + "<style>body{font:14px Arial,sans-serif;background:#0b1d2a;color:#e8f3fb;padding:18px;margin:0}h2{color:#67c7ef;margin:8px 0 4px}.backBtn{display:inline-block;margin:0 0 8px;padding:8px 13px;border:1px solid #1687a4;border-radius:7px;background:rgba(12,45,62,.72);color:#8bdcff;font-weight:bold;cursor:pointer}.backBtn:hover{background:#126c79;color:#fff}p{color:#b8d5e5;margin:4px 0 12px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.tabBtn{padding:8px 14px;border:1px solid #1687a4;border-radius:999px;background:#10283a;color:#b8e6ff;font-weight:bold;cursor:pointer}.tabBtn.active{background:#12a89d;border-color:#12a89d;color:#05141c}select{background:#10283a;color:#e8f3fb;border:1px solid #1687a4;border-radius:6px;padding:6px 10px;font-weight:bold}.wrap{overflow:auto;border:1px solid #167c93;border-radius:8px}table{border-collapse:collapse;min-width:920px;width:100%}th,td{border:1px solid #29404e;padding:8px 9px;text-align:center;white-space:nowrap}th{background:#126c79}td:first-child{text-align:left;font-weight:bold;position:sticky;left:0;background:#0f2433}tbody tr:nth-child(even){background:#152733}.bad{background:rgba(239,68,68,.26)!important;color:#fca5a5;font-weight:bold}.pane{display:none}.pane.active{display:block}</style></head><body>"
+        + "<button class='backBtn' type='button' onclick='if(window.opener&&!window.opener.closed){window.opener.focus();window.close()}else{history.back()}'>← Back to Field Activities</button>"
+        + "<h2>" + escapeHtml_(heading) + "</h2>"
+        + "<p>Login ID: <b>" + escapeHtml_(data.loginID) + "</b> · 7-Day Window: " + escapeHtml_(data.from) + " to " + escapeHtml_(data.to) + (data.adminView ? " · Admin view" : "") + "</p>"
+        + "<div class='tabs'>"
+        + "<button type='button' class='tabBtn active' onclick='switchTab(\"p7d\",this)'>7-Day Total (Fri Off)</button>"
+        + "<button type='button' class='tabBtn' onclick='switchTab(\"pmonth\",this)'>Monthly Summary</button>"
+        + (hasSupTab ? "<button type='button' class='tabBtn' onclick='switchTab(\"psup\",this)'>SUP-wise (" + data.supBreakdown.length + ")</button>" : "")
+        + (hasBaTab ? "<button type='button' class='tabBtn' onclick='switchTab(\"pba\",this)'>BA-wise (" + data.baBreakdown.length + ")</button>" : "")
+        + "</div>"
+        + "<div id='p7d' class='pane active'>" + tbl7d + "</div>"
+        + "<div id='pmonth' class='pane'>" + tblMonthly + "</div>"
+        + (hasSupTab ? ("<div id='psup' class='pane'>" + supSections + "</div>") : "")
+        + (hasBaTab ? ("<div id='pba' class='pane'>" + baSections + "</div>") : "")
+        + "<script>function switchTab(id,btn){document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('active')});document.querySelectorAll('.tabBtn').forEach(function(b){b.classList.remove('active')});var el=document.getElementById(id);if(el)el.classList.add('active');if(btn)btn.classList.add('active');}"
+        + "function showPeriodBlock(kind,val){document.querySelectorAll('.'+kind+'-p').forEach(function(d){d.style.display=d.getAttribute('data-p')===val?'block':'none';});}<\/script>"
+        + "</body></html>";
       reportWindow.document.open(); reportWindow.document.write(html); reportWindow.document.close();
     }
 
@@ -8303,7 +8565,8 @@
         sales_point_wise: !!perms.tabSalesPointWise,
         SUP_CAC: !!perms.tabSupCac,
         active_employees: !!perms.tabActiveEmployees,
-        employee_profile: !!perms.tabActiveEmployees
+        employee_profile: !!perms.tabActiveEmployees,
+        kpi_reports: !!(perms.tabDailyActivities || perms.tabSalesPointWise || perms.tabSupCac || perms.tabActiveEmployees)
       };
       if (!tabAllowed[reportType]) {
         var fallbackTab = Object.keys(tabAllowed).find(function(k) { return tabAllowed[k]; });
@@ -8507,10 +8770,15 @@
       var isDailyActivityReport = selectedType === "daily_activities";
       var isEmployeeProfileReport = selectedType === "employee_profile";
       var isActiveEmployeeReport = selectedType === "active_employees" || isEmployeeProfileReport;
+      var isKpiReport = selectedType === "kpi_reports";
+      var kpiSec = document.getElementById("kpiReportsSection");
+      if (kpiSec) kpiSec.classList.toggle("hidden", !isKpiReport);
+      var campCtrl = document.getElementById("campaignFilterControl");
+      if (campCtrl) campCtrl.classList.toggle("hidden", isKpiReport);
       document.getElementById("supCacDashboardLayout").classList.toggle("sup-cac-mode", selectedType === "SUP_CAC");
       document.getElementById("supCacDashboardLayout").classList.toggle("sales-point-mode", selectedType === "sales_point_wise");
       document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(button) { button.classList.toggle("active", button.getAttribute("data-report") === selectedType); });
-      document.getElementById("adminFilterPanel").classList.toggle("hidden", isDailyActivityReport || isActiveEmployeeReport);
+      document.getElementById("adminFilterPanel").classList.toggle("hidden", isDailyActivityReport || isActiveEmployeeReport || isKpiReport);
       document.getElementById("dailySummarySections").classList.toggle("hidden", !isDailyActivityReport);
       document.getElementById("dailySummarySections").style.display = isDailyActivityReport ? "grid" : "none";
       document.getElementById("statsSummary").classList.toggle("hidden", isDailyActivityReport);
@@ -8518,17 +8786,24 @@
       document.getElementById("executiveDashboardSubtitle").classList.toggle("hidden", isDailyActivityReport);
       document.getElementById("statRemainingBox").classList.toggle("hidden", !isDailyActivityReport);
       document.querySelectorAll(".sales-chart-box").forEach(function(chartBox) {
-        chartBox.classList.toggle("hidden", isDailyActivityReport || isActiveEmployeeReport);
+        chartBox.classList.toggle("hidden", isDailyActivityReport || isActiveEmployeeReport || isKpiReport);
       });
-      document.getElementById("executiveDashboardSection").classList.toggle("hidden", isActiveEmployeeReport);
-      setReportControlHidden("activityDateControls", isActiveEmployeeReport || selectedType === "SUP_CAC");
+      document.getElementById("executiveDashboardSection").classList.toggle("hidden", isActiveEmployeeReport || isKpiReport);
+      setReportControlHidden("activityDateControls", isActiveEmployeeReport || isKpiReport || selectedType === "SUP_CAC");
       setReportControlHidden("supCacTopDateControls", selectedType !== "SUP_CAC");
-      setReportControlHidden("activitySalesPointControl", isActiveEmployeeReport);
+      setReportControlHidden("activitySalesPointControl", isActiveEmployeeReport || isKpiReport);
       setReportControlHidden("activeEmployeeFilters", !isActiveEmployeeReport);
       setReportControlHidden("allEmployeePeriodsButton", !isActiveEmployeeReport);
-      setReportControlHidden("dataRefreshButton", isActiveEmployeeReport);
+      setReportControlHidden("dataRefreshButton", isActiveEmployeeReport || isKpiReport);
       document.getElementById("appearanceTools").classList.toggle("hidden", !getAdminPermissions_().editAppearance);
       document.getElementById("activeEmployeeSection").classList.toggle("hidden", !isActiveEmployeeReport);
+      if (isKpiReport) {
+        document.getElementById("salesPointSection").classList.add("hidden");
+        document.getElementById("detailedSection").classList.add("hidden");
+        document.getElementById("activeEmployeeSection").classList.add("hidden");
+        loadAdminKpiAnalytics_(false);
+        return;
+      }
       if (isActiveEmployeeReport) {
         document.getElementById("salesPointSection").classList.add("hidden");
         document.getElementById("detailedSection").classList.add("hidden");
@@ -10369,6 +10644,536 @@
         submitBtn.innerText = "আবার চেষ্টা করুন";
         document.getElementById("submitMsg").innerText = "সাবমিশন ব্যর্থ: " + (error && error.message ? error.message : error) + "। একই ফর্ম আবার পাঠালে duplicate ঠেকানোর request ID রাখা হয়েছে।";
       }).submitFieldDataWithCollage(currentUserID, currentSessionToken, currentUniqueID, formData, collageBase64, currentLatLong, currentSubmissionRequestId, currentAdminActingAs ? (sessionStorage.getItem("adminUserID") || "") : "", currentAdminActingAs ? (sessionStorage.getItem("adminSessionToken") || "") : "");
+    }
+
+    /* ===== On-Demand Admin KPI Analytics Engine (v87) ===== */
+    var kpiAnalyticsCache_ = null;
+    var kpiActiveSubtab_ = "wow";
+    var kpiSelectedMonth_ = "";
+    var kpiWowAreaFilter_ = new Set();
+    var kpiWowSpFilter_ = new Set();
+
+    function kpiFmtPct_(v) {
+      if (v === null || v === undefined || !isFinite(Number(v))) return "-";
+      return Math.round(Number(v) * 100) + "%";
+    }
+    function kpiFmtNum_(v) {
+      if (v === null || v === undefined || !isFinite(Number(v))) return "-";
+      return String(Math.round(Number(v)));
+    }
+    function kpiShortDate_(iso) {
+      if (!iso || iso.length < 10) return iso || "";
+      var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      var parts = iso.split("-");
+      var m = parseInt(parts[1], 10) - 1;
+      var d = parseInt(parts[2], 10);
+      return d + "-" + (months[m] || parts[1]);
+    }
+    function kpiDayName_(iso) {
+      if (!iso) return "";
+      var dt = new Date(iso + "T00:00:00Z");
+      var days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+      return isNaN(dt.getTime()) ? "" : days[dt.getUTCDay()];
+    }
+
+    function loadAdminKpiAnalytics_(forceRefresh) {
+      var content = document.getElementById("kpiReportsContent");
+      var badge = document.getElementById("kpiStatusBadge");
+      if (!content) return;
+      if (!forceRefresh && kpiAnalyticsCache_ && (!kpiSelectedMonth_ || kpiAnalyticsCache_.activeMonth === kpiSelectedMonth_)) {
+        renderKpiActiveSubtab_();
+        return;
+      }
+      var adminID = sessionStorage.getItem("adminUserID") || "";
+      var adminToken = sessionStorage.getItem("adminSessionToken") || currentSessionToken || "";
+      if (!adminID || !adminToken) {
+        content.innerHTML = "<p class='error'>Admin session expired. Please log in again.</p>";
+        return;
+      }
+      if (badge) badge.textContent = "Loading KPI data…";
+      content.innerHTML = "<div style='padding:26px;text-align:center;opacity:.85;'>Loading KPI Analytics on-demand…</div>";
+      google.script.run.withSuccessHandler(function(res) {
+        if (!res || !res.success) {
+          if (badge) badge.textContent = "";
+          content.innerHTML = "<div style='padding:22px;border:1px solid var(--theme-border);border-radius:10px;'>" + escapeHtml_((res && res.message) || "No KPI data available. Upload your Daily Excel (.xlsb / .xlsx) from Quick Tools.") + "</div>";
+          return;
+        }
+        kpiAnalyticsCache_ = res;
+        kpiSelectedMonth_ = res.activePeriod || res.activeMonth || "";
+        var sel = document.getElementById("kpiMonthSelect");
+        if (sel) {
+          var periods = Array.isArray(res.availablePeriods) ? res.availablePeriods : (res.availableMonths || []).map(function(m) { return { key: m, label: m }; });
+          var opts = periods.map(function(p) {
+            return "<option value='" + escapeHtml_(p.key) + "'" + (p.key === kpiSelectedMonth_ ? " selected" : "") + ">" + escapeHtml_(p.label) + "</option>";
+          }).join("") + "<option value='ALL'" + (kpiSelectedMonth_ === "ALL" ? " selected" : "") + ">All Stored Periods</option>";
+          sel.innerHTML = opts;
+        }
+        if (badge) badge.textContent = (res.activePeriodLabel || "") + " · " + (res.dates ? res.dates.length : 0) + " active days · " + (res.salesPoints ? res.salesPoints.length : 0) + " SPs";
+        renderKpiActiveSubtab_();
+      }).withFailureHandler(function(err) {
+        if (badge) badge.textContent = "";
+        content.innerHTML = "<p class='error'>KPI Analytics failed: " + escapeHtml_(err && err.message ? err.message : String(err)) + "</p>";
+      }).getAdminKpiAnalytics(adminID, adminToken, kpiSelectedMonth_);
+    }
+
+    function onKpiMonthChange_() {
+      var sel = document.getElementById("kpiMonthSelect");
+      kpiSelectedMonth_ = sel ? sel.value : "";
+      loadAdminKpiAnalytics_(true);
+    }
+
+    function switchKpiSubtab_(tabKey) {
+      kpiActiveSubtab_ = tabKey || "wow";
+      document.querySelectorAll("#kpiSubtabsBar .kpi-subtab-btn").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-kpi-tab") === kpiActiveSubtab_);
+      });
+      renderKpiActiveSubtab_();
+    }
+
+    function toggleKpiWowArea_(area) {
+      if (kpiWowAreaFilter_.has(area)) kpiWowAreaFilter_.delete(area);
+      else kpiWowAreaFilter_.add(area);
+      renderKpiActiveSubtab_();
+    }
+    function toggleKpiWowSp_(sp) {
+      if (kpiWowSpFilter_.has(sp)) kpiWowSpFilter_.delete(sp);
+      else kpiWowSpFilter_.add(sp);
+      renderKpiActiveSubtab_();
+    }
+    function clearKpiWowSlicers_() {
+      kpiWowAreaFilter_.clear();
+      kpiWowSpFilter_.clear();
+      renderKpiActiveSubtab_();
+    }
+
+    function computeKpiFromSums_(s, att) {
+      var r = function(a, b) { return b ? a / b : null; };
+      return {
+        attPct: att.total ? att.present / att.total : null,
+        att20Pct: att.total ? att.present20 / att.total : null,
+        attGap: s[0],
+        trialAch: r(s[2], s[1]),
+        rightSob: r(s[12], s[7]),
+        adultSmoker: r(s[9], s[8]),
+        brandMsg: r(s[11], s[10]),
+        meetBa: r(s[10], s[7]),
+        vaoSucc: r(s[16], s[6]),
+        vaoAcc: r(s[17], s[16]),
+        nonVaoAcc: r(s[19], s[18]),
+        succCall: r(s[7], s[5]),
+        trialAcc: r(s[14], s[7]),
+        sensoGold: r(s[3], s[2]),
+        sensoPlat: r(s[4], s[2])
+      };
+    }
+
+    function renderKpiActiveSubtab_() {
+      if (!kpiAnalyticsCache_) return;
+      if (kpiActiveSubtab_ === "wow") renderKpiWow_();
+      else if (kpiActiveSubtab_ === "period") renderKpiPeriodSummary_();
+      else if (kpiActiveSubtab_ === "region") renderKpiDimensionView_(kpiAnalyticsCache_.byRegion, "Region", true);
+      else if (kpiActiveSubtab_ === "area") renderKpiDimensionView_(kpiAnalyticsCache_.byArea, "Area", false);
+      else if (kpiActiveSubtab_ === "cac") renderKpiDimensionView_(kpiAnalyticsCache_.byCac, "CAC", false);
+      else if (kpiActiveSubtab_ === "sup") renderKpiDimensionView_(kpiAnalyticsCache_.bySup, "SUP", false);
+      else if (kpiActiveSubtab_ === "sp") renderKpiDimensionView_(kpiAnalyticsCache_.bySalesPoint, "Sales Point", false);
+      else if (kpiActiveSubtab_ === "vao") renderKpiVaoHeatmap_();
+      else if (kpiActiveSubtab_ === "ba") renderKpiBaScorecard_();
+    }
+
+    function renderKpiPeriodSummary_() {
+      var data = kpiAnalyticsCache_;
+      var container = document.getElementById("kpiReportsContent");
+      var periods = Array.isArray(data.availablePeriods) ? data.availablePeriods : [];
+      var buckets = Array.isArray(data.periodBuckets) ? data.periodBuckets : [];
+      var areaPills = (data.areas || []).map(function(a) {
+        var act = kpiWowAreaFilter_.has(a) ? " active" : "";
+        return "<button type='button' class='kpi-pill" + act + "' onclick='toggleKpiWowArea_(" + JSON.stringify(a) + ")'>" + escapeHtml_(a) + "</button>";
+      }).join("");
+      var spPills = (data.salesPoints || []).map(function(sp) {
+        var act = kpiWowSpFilter_.has(sp) ? " active" : "";
+        return "<button type='button' class='kpi-pill" + act + "' onclick='toggleKpiWowSp_(" + JSON.stringify(sp) + ")'>" + escapeHtml_(sp) + "</button>";
+      }).join("");
+
+      var pMap = {};
+      periods.forEach(function(p) { pMap[p.key] = { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 }; });
+      buckets.forEach(function(b) {
+        if (!pMap[b.period]) return;
+        if (kpiWowAreaFilter_.size && !kpiWowAreaFilter_.has(b.area)) return;
+        if (kpiWowSpFilter_.size && !kpiWowSpFilter_.has(b.salesPoint)) return;
+        var slot = pMap[b.period];
+        for (var i = 0; i < 20; i++) slot.sums[i] += Number(b.sums[i] || 0);
+        slot.present += Number(b.present || 0);
+        slot.present20 += Number(b.present20 || 0);
+        slot.total += Number(b.total || 0);
+      });
+      var pKpis = {};
+      periods.forEach(function(p) { pKpis[p.key] = computeKpiFromSums_(pMap[p.key].sums, pMap[p.key]); });
+
+      var rowsDef = [
+        { k: "attPct", label: "Attendance%", pct: true },
+        { k: "att20Pct", label: "Attendance (>=20 Trials)", pct: true },
+        { k: "attGap", label: "Att-Gap", pct: false, lowerBetter: true },
+        { k: "trialAch", label: "Trial Ach%", pct: true },
+        { k: "rightSob", label: "Right SOB%", pct: true },
+        { k: "adultSmoker", label: "Adult Smoker%", pct: true },
+        { k: "brandMsg", label: "Brand Messages Recall%", pct: true },
+        { k: "meetBa", label: "Consumer Meet BA%", pct: true },
+        { k: "vaoSucc", label: "VAO Successful call%", pct: true },
+        { k: "vaoAcc", label: "VAO Accuracy%", pct: true },
+        { k: "nonVaoAcc", label: "NON VAO Accuracy%", pct: true },
+        { k: "succCall", label: "Successful Call%", pct: true },
+        { k: "trialAcc", label: "Trial Accuracy%", pct: true },
+        { k: "sensoGold", label: "Camel Senso Gold", pct: true },
+        { k: "sensoPlat", label: "Camel Senso Platinum", pct: true }
+      ];
+
+      var html = "<div class='kpi-slicer-grid'>"
+        + "<div class='kpi-slicer-box'><div class='kpi-slicer-head'><span>Sales Point Slicer</span><button type='button' class='kpi-pill' onclick='clearKpiWowSlicers_()'>Clear All</button></div><div class='kpi-slicer-pills'>" + spPills + "</div></div>"
+        + "<div class='kpi-slicer-box'><div class='kpi-slicer-head'><span>Area Slicer</span><span>" + (kpiWowAreaFilter_.size || kpiWowSpFilter_.size ? "Filtered" : "All") + "</span></div><div class='kpi-slicer-pills'>" + areaPills + "</div></div>"
+        + "</div>";
+
+      html += "<div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>Month-wise (15th–14th Period) Executive Summary</span><span style='font-size:11.5px;opacity:.85;'>Latest Period vs Previous Period</span></div>"
+        + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead><tr><th>KPI Metric</th><th>Period Change</th>";
+      periods.forEach(function(p) { html += "<th>" + escapeHtml_(p.label) + "</th>"; });
+      html += "</tr></thead><tbody>";
+
+      rowsDef.forEach(function(rd) {
+        var cur = periods.length >= 1 ? pKpis[periods[0].key][rd.k] : null;
+        var prev = periods.length >= 2 ? pKpis[periods[1].key][rd.k] : null;
+        var deltaHtml = "-";
+        if (cur !== null && prev !== null && isFinite(cur) && isFinite(prev)) {
+          var diff = rd.pct ? Math.round((cur - prev) * 100) : Math.round(prev - cur);
+          if (!rd.lowerBetter && !rd.pct) diff = Math.round(cur - prev);
+          var good = diff > 0;
+          var cls = diff === 0 ? "kpi-delta-flat" : (good ? "kpi-delta-up" : "kpi-delta-down");
+          var arrow = diff === 0 ? "&#9644; " : (good ? "&#9650; " : "&#9660; ");
+          deltaHtml = "<span class='" + cls + "'>" + arrow + diff + (rd.pct ? "%" : "") + "</span>";
+        }
+        html += "<tr><td>" + escapeHtml_(rd.label) + "</td><td>" + deltaHtml + "</td>";
+        periods.forEach(function(p) {
+          var val = pKpis[p.key][rd.k];
+          html += "<td>" + (rd.pct ? kpiFmtPct_(val) : kpiFmtNum_(val)) + "</td>";
+        });
+        html += "</tr>";
+      });
+      html += "</tbody></table></div></div>";
+      container.innerHTML = html;
+    }
+
+    function renderKpiWow_() {
+      var data = kpiAnalyticsCache_;
+      var container = document.getElementById("kpiReportsContent");
+      var weeks = data.wowWeeks || [];
+      var buckets = data.wowBuckets || [];
+      var areaPills = (data.areas || []).map(function(a) {
+        var act = kpiWowAreaFilter_.has(a) ? " active" : "";
+        return "<button type='button' class='kpi-pill" + act + "' onclick='toggleKpiWowArea_(" + JSON.stringify(a) + ")'>" + escapeHtml_(a) + "</button>";
+      }).join("");
+      var spPills = (data.salesPoints || []).map(function(sp) {
+        var act = kpiWowSpFilter_.has(sp) ? " active" : "";
+        return "<button type='button' class='kpi-pill" + act + "' onclick='toggleKpiWowSp_(" + JSON.stringify(sp) + ")'>" + escapeHtml_(sp) + "</button>";
+      }).join("");
+
+      var weekMap = {};
+      weeks.forEach(function(w) { weekMap[w] = { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 }; });
+      buckets.forEach(function(b) {
+        if (!weekMap[b.week]) return;
+        if (kpiWowAreaFilter_.size && !kpiWowAreaFilter_.has(b.area)) return;
+        if (kpiWowSpFilter_.size && !kpiWowSpFilter_.has(b.salesPoint)) return;
+        var slot = weekMap[b.week];
+        for (var i = 0; i < 20; i++) slot.sums[i] += Number(b.sums[i] || 0);
+        slot.present += Number(b.present || 0);
+        slot.present20 += Number(b.present20 || 0);
+        slot.total += Number(b.total || 0);
+      });
+      var weekKpis = {};
+      weeks.forEach(function(w) { weekKpis[w] = computeKpiFromSums_(weekMap[w].sums, weekMap[w]); });
+
+      var rowsDef = [
+        { k: "attPct", label: "Attendance%", pct: true },
+        { k: "att20Pct", label: "Attendance (>=20 Trials)", pct: true },
+        { k: "attGap", label: "Att-Gap", pct: false, lowerBetter: true },
+        { k: "trialAch", label: "Trial Ach%", pct: true },
+        { k: "rightSob", label: "Right SOB%", pct: true },
+        { k: "adultSmoker", label: "Adult Smoker%", pct: true },
+        { k: "brandMsg", label: "Brand Messages Recall%", pct: true },
+        { k: "meetBa", label: "Consumer Meet BA%", pct: true },
+        { k: "vaoSucc", label: "VAO Successful call%", pct: true },
+        { k: "vaoAcc", label: "VAO Accuracy%", pct: true },
+        { k: "nonVaoAcc", label: "NON VAO Accuracy%", pct: true },
+        { k: "succCall", label: "Successful Call%", pct: true },
+        { k: "trialAcc", label: "Trial Accuracy%", pct: true },
+        { k: "sensoGold", label: "Camel Senso Gold", pct: true },
+        { k: "sensoPlat", label: "Camel Senso Platinum", pct: true }
+      ];
+
+      var html = "<div class='kpi-slicer-grid'>"
+        + "<div class='kpi-slicer-box'><div class='kpi-slicer-head'><span>Sales Point Slicer</span><button type='button' class='kpi-pill' onclick='clearKpiWowSlicers_()'>Clear All</button></div><div class='kpi-slicer-pills'>" + spPills + "</div></div>"
+        + "<div class='kpi-slicer-box'><div class='kpi-slicer-head'><span>Area Slicer</span><span>" + (kpiWowAreaFilter_.size || kpiWowSpFilter_.size ? "Filtered" : "All") + "</span></div><div class='kpi-slicer-pills'>" + areaPills + "</div></div>"
+        + "</div>";
+
+      html += "<div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>Week On Week (WoW) Executive Summary</span><span style='font-size:11.5px;opacity:.85;'>Latest vs Previous Week</span></div>"
+        + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead><tr><th>Week Date</th><th>Week On Week</th>";
+      weeks.forEach(function(w) { html += "<th>" + escapeHtml_(w) + "</th>"; });
+      html += "</tr></thead><tbody>";
+
+      rowsDef.forEach(function(rd) {
+        var cur = weeks.length >= 1 ? weekKpis[weeks[0]][rd.k] : null;
+        var prev = weeks.length >= 2 ? weekKpis[weeks[1]][rd.k] : null;
+        var deltaHtml = "-";
+        if (cur !== null && prev !== null && isFinite(cur) && isFinite(prev)) {
+          var diff = rd.pct ? Math.round((cur - prev) * 100) : Math.round(prev - cur);
+          if (!rd.lowerBetter && !rd.pct) diff = Math.round(cur - prev);
+          var good = diff > 0;
+          var cls = diff === 0 ? "kpi-delta-flat" : (good ? "kpi-delta-up" : "kpi-delta-down");
+          var arrow = diff === 0 ? "&#9644; " : (good ? "&#9650; " : "&#9660; ");
+          deltaHtml = "<span class='" + cls + "'>" + arrow + diff + (rd.pct ? "%" : "") + "</span>";
+        }
+        html += "<tr><td>" + escapeHtml_(rd.label) + "</td><td>" + deltaHtml + "</td>";
+        weeks.forEach(function(w) {
+          var val = weekKpis[w][rd.k];
+          html += "<td>" + (rd.pct ? kpiFmtPct_(val) : kpiFmtNum_(val)) + "</td>";
+        });
+        html += "</tr>";
+      });
+      html += "</tbody></table></div></div>";
+      container.innerHTML = html;
+    }
+
+    function renderKpiDimensionView_(items, labelPrefix, includeRegionChart) {
+      var data = kpiAnalyticsCache_;
+      var container = document.getElementById("kpiReportsContent");
+      var dates = data.dates || [];
+      if (!items || !items.length) {
+        container.innerHTML = "<div style='padding:18px;'>No " + escapeHtml_(labelPrefix) + " data available for this month.</div>";
+        return;
+      }
+      var metricDefs = [
+        { k: "trialAch", label: "Trial Ach" },
+        { k: "trialAcc", label: "Trial Accuracy" },
+        { k: "allStarAcc", label: "All Star Accuracy" },
+        { k: "vaoSucc", label: "VAO Successful call%" },
+        { k: "vaoAcc", label: "VAO Accuracy%", redBelow: 0.70 },
+        { k: "nonVaoAcc", label: "NON VAO Accuracy%" },
+        { k: "nonSmoker", label: "Non Smoker %", redAbove: 0.08 },
+        { k: "below18", label: "Below 18", redAbove: 0.03 },
+        { k: "fakeCall", label: "Fake Call", redAbove: 0.25 },
+        { k: "succCall", label: "Successful Call" }
+      ];
+      var html = "";
+      items.forEach(function(item, idx) {
+        html += "<div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>" + escapeHtml_(labelPrefix) + ": " + escapeHtml_(item.name) + "</span><span style='font-size:11.5px;opacity:.8;'>" + escapeHtml_(data.activePeriodLabel || data.activeMonth) + "</span></div>"
+          + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead>"
+          + "<tr><th></th><th>AVG</th>" + dates.map(function(d) {
+              var dn = kpiDayName_(d);
+              var sty = dn === "Sat" ? "color:#4ade80;" : (dn === "Thu" ? "color:#f87171;" : "");
+              return "<th style='font-size:11px;" + sty + "'>" + dn + "</th>";
+            }).join("") + "</tr>"
+          + "<tr><th>" + escapeHtml_(item.name) + "</th><th>AVG</th>" + dates.map(function(d) { return "<th>" + kpiShortDate_(d) + "</th>"; }).join("") + "</tr>"
+          + "</thead><tbody>";
+        metricDefs.forEach(function(md) {
+          var avgV = item.avg ? item.avg[md.k] : null;
+          html += "<tr><td>" + escapeHtml_(md.label) + "</td><td><b>" + kpiFmtPct_(avgV) + "</b></td>";
+          dates.forEach(function(d) {
+            var dayObj = item.byDate && item.byDate[d];
+            var v = dayObj ? dayObj[md.k] : null;
+            var bad = v !== null && ((md.redBelow && v < md.redBelow) || (md.redAbove && v >= md.redAbove));
+            html += "<td" + (bad ? " class='kpi-cell-bad'" : "") + ">" + kpiFmtPct_(v) + "</td>";
+          });
+          html += "</tr>";
+        });
+        html += "</tbody></table></div>";
+        if (includeRegionChart) {
+          html += "<div class='kpi-chart-box'><div style='font-size:12.5px;font-weight:800;margin-bottom:8px;color:var(--theme-accent,#10d3a1);'>" + escapeHtml_(item.name) + " — Daily Successful Call %, Fake Call % &amp; All Star Accuracy %</div>"
+            + "<canvas id='kpiRegionChartCanvas_" + idx + "' height='250' style='width:100%;max-height:260px;'></canvas></div>";
+        }
+        html += "</div>";
+      });
+      container.innerHTML = html;
+      if (includeRegionChart) {
+        items.forEach(function(item, idx) {
+          drawKpiRegionComboChart_("kpiRegionChartCanvas_" + idx, item, dates.slice().reverse());
+        });
+      }
+    }
+
+    function drawKpiRegionComboChart_(canvasId, item, datesAsc) {
+      var canvas = document.getElementById(canvasId);
+      if (!canvas || !canvas.getContext || !datesAsc.length) return;
+      var rect = canvas.getBoundingClientRect();
+      var W = Math.max(640, Math.round(rect.width || 900));
+      var H = 250;
+      canvas.width = W;
+      canvas.height = H;
+      var ctx = canvas.getContext("2d");
+      var isLight = document.body.getAttribute("data-theme") === "white";
+      var txtCol = isLight ? "#1e293b" : "#e2e8f0";
+      var gridCol = isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.12)";
+      var padL = 42, padR = 20, padT = 26, padB = 46;
+      var chartW = W - padL - padR;
+      var chartH = H - padT - padB;
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = "11px Arial, sans-serif";
+
+      // Horizontal grid lines (0%..100%)
+      for (var g = 0; g <= 5; g++) {
+        var gy = padT + chartH - (g / 5) * chartH;
+        ctx.strokeStyle = gridCol;
+        ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W - padR, gy); ctx.stroke();
+        ctx.fillStyle = txtCol;
+        ctx.textAlign = "right";
+        ctx.fillText((g * 20) + "%", padL - 6, gy + 4);
+      }
+
+      var step = chartW / datesAsc.length;
+      var barW = Math.max(10, Math.min(26, step * 0.52));
+      var linePts = [];
+
+      datesAsc.forEach(function(d, i) {
+        var dayObj = item.byDate && item.byDate[d];
+        var succ = dayObj && isFinite(dayObj.succCall) ? Math.max(0, Math.min(1, dayObj.succCall)) : 0;
+        var fake = dayObj && isFinite(dayObj.fakeCall) ? Math.max(0, Math.min(1, dayObj.fakeCall)) : 0;
+        var star = dayObj && isFinite(dayObj.allStarAcc) ? Math.max(0, Math.min(1, dayObj.allStarAcc)) : null;
+        var cx = padL + i * step + step / 2;
+        var hSucc = succ * chartH;
+        var hFake = fake * chartH;
+
+        // Stacked bar: Successful Call (amber/peach) + Fake Call (burnt orange/brown)
+        ctx.fillStyle = "#f4c095";
+        ctx.fillRect(cx - barW / 2, padT + chartH - hSucc, barW, hSucc);
+        ctx.fillStyle = "#b45309";
+        ctx.fillRect(cx - barW / 2, padT + chartH - hSucc - hFake, barW, hFake);
+
+        if (succ > 0.08) {
+          ctx.fillStyle = "#111";
+          ctx.textAlign = "center";
+          ctx.fillText(Math.round(succ * 100) + "%", cx, padT + chartH - hSucc / 2 + 3);
+        }
+        if (fake > 0.08) {
+          ctx.fillStyle = "#fff";
+          ctx.textAlign = "center";
+          ctx.fillText(Math.round(fake * 100) + "%", cx, padT + chartH - hSucc - hFake / 2 + 3);
+        }
+        if (star !== null) {
+          linePts.push({ x: cx, y: padT + chartH - star * chartH, pct: Math.round(star * 100) + "%" });
+        }
+        ctx.fillStyle = txtCol;
+        ctx.textAlign = "center";
+        ctx.fillText(kpiShortDate_(d), cx, padT + chartH + 16);
+      });
+
+      // All Star Accuracy Line
+      if (linePts.length) {
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        linePts.forEach(function(pt, idx) {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+        ctx.fillStyle = txtCol;
+        ctx.font = "bold 11px Arial, sans-serif";
+        linePts.forEach(function(pt) {
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.textAlign = "center";
+          ctx.fillText(pt.pct, pt.x, pt.y - 8);
+        });
+      }
+
+      // Legend
+      var ly = H - 10;
+      ctx.font = "11px Arial, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f4c095"; ctx.fillRect(padL, ly - 9, 14, 9);
+      ctx.fillStyle = txtCol; ctx.fillText("Successful Call %", padL + 18, ly);
+      ctx.fillStyle = "#b45309"; ctx.fillRect(padL + 135, ly - 9, 14, 9);
+      ctx.fillStyle = txtCol; ctx.fillText("Fake Call %", padL + 153, ly);
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(padL + 235, ly - 4); ctx.lineTo(padL + 252, ly - 4); ctx.stroke();
+      ctx.fillStyle = txtCol; ctx.fillText("All Star Accuracy %", padL + 257, ly);
+    }
+
+    function renderKpiVaoHeatmap_() {
+      var data = kpiAnalyticsCache_;
+      var container = document.getElementById("kpiReportsContent");
+      var sps = data.bySalesPoint || [];
+      var dates = (data.dates || []).slice(0, 12);
+      var html = "<div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>VAO Accuracy % &amp; VAO Successful Call % Heatmap (Sales Point × Date)</span><span style='font-size:11px;'>Green: High · Red: Alert</span></div>"
+        + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead>"
+        + "<tr><th rowspan='2'>Sales Point</th>" + dates.map(function(d) { return "<th colspan='2'>" + kpiShortDate_(d) + "</th>"; }).join("") + "</tr>"
+        + "<tr>" + dates.map(function() { return "<th>VAO Acc%</th><th>VAO Succ%</th>"; }).join("") + "</tr>"
+        + "</thead><tbody>";
+      sps.forEach(function(sp) {
+        html += "<tr><td>" + escapeHtml_(sp.name) + "</td>";
+        dates.forEach(function(d) {
+          var o = sp.byDate && sp.byDate[d];
+          var acc = o ? o.vaoAcc : null;
+          var suc = o ? o.vaoSucc : null;
+          var accCls = acc === null ? "" : (acc >= 0.90 ? "kpi-cell-good" : (acc < 0.80 ? "kpi-cell-bad" : ""));
+          var sucCls = suc === null ? "" : (suc >= 0.80 ? "kpi-cell-good" : (suc < 0.65 ? "kpi-cell-bad" : ""));
+          html += "<td class='" + accCls + "'>" + kpiFmtPct_(acc) + "</td><td class='" + sucCls + "'>" + kpiFmtPct_(suc) + "</td>";
+        });
+        html += "</tr>";
+      });
+      html += "</tbody></table></div></div>";
+      container.innerHTML = html;
+    }
+
+    function renderKpiBaScorecard_() {
+      var data = kpiAnalyticsCache_;
+      var container = document.getElementById("kpiReportsContent");
+      var groups = data.baScorecard || [];
+      if (!groups.length) {
+        container.innerHTML = "<div style='padding:18px;'>No BA Scorecard rows found for this month.</div>";
+        return;
+      }
+      var html = "<div class='kpi-scorecard-grid'>";
+      groups.forEach(function(grp) {
+        html += "<div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>" + escapeHtml_(grp.salesPoint) + "</span><span style='font-size:11px;opacity:.8;'>" + escapeHtml_(grp.area) + " · " + grp.rows.length + " BAs</span></div>"
+          + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead><tr>"
+          + "<th>BA ID</th><th>Trial Ach</th><th>Trial Acc</th><th>All Star</th><th>VAO Succ%</th><th>VAO Acc%</th><th>NON VAO%</th><th>Non Smk%</th><th>Below 18</th><th>Fake Call</th><th>Succ Call</th>"
+          + "</tr></thead><tbody>";
+        grp.rows.forEach(function(r) {
+          var k = r.kpi || {};
+          var cNonSmk = (k.nonSmoker !== null && k.nonSmoker >= 0.10) ? "kpi-cell-bad" : "";
+          var cB18 = (k.below18 !== null && k.below18 >= 0.05) ? "kpi-cell-bad" : "";
+          var cFake = (k.fakeCall !== null && k.fakeCall >= 0.25) ? "kpi-cell-bad" : "";
+          var cSucc = (k.succCall !== null && k.succCall < 0.25) ? "kpi-cell-bad" : "";
+          html += "<tr><td>" + escapeHtml_(r.baId) + "</td>"
+            + "<td>" + kpiFmtPct_(k.trialAch) + "</td>"
+            + "<td>" + kpiFmtPct_(k.trialAcc) + "</td>"
+            + "<td>" + kpiFmtPct_(k.allStarAcc) + "</td>"
+            + "<td>" + kpiFmtPct_(k.vaoSucc) + "</td>"
+            + "<td>" + kpiFmtPct_(k.vaoAcc) + "</td>"
+            + "<td>" + kpiFmtPct_(k.nonVaoAcc) + "</td>"
+            + "<td class='" + cNonSmk + "'>" + kpiFmtPct_(k.nonSmoker) + "</td>"
+            + "<td class='" + cB18 + "'>" + kpiFmtPct_(k.below18) + "</td>"
+            + "<td class='" + cFake + "'>" + kpiFmtPct_(k.fakeCall) + "</td>"
+            + "<td class='" + cSucc + "'>" + kpiFmtPct_(k.succCall) + "</td></tr>";
+        });
+        html += "</tbody></table></div></div>";
+      });
+      html += "</div>";
+      container.innerHTML = html;
+    }
+
+    function exportKpiReportsExcel_() {
+      var content = document.getElementById("kpiReportsContent");
+      if (!content || !content.querySelector("table")) { alert("No KPI table to export."); return; }
+      var tablesHtml = Array.from(content.querySelectorAll(".kpi-matrix-card")).map(function(card) {
+        var title = card.querySelector(".kpi-matrix-title") ? card.querySelector(".kpi-matrix-title").innerText : "";
+        var tbl = card.querySelector("table");
+        return (title ? ("<h3>" + escapeHtml_(title) + "</h3>") : "") + (tbl ? tbl.outerHTML : "");
+      }).join("<br>");
+      var html = '<html><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;}table{border-collapse:collapse;margin-bottom:16px;}th,td{border:1px solid #cbd5e1;padding:5px 8px;text-align:center;}th{background:#0f766e;color:#fff;font-weight:bold;}.kpi-cell-good{background:#dcfce7;color:#166534;font-weight:bold;}.kpi-cell-bad{background:#fee2e2;color:#991b1b;font-weight:bold;}</style></head><body>' + tablesHtml + '</body></html>';
+      var blob = new Blob([html], { type: "application/vnd.ms-excel;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "KPI_Report_" + kpiActiveSubtab_ + "_" + (kpiSelectedMonth_ || "latest") + ".xls";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
     }
   </script>
   <script>
