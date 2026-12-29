@@ -6499,12 +6499,9 @@
         var el = adminSec.querySelector(sel);
         if (el) el.classList.add("hidden");
       });
-      // In Field Leader HR mode, hide admin-only tabs & show Back to Visit Form right in top bar for ALL tabs
+      // In Field Leader HR mode, show ONLY Employee Status (no Employee Profile, no Active List, no Admin tabs)
       document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(b) {
-        var rep = b.getAttribute("data-report");
-        var ok = (rep === "active_employees" || rep === "employee_profile");
-        b.style.display = ok ? "" : "none";
-        b.classList.toggle("active", rep === "active_employees");
+        b.style.display = "none";
       });
       var topBackBtn = document.getElementById("leaderTopBackBtn");
       if (topBackBtn) topBackBtn.classList.remove("hidden");
@@ -6514,17 +6511,17 @@
       if (welcomeEl) welcomeEl.textContent = currentUserName || currentUserID;
       document.getElementById("activeEmployeeSection").classList.remove("hidden");
       var subBar = document.getElementById("empSubtabsBar");
-      if (subBar) subBar.classList.remove("hidden");
+      if (subBar) subBar.classList.add("hidden");
       var listBtnEl = document.getElementById("empSubtabListBtn");
       if (listBtnEl) listBtnEl.style.display = "none";
       var hrBtnEl = document.getElementById("empSubtabHrBtn");
-      if (hrBtnEl) hrBtnEl.classList.remove("hidden");
+      if (hrBtnEl) hrBtnEl.classList.add("hidden");
       var subGroup = document.getElementById("empSubtabBtnGroup");
-      if (subGroup) subGroup.style.display = "flex";
+      if (subGroup) subGroup.style.display = "none";
       var banner = document.getElementById("fieldLeaderHrBanner");
       if (banner) banner.classList.remove("hidden");
       var titleEl = document.getElementById("fieldLeaderHrTitle");
-      if (titleEl) titleEl.textContent = fieldLeaderHrScope_.role + " Team HR / Employee Data (" + currentUserID + ")";
+      if (titleEl) titleEl.textContent = fieldLeaderHrScope_.role + " Team — Employee Status (" + currentUserID + ")";
       var scopeEl = document.getElementById("fieldLeaderHrScopeText");
       if (scopeEl) {
         scopeEl.textContent = "Assigned Sales Point: " + (fieldLeaderHrScope_.allowedSalesPoints.join(", ") || "—")
@@ -6539,19 +6536,33 @@
         applyFieldLeaderHrPayload_(leaderHrCache_.res);
         return;
       }
+      var lsKey = "portal_leader_hr_v2_" + String(currentUserID || "").toLowerCase();
+      var showedCache = false;
+      try {
+        var raw = localStorage.getItem(lsKey);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.success) {
+            leaderHrCache_ = { uid: currentUserID, ts: Date.now(), res: parsed };
+            applyFieldLeaderHrPayload_(parsed);
+            showedCache = true;
+          }
+        }
+      } catch (ignored) {}
       var btn = document.getElementById("fieldLeaderHrButton");
-      if (btn) { btn.disabled = true; btn.textContent = "Loading HR Data..."; }
+      if (btn && !showedCache) { btn.disabled = true; btn.textContent = "Loading Employee Status..."; }
       google.script.run.withSuccessHandler(function(res) {
         if (btn) { btn.disabled = false; btn.textContent = "HR / Employee Data"; }
         if (!res || !res.success) {
-          alert("Could not load HR Employee Data.");
+          if (!showedCache) alert("Could not load Employee Status.");
           return;
         }
         leaderHrCache_ = { uid: currentUserID, ts: Date.now(), res: res };
+        try { localStorage.setItem(lsKey, JSON.stringify(res)); } catch (ignored) {}
         applyFieldLeaderHrPayload_(res);
       }).withFailureHandler(function(err) {
         if (btn) { btn.disabled = false; btn.textContent = "HR / Employee Data"; }
-        alert("Failed to load HR data: " + (err && err.message ? err.message : err));
+        if (!showedCache) alert("Failed to load Employee Status: " + (err && err.message ? err.message : err));
       }).getFieldLeaderHrData(currentUserID, currentSessionToken);
     }
 
@@ -8648,7 +8659,7 @@
     function openMyReport() {
       var reportWindow = window.open("about:blank", "_blank");
       if (!reportWindow) { alert("Allow pop-ups to open your report in a new tab."); return; }
-      renderReportLoadingWindow_(reportWindow, "Loading the last 7 days report…");
+      renderReportLoadingWindow_(reportWindow, "Loading Period-wise report…");
       var adminView = !!currentAdminActingAs;
       var reportLoginID = currentUserID;
       var cached = getReportFromCache_(reportLoginID, adminView);
@@ -8781,12 +8792,8 @@
 
     function switchAdminDashboard_(reportType) {
       if (fieldLeaderHrMode_) {
-        var safeTab = (reportType === "employee_profile") ? "employee_profile" : "active_employees";
-        document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(button) {
-          button.classList.toggle("active", button.getAttribute("data-report") === safeTab);
-        });
         document.getElementById("activeEmployeeSection").classList.remove("hidden");
-        switchActiveEmployeeSubtab_(safeTab === "employee_profile" ? "hr" : "status");
+        switchActiveEmployeeSubtab_("status");
         return;
       }
       var perms = getAdminPermissions_();
@@ -11148,6 +11155,14 @@
 
     function setKpiWowMode_(m) {
       kpiWowMode_ = m || "6w";
+      if (kpiGlobalFrom_ || kpiGlobalTo_) {
+        kpiGlobalFrom_ = "";
+        kpiGlobalTo_ = "";
+        var fEl = document.getElementById("kpiGlobalFrom");
+        var tEl = document.getElementById("kpiGlobalTo");
+        if (fEl) fEl.value = "";
+        if (tEl) tEl.value = "";
+      }
       renderKpiWow_();
     }
     function onKpiCustomRangeChange_() {
@@ -11468,11 +11483,8 @@
         + "<button type='button' class='kpi-pill" + (kpiWowMode_ === "4w" ? " active" : "") + "' onclick='setKpiWowMode_(\"4w\")'>4 Weeks</button>"
         + "<button type='button' class='kpi-pill" + (kpiWowMode_ === "6w" ? " active" : "") + "' onclick='setKpiWowMode_(\"6w\")'>6 Weeks</button>"
         + "<button type='button' class='kpi-pill" + (kpiWowMode_ === "15d" ? " active" : "") + "' onclick='setKpiWowMode_(\"15d\")'>15 Days</button>"
-        + "<button type='button' class='kpi-pill" + (kpiWowMode_ === "custom" ? " active" : "") + "' onclick='setKpiWowMode_(\"custom\")'>Custom Date</button>"
-        + "<span style='display:" + (kpiWowMode_ === "custom" ? "inline-flex" : "none") + ";align-items:center;gap:6px;margin-left:6px;'>"
-        + "<label style='margin:0;font-size:12px;'>From:</label><input type='date' id='kpiCustomFromInput' value='" + escapeHtml_(kpiCustomFrom_) + "' onchange='onKpiCustomRangeChange_()'>"
-        + "<label style='margin:0;font-size:12px;'>To:</label><input type='date' id='kpiCustomToInput' value='" + escapeHtml_(kpiCustomTo_) + "' onchange='onKpiCustomRangeChange_()'>"
-        + "</span></div>";
+        + (kpiWowMode_ === "custom" ? "<span style='font-size:12px;color:var(--theme-accent,#10d3a1);font-weight:700;margin-left:6px;'>Showing Custom Range (use top From–To bar to change or Reset)</span>" : "")
+        + "</div>";
 
       html += "<div class='kpi-slicer-grid'>"
         + "<div class='kpi-slicer-box'><div class='kpi-slicer-head'><span>Sales Point Slicer</span><button type='button' class='kpi-pill' onclick='clearKpiWowSlicers_()'>Clear All</button></div><div class='kpi-slicer-pills'>" + spPills + "</div></div>"
