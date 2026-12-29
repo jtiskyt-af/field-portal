@@ -2856,6 +2856,18 @@
       display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 12px;
     }
     @media (max-width: 640px) { .kpi-scorecard-grid { grid-template-columns: 1fr; } }
+    .kpi-compare-grid {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; align-items: start;
+    }
+    @media (max-width: 1080px) { .kpi-compare-grid { grid-template-columns: 1fr; } }
+    .kpi-formula-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    .kpi-formula-table th, .kpi-formula-table td {
+      border: 1px solid var(--theme-border, rgba(255,255,255,.15)); padding: 5px 8px; text-align: left;
+    }
+    .kpi-formula-table th { background: color-mix(in srgb, var(--theme-accent, #10d3a1) 14%, transparent); font-weight: 800; }
+    .kpi-formula-table input[type="text"] {
+      width: 100% !important; margin: 0 !important; padding: 5px 8px !important; font-family: Consolas, monospace; font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -2968,7 +2980,7 @@
       <h2 id="formTitle">Field Activities & Collage Photo</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button id="fieldLeaderHrButton" type="button" class="glass-filter-btn hidden" onclick="openFieldLeaderHrView_()">HR / Employee Data</button>
-        <button id="myReportButton" type="button" class="glass-filter-btn" onclick="openMyReport()">My Report (7-Day &amp; Monthly)</button>
+        <button id="myReportButton" type="button" class="glass-filter-btn" onclick="openMyReport()">My Report</button>
         <button id="fieldChangePassBtn" type="button" class="glass-filter-btn hidden" style="display:none !important;" onclick="openChangePasswordModal_('field')" title="Change your login password">&#128273; Password</button>
       </div>
     </div>
@@ -3167,7 +3179,7 @@
       <div id="adminEmployeeAccessControl" style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:0;padding:0;border:0;flex:0 0 auto;">
         <label for="adminTargetLoginID" style="margin:0;white-space:nowrap;">Employee Login ID:</label>
         <input id="adminTargetLoginID" type="text" autocomplete="off" placeholder="BA / SUP / CAC ID" style="width:140px;margin:0;padding:5px;">
-        <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeReport()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">7-Day Report</button>
+        <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeReport()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">Employee Report</button>
         <button type="button" class="glass-filter-btn" onclick="openAdminEmployeeSession()" style="width:auto;margin:0;padding:6px 8px;white-space:nowrap;">Active Submit</button>
         <span id="adminEmployeeAccessStatus" aria-live="polite"></span>
       </div>
@@ -3940,6 +3952,34 @@
     </div>
   </div>
 
+  <!-- Interactive Excel Column Mapping Modal (v89) -->
+  <div id="excelColMapModal" class="user-settings-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="user-settings-modal" style="max-width:680px;">
+      <div class="user-settings-header">
+        <div>
+          <h3 style="margin:0;">Map Excel Column Headers</h3>
+          <p style="margin:4px 0 0;font-size:12px;opacity:.82;">Some column names in your Excel file changed. Select the matching columns below once and save.</p>
+        </div>
+        <button type="button" class="user-settings-close" onclick="closeExcelColMapModal_()" aria-label="Close">&times;</button>
+      </div>
+      <div style="padding:14px 18px;max-height:60vh;overflow:auto;">
+        <table class="kpi-formula-table">
+          <thead><tr><th style="width:42%;">Portal Metric Column</th><th>Excel File Header</th></tr></thead>
+          <tbody id="excelColMapBody"></tbody>
+        </table>
+      </div>
+      <div style="padding:12px 18px;border-top:1px solid var(--theme-border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <label style="display:inline-flex;align-items:center;gap:7px;margin:0;font-size:12.5px;cursor:pointer;">
+          <input type="checkbox" id="excelColMapRemember" checked style="width:auto;margin:0;"> Remember mapping for future uploads
+        </label>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="qt-secondary-btn" onclick="closeExcelColMapModal_()">Cancel</button>
+          <button type="button" class="qt-action-btn" onclick="confirmExcelColMapAndUpload_()">&#9989; Confirm &amp; Upload</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Admin User & Permission Settings Modal -->
   <div id="adminUserSettingsModal" class="user-settings-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="userSettingsModalTitle">
     <div class="user-settings-modal">
@@ -4394,6 +4434,21 @@
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
               <button type="button" id="qsMigrateHrBtn" class="qt-secondary-btn" onclick="migrateTabsToSheet_('hr')">&#128640; Migrate HR Tabs to HR Sheet</button>
               <button type="button" id="qsMigrateActBtn" class="qt-secondary-btn" onclick="migrateTabsToSheet_('activity')">&#128640; Migrate Activity Tabs to Activity Sheet</button>
+            </div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--theme-border,rgba(255,255,255,.15));">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <div>
+                  <div style="font-size:13.5px;font-weight:800;color:var(--theme-accent,#10d3a1);">&#129518; KPI Calculation Formulas (Auto-Applied to Dashboard &amp; My Report)</div>
+                  <div style="font-size:11.5px;opacity:.78;">Edit any formula using column names in quotes (e.g. <code>='Trial ACH' / 'Trial Target'</code>) and click Save Portal Settings.</div>
+                </div>
+                <button type="button" class="qt-secondary-btn" onclick="resetKpiFormulasToDefault_()">&#8634; Reset Default Formulas</button>
+              </div>
+              <div style="max-height:260px;overflow:auto;margin-top:6px;">
+                <table class="kpi-formula-table">
+                  <thead><tr><th style="width:32%;">Field</th><th>Formula</th></tr></thead>
+                  <tbody id="qsKpiFormulasBody"></tbody>
+                </table>
+              </div>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;">
               <div id="qsSaveStatus" style="font-size:12.5px;font-weight:700;"></div>
@@ -6793,8 +6848,63 @@
       setV("qsActivitySheetId", cfg.activitySheetId || "");
       setV("qsActivityLoadDays", cfg.activityLoadDays || "0");
       setV("qsRejoinMinGapDays", cfg.rejoinMinGapDays || "15");
+      renderKpiFormulasEditor_(cfg.kpiFormulas || DEFAULT_KPI_FORMULAS_CLIENT_);
       var st = document.getElementById("qsSaveStatus");
       if (st) st.textContent = "";
+    }
+
+    var DEFAULT_KPI_FORMULAS_CLIENT_ = {
+      attPct: "=Present / 'Man Day'",
+      att20Pct: "='>=20 Trials Present' / 'Man Day'",
+      attGap: "='Att-Gap'",
+      trialAch: "='Trial ACH' / 'Trial Target'",
+      trialAcc: "='Trial Accuracy' / 'Successful Call'",
+      allStarAcc: "='All Star Accuracy (Except Variant)' / 'Successful Call'",
+      succCall: "='Successful Call' / 'Total Dial Call'",
+      adultSmoker: "='EAS is a smoker' / 'EAS Above 18'",
+      nonSmoker: "=1 - ('EAS is a smoker' / 'EAS Above 18')",
+      below18: "=1 - ('EAS Above 18' / 'Successful Call')",
+      brandMsg: "='Did BA communicated brand messages' / 'Did BA talk to EAS'",
+      meetBa: "='Did BA talk to EAS' / 'Successful Call'",
+      rightSob: "='EAS right brand (SOB/ Franchise)' / 'Successful Call'",
+      vaoSucc: "='VAO Call Count' / 'Total Vao Call Dialled'",
+      vaoAcc: "='VAO Call All Star Accuracy (EV)' / 'VAO Call Count'",
+      nonVaoAcc: "='Non VAO Call Trial Accuracy' / 'Non VAO Call Count'",
+      fakeCall: "='Fake Call' / 'Successful Call'",
+      sensoGold: "='Camel Senso Gold' / 'Trial ACH'",
+      sensoPlat: "='Camel Senso Platinum' / 'Trial ACH'"
+    };
+    var KPI_FORMULA_LABELS_ = [
+      ["attPct", "Att. %"], ["att20Pct", "20 Att. %"], ["attGap", "Att-Gap"],
+      ["trialAch", "T. Ach %"], ["trialAcc", "T. Accuracy %"], ["allStarAcc", "All Accuracy %"],
+      ["succCall", "Successful %"], ["adultSmoker", "Adult Smoker %"], ["nonSmoker", "Non Smoker %"],
+      ["below18", "Below 18 %"], ["brandMsg", "Recall %"], ["meetBa", "Meet BA %"],
+      ["rightSob", "SOB Match %"], ["vaoSucc", "VAO SFC %"], ["vaoAcc", "VAO Accuracy %"],
+      ["nonVaoAcc", "NON VAO %"], ["fakeCall", "Fake Call %"],
+      ["sensoGold", "Gold %"], ["sensoPlat", "Platinum %"]
+    ];
+    function renderKpiFormulasEditor_(formulasObj) {
+      var tb = document.getElementById("qsKpiFormulasBody");
+      if (!tb) return;
+      var src = Object.assign({}, DEFAULT_KPI_FORMULAS_CLIENT_, formulasObj || {});
+      tb.innerHTML = KPI_FORMULA_LABELS_.map(function(pair) {
+        var key = pair[0], lbl = pair[1];
+        return "<tr><td><b>" + escapeHtml_(lbl) + "</b></td><td><input type='text' data-kpi-fkey='" + escapeHtml_(key) + "' value='" + escapeHtml_(src[key] || "") + "'></td></tr>";
+      }).join("");
+    }
+    function resetKpiFormulasToDefault_() {
+      renderKpiFormulasEditor_(DEFAULT_KPI_FORMULAS_CLIENT_);
+      var st = document.getElementById("qsSaveStatus");
+      if (st) { st.style.color = ""; st.textContent = "Default formulas restored in editor. Click Save Portal Settings to apply."; }
+    }
+    function collectKpiFormulasFromEditor_() {
+      var out = {};
+      document.querySelectorAll("#qsKpiFormulasBody input[data-kpi-fkey]").forEach(function(inp) {
+        var k = inp.getAttribute("data-kpi-fkey");
+        var v = String(inp.value || "").trim();
+        if (k && v) out[k] = v;
+      });
+      return out;
     }
     function migrateTabsToSheet_(group) {
       var idEl = document.getElementById(group === "hr" ? "qsHrSheetId" : "qsActivitySheetId");
@@ -6858,7 +6968,8 @@
         hrSheetId: getV("qsHrSheetId"),
         activitySheetId: getV("qsActivitySheetId"),
         activityLoadDays: getV("qsActivityLoadDays") || "0",
-        rejoinMinGapDays: getV("qsRejoinMinGapDays") || "15"
+        rejoinMinGapDays: getV("qsRejoinMinGapDays") || "15",
+        kpiFormulas: JSON.stringify(collectKpiFormulasFromEditor_())
       };
       if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
       if (st) { st.style.color = ""; st.textContent = "Saving settings to Google Sheet..."; }
@@ -6866,9 +6977,10 @@
         .withSuccessHandler(function(res) {
           if (btn) { btn.disabled = false; btn.innerHTML = "&#128190; Save Portal Settings"; }
           if (res && res.success) {
+            kpiAnalyticsCache_ = null;
             if (adminDataCache && res.config) adminDataCache.portalConfig = res.config;
             if (typeof applyPortalConfig_ === "function" && res.config) applyPortalConfig_(res.config);
-            if (st) { st.style.color = "#34d399"; st.textContent = "Settings saved successfully!"; }
+            if (st) { st.style.color = "#34d399"; st.textContent = "Settings & KPI Formulas saved successfully!"; }
           } else {
             if (st) { st.style.color = "#f87171"; st.textContent = (res && res.error) || "Failed to save settings."; }
           }
@@ -8131,6 +8243,168 @@
       }).getAdminSummaryData(adminUserID, adminToken);
     }
 
+    var EXCEL_COL_FIELDS_ = [
+      { key: "date", label: "Date *", req: true, fb: 0, aliases: ["date", "activitydate", "reportdate"] },
+      { key: "loginID", label: "User ID / BA ID *", req: true, fb: 1, aliases: ["userid", "baid", "loginid", "bacode", "employeeid"] },
+      { key: "present", label: "Present", req: false, fb: -1, aliases: ["present", "attendance", "att"] },
+      { key: "present20", label: ">=20 Trials Present", req: false, fb: -1, aliases: ["20trialspresent", "20trialpresent", "trials20present", "20att"] },
+      { key: "weekLabel", label: "Week by Week", req: false, fb: -1, aliases: ["weekbyweek", "weeklabel", "week", "weekdate"] },
+      { key: "attGap", label: "Att-Gap", req: false, fb: 16, aliases: ["attgap", "attendancegap"] },
+      { key: "trialTarget", label: "Trial Target", req: true, fb: 23, aliases: ["trialtarget", "target"] },
+      { key: "trialAch", label: "Trial ACH", req: true, fb: 24, aliases: ["trialach", "trialachievement", "totaltrial"] },
+      { key: "sensoGold", label: "Camel Senso Gold", req: false, fb: 25, aliases: ["camelsensogold", "sensogold", "gold"] },
+      { key: "sensoPlatinum", label: "Camel Senso Platinum", req: false, fb: 26, aliases: ["camelsensoplatinum", "sensoplatinum", "platinum"] },
+      { key: "totalDial", label: "Total Dial Call", req: true, fb: 52, aliases: ["totaldialcall", "dialcall", "totaldial"] },
+      { key: "vaoDial", label: "Total Vao Call Dialled", req: false, fb: 53, aliases: ["totalvaocalldialled", "vaocalldialled", "vaodialcall"] },
+      { key: "successfulCall", label: "Successful Call", req: true, fb: 55, aliases: ["successfulcall", "succcall"] },
+      { key: "easAbove18", label: "EAS above 18", req: false, fb: 56, aliases: ["easabove18", "above18"] },
+      { key: "smoker", label: "EAS is a smoker", req: false, fb: 57, aliases: ["easisasmoker", "eassmoker", "smoker", "adultsmoker"] },
+      { key: "talked", label: "Did BA talk to EAS", req: false, fb: 58, aliases: ["didbatalktoeas", "batalkedtoeas", "consumermeetba", "meetba"] },
+      { key: "brandMessage", label: "Did BA communicated brand messages", req: false, fb: 59, aliases: ["didbacommunicatedbrandmessages", "brandmessages", "brandmessagesrecall", "recall"] },
+      { key: "rightBrand", label: "EAS right brand (SOB/ Franchise)", req: false, fb: 63, aliases: ["easrightbrandsobfranchise", "rightbrand", "rightsob", "sobmatch"] },
+      { key: "fakeCall", label: "Fake Call", req: false, fb: 87, aliases: ["fakecall"] },
+      { key: "trialAccuracy", label: "Trial Accuracy", req: false, fb: 88, aliases: ["trialaccuracy"] },
+      { key: "allStarAccuracy", label: "All Star Accuracy", req: false, fb: 89, aliases: ["allstaraccuracy", "allstaraccuracyexceptvariant", "allaccuracy"] },
+      { key: "vaoSuccessful", label: "VAO Successful Call / VAO Call Count", req: false, fb: 92, aliases: ["vaosuccessfulcall", "vaocallcount"] },
+      { key: "vaoAccuracy", label: "VAO Accuracy", req: false, fb: 94, aliases: ["vaoaccuracy", "vaocallallstaraccuracyev", "vaocalltrialaccuracy"] },
+      { key: "nonVaoCount", label: "Non VAO Call Count", req: false, fb: 96, aliases: ["nonvaocallcount", "nonvaocount"] },
+      { key: "nonVaoAccuracy", label: "Non VAO Accuracy", req: false, fb: 97, aliases: ["nonvaoaccuracy", "nonvaocalltrialaccuracy"] }
+    ];
+    var pendingExcelUploadState_ = null;
+
+    function openExcelColMapModal_(rawHeaders, initialMap) {
+      var modal = document.getElementById("excelColMapModal");
+      var tbody = document.getElementById("excelColMapBody");
+      if (!modal || !tbody) return;
+      var optsHtml = "<option value='-1'>— Skip / Not in File —</option>" + rawHeaders.map(function(h, idx) {
+        var txt = String(h || "").trim();
+        if (!txt) return "";
+        return "<option value='" + idx + "'>" + escapeHtml_(txt) + " (Col " + (idx + 1) + ")</option>";
+      }).join("");
+      tbody.innerHTML = EXCEL_COL_FIELDS_.map(function(f) {
+        var cur = initialMap[f.key];
+        var missingStyle = (cur < 0 && f.req) ? "color:#f87171;" : "";
+        return "<tr><td style='" + missingStyle + "'><b>" + escapeHtml_(f.label) + "</b></td><td><select data-excol-key='" + f.key + "' style='width:100%;padding:5px;margin:0;'>" + optsHtml + "</select></td></tr>";
+      }).join("");
+      EXCEL_COL_FIELDS_.forEach(function(f) {
+        var sel = tbody.querySelector("select[data-excol-key='" + f.key + "']");
+        if (sel && initialMap[f.key] >= 0) sel.value = String(initialMap[f.key]);
+      });
+      modal.classList.remove("hidden");
+    }
+    function closeExcelColMapModal_() {
+      var modal = document.getElementById("excelColMapModal");
+      if (modal) modal.classList.add("hidden");
+      var button = document.getElementById("myReportUploadButton");
+      if (button) button.disabled = false;
+      pendingExcelUploadState_ = null;
+    }
+    function confirmExcelColMapAndUpload_() {
+      if (!pendingExcelUploadState_) return;
+      var tbody = document.getElementById("excelColMapBody");
+      var newMap = {};
+      var savedAliases = {};
+      try { savedAliases = JSON.parse(localStorage.getItem("portal_excel_col_map_v1") || "{}"); } catch (e) {}
+      var normH = function(v) { return String(v || "").toLowerCase().replace(/[^a-z0-9]/g, ""); };
+      EXCEL_COL_FIELDS_.forEach(function(f) {
+        var sel = tbody.querySelector("select[data-excol-key='" + f.key + "']");
+        var idx = sel ? parseInt(sel.value, 10) : -1;
+        newMap[f.key] = isFinite(idx) ? idx : -1;
+        if (idx >= 0 && pendingExcelUploadState_.rawHeaders[idx]) {
+          savedAliases[f.key] = normH(pendingExcelUploadState_.rawHeaders[idx]);
+        }
+      });
+      if (newMap.date < 0 || newMap.loginID < 0) {
+        alert("Please select at least Date and User ID / BA ID columns.");
+        return;
+      }
+      var rem = document.getElementById("excelColMapRemember");
+      if (rem && rem.checked) {
+        try { localStorage.setItem("portal_excel_col_map_v1", JSON.stringify(savedAliases)); } catch (e) {}
+      }
+      var st = pendingExcelUploadState_;
+      pendingExcelUploadState_ = null;
+      var modal = document.getElementById("excelColMapModal");
+      if (modal) modal.classList.add("hidden");
+      processMappedExcelRowsAndUpload_(st.rows, st.headerRowIndex, st.sheetName, newMap);
+    }
+
+    function processMappedExcelRowsAndUpload_(rows, headerRowIndex, sheetName, map) {
+      var input = document.getElementById("myReportExcelFile");
+      var status = document.getElementById("myReportUploadStatus");
+      var button = document.getElementById("myReportUploadButton");
+      try {
+        function dateISO(value) {
+          if (value instanceof Date && !isNaN(value.getTime())) return [value.getFullYear(), String(value.getMonth()+1).padStart(2,"0"), String(value.getDate()).padStart(2,"0")].join("-");
+          if (typeof value === "number" && isFinite(value)) {
+            var parts = XLSX.SSF.parse_date_code(value);
+            if (parts) return [parts.y, String(parts.m).padStart(2,"0"), String(parts.d).padStart(2,"0")].join("-");
+          }
+          var s = String(value || "").trim();
+          var iso = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+          if (iso) return iso[1] + "-" + String(iso[2]).padStart(2,"0") + "-" + String(iso[3]).padStart(2,"0");
+          var dmy = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);
+          if (dmy) return dmy[3] + "-" + String(dmy[2]).padStart(2,"0") + "-" + String(dmy[1]).padStart(2,"0");
+          return "";
+        }
+        var knownBaSet = {};
+        var knownBaCount = 0;
+        if (adminDataCache && Array.isArray(adminDataCache.staffRosterBySalesPoint)) {
+          adminDataCache.staffRosterBySalesPoint.forEach(function(p) {
+            var lid = String(p.loginID || "").trim().toLowerCase();
+            if (lid) { knownBaSet[lid] = true; knownBaCount++; }
+          });
+        }
+        var getV = function(row, col) { return col >= 0 ? row[col] : ""; };
+        var allRecords = [];
+        var filteredRecords = [];
+        var seenKey = {};
+        for (var i = headerRowIndex + 1; i < rows.length; i++) {
+          var row = rows[i] || [];
+          var date = dateISO(getV(row, map.date));
+          var loginID = String(getV(row, map.loginID) || "").trim();
+          if (!date || !loginID) continue;
+          var recKey = date + "|" + loginID.toLowerCase();
+          if (seenKey[recKey]) continue;
+          seenKey[recKey] = true;
+          var rec = {
+            date: date,
+            loginID: loginID,
+            present: getV(row, map.present),
+            present20: getV(row, map.present20),
+            weekLabel: String(getV(row, map.weekLabel) || "").trim(),
+            values: [
+              getV(row, map.attGap), getV(row, map.trialTarget), getV(row, map.trialAch),
+              getV(row, map.sensoGold), getV(row, map.sensoPlatinum), getV(row, map.totalDial),
+              getV(row, map.vaoDial), getV(row, map.successfulCall), getV(row, map.easAbove18),
+              getV(row, map.smoker), getV(row, map.talked), getV(row, map.brandMessage),
+              getV(row, map.rightBrand), getV(row, map.fakeCall), getV(row, map.trialAccuracy),
+              getV(row, map.allStarAccuracy), getV(row, map.vaoSuccessful), getV(row, map.vaoAccuracy),
+              getV(row, map.nonVaoCount), getV(row, map.nonVaoAccuracy)
+            ]
+          };
+          allRecords.push(rec);
+          if (knownBaCount > 0 && knownBaSet[loginID.toLowerCase()]) filteredRecords.push(rec);
+        }
+        var records = (knownBaCount > 0 && filteredRecords.length > 0 && allRecords.length > 1000) ? filteredRecords : allRecords;
+        if (!records.length) throw new Error("No rows with both Date and Login ID were found.");
+        if (records.length > 40000) records = records.slice(0, 40000);
+        if (status) status.textContent = "Merging " + records.length + " rows from " + sheetName + "…";
+        google.script.run.withSuccessHandler(function(result) {
+          if (button) button.disabled = false;
+          kpiAnalyticsCache_ = null;
+          if (status) status.textContent = "Merged " + result.rows + " rows (" + (result.totalStored || result.rows) + " total stored) for " + result.from + " to " + result.to + ".";
+          if (input) input.value = "";
+        }).withFailureHandler(function(error) {
+          if (button) button.disabled = false;
+          if (status) status.textContent = "Upload failed: " + (error && error.message ? error.message : error);
+        }).replaceMyReportUploadData(sessionStorage.getItem("adminUserID") || "", sessionStorage.getItem("adminSessionToken") || "", records);
+      } catch (error) {
+        if (button) button.disabled = false;
+        if (status) status.textContent = "Excel import failed: " + (error && error.message ? error.message : error);
+      }
+    }
+
     function uploadMyReportExcel() {
       var input = document.getElementById("myReportExcelFile");
       var status = document.getElementById("myReportUploadStatus");
@@ -8149,114 +8423,38 @@
           if (!sheet) throw new Error('The workbook must contain a "Details" or "Activation Raw" sheet.');
           var rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: true, defval: "" });
           var normH = function(v) { return String(v || "").toLowerCase().replace(/[^a-z0-9]/g, ""); };
-          var headerRowIndex = -1;
-          var hdr = [];
+          var headerRowIndex = 0;
+          var hdr = (rows[0] || []).map(normH);
           for (var h = 0; h < Math.min(rows.length, 25); h++) {
             var cand = (rows[h] || []).map(normH);
             var hasDate = cand.indexOf("date") >= 0 || cand.indexOf("activitydate") >= 0;
             var hasUser = cand.indexOf("userid") >= 0 || cand.indexOf("baid") >= 0 || cand.indexOf("loginid") >= 0;
             if (hasDate && hasUser) { headerRowIndex = h; hdr = cand; break; }
           }
-          if (headerRowIndex < 0) throw new Error('Could not find Date and User ID headers in sheet "' + sheetName + '".');
-          var findCol = function(names, fallbackIdx) {
-            for (var n = 0; n < names.length; n++) {
-              var idx = hdr.indexOf(names[n]);
-              if (idx >= 0) return idx;
+          var savedAliases = {};
+          try { savedAliases = JSON.parse(localStorage.getItem("portal_excel_col_map_v1") || "{}"); } catch (e) {}
+          var map = {};
+          var missingRequired = false;
+          EXCEL_COL_FIELDS_.forEach(function(f) {
+            var idx = -1;
+            if (savedAliases[f.key]) idx = hdr.indexOf(savedAliases[f.key]);
+            if (idx < 0) {
+              for (var n = 0; n < f.aliases.length; n++) {
+                idx = hdr.indexOf(f.aliases[n]);
+                if (idx >= 0) break;
+              }
             }
-            return (sheetName === "Activation Raw" && typeof fallbackIdx === "number") ? fallbackIdx : -1;
-          };
-          var map = {
-            date: findCol(["date", "activitydate"], 0),
-            loginID: findCol(["userid", "baid", "loginid", "bacode"], 1),
-            present: findCol(["present", "attendance"], -1),
-            present20: findCol(["20trialspresent", "20trialpresent", "trials20present"], -1),
-            weekLabel: findCol(["weekbyweek", "weeklabel", "week"], -1),
-            attGap: findCol(["attgap", "attendancegap"], 16),
-            trialTarget: findCol(["trialtarget"], 23),
-            trialAch: findCol(["trialach", "trialachievement"], 24),
-            sensoGold: findCol(["camelsensogold", "sensogold"], 25),
-            sensoPlatinum: findCol(["camelsensoplatinum", "sensoplatinum"], 26),
-            totalDial: findCol(["totaldialcall", "dialcall"], 52),
-            vaoDial: findCol(["totalvaocalldialled", "vaocalldialled", "vaodialcall"], 53),
-            successfulCall: findCol(["successfulcall"], 55),
-            easAbove18: findCol(["easabove18", "above18"], 56),
-            smoker: findCol(["easisasmoker", "eassmoker", "smoker"], 57),
-            talked: findCol(["didbatalktoeas", "batalkedtoeas", "consumermeetba"], 58),
-            brandMessage: findCol(["didbacommunicatedbrandmessages", "brandmessages", "brandmessagesrecall"], 59),
-            rightBrand: findCol(["easrightbrandsobfranchise", "rightbrand", "rightsob"], 63),
-            fakeCall: findCol(["fakecall"], 87),
-            trialAccuracy: findCol(["trialaccuracy"], 88),
-            allStarAccuracy: findCol(["allstaraccuracy"], 89),
-            vaoSuccessful: findCol(["vaosuccessfulcall"], 92),
-            vaoAccuracy: findCol(["vaoaccuracy"], 94),
-            nonVaoCount: findCol(["nonvaocallcount", "nonvaocount"], 96),
-            nonVaoAccuracy: findCol(["nonvaoaccuracy"], 97)
-          };
-          function dateISO(value) {
-            if (value instanceof Date && !isNaN(value.getTime())) return [value.getFullYear(), String(value.getMonth()+1).padStart(2,"0"), String(value.getDate()).padStart(2,"0")].join("-");
-            if (typeof value === "number" && isFinite(value)) {
-              var parts = XLSX.SSF.parse_date_code(value);
-              if (parts) return [parts.y, String(parts.m).padStart(2,"0"), String(parts.d).padStart(2,"0")].join("-");
-            }
-            var s = String(value || "").trim();
-            var iso = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
-            if (iso) return iso[1] + "-" + String(iso[2]).padStart(2,"0") + "-" + String(iso[3]).padStart(2,"0");
-            var dmy = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);
-            if (dmy) return dmy[3] + "-" + String(dmy[2]).padStart(2,"0") + "-" + String(dmy[1]).padStart(2,"0");
-            return "";
+            if (idx < 0 && sheetName === "Activation Raw" && f.fb >= 0) idx = f.fb;
+            map[f.key] = idx;
+            if (f.req && idx < 0) missingRequired = true;
+          });
+          if (missingRequired) {
+            pendingExcelUploadState_ = { rows: rows, headerRowIndex: headerRowIndex, sheetName: sheetName, rawHeaders: rows[headerRowIndex] || [] };
+            status.textContent = "Some column names changed — please confirm column mapping.";
+            openExcelColMapModal_(rows[headerRowIndex] || [], map);
+            return;
           }
-          // Build known portal BA ID set to filter huge national .xlsb files cleanly
-          var knownBaSet = {};
-          var knownBaCount = 0;
-          if (adminDataCache && Array.isArray(adminDataCache.staffRosterBySalesPoint)) {
-            adminDataCache.staffRosterBySalesPoint.forEach(function(p) {
-              var lid = String(p.loginID || "").trim().toLowerCase();
-              if (lid) { knownBaSet[lid] = true; knownBaCount++; }
-            });
-          }
-          var getV = function(row, col) { return col >= 0 ? row[col] : ""; };
-          var allRecords = [];
-          var filteredRecords = [];
-          var seenKey = {};
-          for (var i = headerRowIndex + 1; i < rows.length; i++) {
-            var row = rows[i] || [];
-            var date = dateISO(getV(row, map.date));
-            var loginID = String(getV(row, map.loginID) || "").trim();
-            if (!date || !loginID) continue;
-            var recKey = date + "|" + loginID.toLowerCase();
-            if (seenKey[recKey]) continue;
-            seenKey[recKey] = true;
-            var rec = {
-              date: date,
-              loginID: loginID,
-              present: getV(row, map.present),
-              present20: getV(row, map.present20),
-              weekLabel: String(getV(row, map.weekLabel) || "").trim(),
-              values: [
-                getV(row, map.attGap), getV(row, map.trialTarget), getV(row, map.trialAch),
-                getV(row, map.sensoGold), getV(row, map.sensoPlatinum), getV(row, map.totalDial),
-                getV(row, map.vaoDial), getV(row, map.successfulCall), getV(row, map.easAbove18),
-                getV(row, map.smoker), getV(row, map.talked), getV(row, map.brandMessage),
-                getV(row, map.rightBrand), getV(row, map.fakeCall), getV(row, map.trialAccuracy),
-                getV(row, map.allStarAccuracy), getV(row, map.vaoSuccessful), getV(row, map.vaoAccuracy),
-                getV(row, map.nonVaoCount), getV(row, map.nonVaoAccuracy)
-              ]
-            };
-            allRecords.push(rec);
-            if (knownBaCount > 0 && knownBaSet[loginID.toLowerCase()]) filteredRecords.push(rec);
-          }
-          var records = (knownBaCount > 0 && filteredRecords.length > 0 && allRecords.length > 1000) ? filteredRecords : allRecords;
-          if (!records.length) throw new Error("No rows with both Date and Login ID were found.");
-          if (records.length > 40000) records = records.slice(0, 40000);
-          status.textContent = "Merging " + records.length + " rows from " + sheetName + "…";
-          google.script.run.withSuccessHandler(function(result) {
-            button.disabled = false;
-            kpiAnalyticsCache_ = null;
-            status.textContent = "Merged " + result.rows + " rows (" + (result.totalStored || result.rows) + " total stored) for " + result.from + " to " + result.to + ".";
-            input.value = "";
-          }).withFailureHandler(function(error) {
-            button.disabled = false; status.textContent = "Upload failed: " + (error && error.message ? error.message : error);
-          }).replaceMyReportUploadData(sessionStorage.getItem("adminUserID") || "", sessionStorage.getItem("adminSessionToken") || "", records);
+          processMappedExcelRowsAndUpload_(rows, headerRowIndex, sheetName, map);
         } catch (error) {
           button.disabled = false; status.textContent = "Excel import failed: " + (error && error.message ? error.message : error);
         }
@@ -8286,40 +8484,51 @@
       var hasSupTab = !!(data.role === "CAC" && Array.isArray(data.supBreakdown) && data.supBreakdown.length);
       var hasBaTab = !!(data.isTeamRole && Array.isArray(data.baBreakdown) && data.baBreakdown.length);
 
-      // Build 7-Day Table HTML
-      var tbl7d = "<div class='wrap'><table><thead><tr><th>Metric</th><th>7 Non-Friday Days Total / Rate</th>";
-      for (var dIdx = data.dates.length - 1; dIdx >= 0; dIdx--) tbl7d += "<th>" + escapeHtml_(data.dates[dIdx]) + "</th>";
-      tbl7d += "</tr></thead><tbody>";
-      labels.forEach(function(label, ri) {
-        tbl7d += "<tr><td>" + escapeHtml_(label) + "</td><td><b>" + fmt(data.totals[ri], ri) + "</b></td>";
-        for (var dayI = data.dates.length - 1; dayI >= 0; dayI--) tbl7d += "<td>" + fmt(data.metrics[ri][dayI], ri) + "</td>";
-        tbl7d += "</tr>";
-      });
-      tbl7d += "</tbody></table></div>";
-
-      // Build Monthly Summary Table HTML
-      var tblMonthly = "";
+      // Tab 1: Period Summary (15th-14th)
+      var tblPeriodSummary = "";
       if (months.length) {
-        tblMonthly = "<div class='wrap'><table><thead><tr><th>Metric</th>";
+        tblPeriodSummary = "<div class='wrap'><table><thead><tr><th>Metric</th>";
         months.forEach(function(ym) {
           var mObj = data.monthly.byMonth[ym] || {};
-          tblMonthly += "<th>" + escapeHtml_(mObj.label || ym) + "<br><small style='opacity:.8'>(" + (mObj.daysCount || 0) + " days)</small></th>";
+          tblPeriodSummary += "<th>" + escapeHtml_(mObj.label || ym) + "<br><small style='opacity:.8'>(" + (mObj.daysCount || 0) + " days)</small></th>";
         });
-        tblMonthly += "</tr></thead><tbody>";
+        tblPeriodSummary += "</tr></thead><tbody>";
         labels.forEach(function(label, ri) {
-          tblMonthly += "<tr><td>" + escapeHtml_(label) + "</td>";
+          tblPeriodSummary += "<tr><td>" + escapeHtml_(label) + "</td>";
           months.forEach(function(ym) {
             var mArr = (data.monthly.byMonth[ym] && data.monthly.byMonth[ym].totals) || [];
-            tblMonthly += "<td><b>" + fmt(mArr[ri], ri) + "</b></td>";
+            tblPeriodSummary += "<td><b>" + fmt(mArr[ri], ri) + "</b></td>";
           });
-          tblMonthly += "</tr>";
+          tblPeriodSummary += "</tr>";
         });
-        tblMonthly += "</tbody></table></div>";
+        tblPeriodSummary += "</tbody></table></div>";
       } else {
-        tblMonthly = "<p>No monthly data available yet.</p>";
+        tblPeriodSummary = "<p>No period report data available yet.</p>";
       }
 
-      // Build Breakdown helper for SUP-wise & BA-wise
+      // Tab 2: Date-wise inside selected Period
+      var periodOpts = months.map(function(ym) {
+        var lbl = (data.monthly.byMonth[ym] && data.monthly.byMonth[ym].label) || ym;
+        return "<option value='" + escapeHtml_(ym) + "'>" + escapeHtml_(lbl) + "</option>";
+      }).join("");
+      var dailyByPeriodHtml = months.length ? ("<div style='margin-bottom:10px'>Period (15th–14th): <select id='dailyPeriodSel' onchange='showPeriodBlock(\"daily\",this.value)'>" + periodOpts + "</select></div>" +
+        months.map(function(ym, idx) {
+          var mObj = data.monthly.byMonth[ym] || {};
+          var pDates = Array.isArray(mObj.dates) ? mObj.dates : [];
+          var pMetrics = Array.isArray(mObj.metrics) ? mObj.metrics : [];
+          var pTotals = Array.isArray(mObj.totals) ? mObj.totals : [];
+          var t = "<div class='daily-p' data-p='" + escapeHtml_(ym) + "' style='display:" + (idx === 0 ? "block" : "none") + "'><div class='wrap'><table><thead><tr><th>Metric</th><th>Period Total</th>";
+          pDates.forEach(function(dt) { t += "<th>" + escapeHtml_(dt) + "</th>"; });
+          t += "</tr></thead><tbody>";
+          labels.forEach(function(label, ri) {
+            t += "<tr><td>" + escapeHtml_(label) + "</td><td><b>" + fmt(pTotals[ri], ri) + "</b></td>";
+            pDates.forEach(function(_, di) { t += "<td>" + fmt(pMetrics[ri] ? pMetrics[ri][di] : null, ri) + "</td>"; });
+            t += "</tr>";
+          });
+          t += "</tbody></table></div></div>";
+          return t;
+        }).join("")) : "<p>No daily data available.</p>";
+
       function buildBreakdownHtml_(list, kind, periodKey) {
         var h = "<div class='wrap'><table><thead><tr>";
         if (kind === "sup") h += "<th>SUP Code</th><th>BAs</th><th>Sales Points</th>";
@@ -8327,7 +8536,7 @@
         shortCols.forEach(function(c) { h += "<th>" + c.t + "</th>"; });
         h += "</tr></thead><tbody>";
         list.forEach(function(item) {
-          var arr = periodKey === "7d" ? item.totals7d : ((item.monthlyTotals && item.monthlyTotals[periodKey]) || []);
+          var arr = (item.monthlyTotals && item.monthlyTotals[periodKey]) || [];
           h += "<tr>";
           if (kind === "sup") h += "<td><b>" + escapeHtml_(item.supCode) + "</b></td><td>" + item.baCount + "</td><td>" + escapeHtml_(item.salesPoints || "-") + "</td>";
           else h += "<td><b>" + escapeHtml_(item.baId) + "</b></td><td>" + escapeHtml_(item.salesPoint || "-") + "</td>" + (data.role === "CAC" ? ("<td>" + escapeHtml_(item.supCode || "-") + "</td>") : "");
@@ -8342,27 +8551,24 @@
         return h;
       }
 
-      var periodOpts = "<option value='7d'>Last 7 Days (Fri off)</option>" + months.map(function(ym) { var lbl = (data.monthly.byMonth[ym] && data.monthly.byMonth[ym].label) || ym; return "<option value='" + escapeHtml_(ym) + "'>Period: " + escapeHtml_(lbl) + "</option>"; }).join("");
-      var supSections = hasSupTab ? ("<div style='margin-bottom:10px'>Period: <select id='supPeriodSel' onchange='showPeriodBlock(\"sup\",this.value)'>" + periodOpts + "</select></div>" +
-        "<div class='sup-p' data-p='7d'>" + buildBreakdownHtml_(data.supBreakdown, "sup", "7d") + "</div>" +
-        months.map(function(ym) { return "<div class='sup-p' data-p='" + escapeHtml_(ym) + "' style='display:none'>" + buildBreakdownHtml_(data.supBreakdown, "sup", ym) + "</div>"; }).join("")) : "";
-      var baSections = hasBaTab ? ("<div style='margin-bottom:10px'>Period: <select id='baPeriodSel' onchange='showPeriodBlock(\"ba\",this.value)'>" + periodOpts + "</select></div>" +
-        "<div class='ba-p' data-p='7d'>" + buildBreakdownHtml_(data.baBreakdown, "ba", "7d") + "</div>" +
-        months.map(function(ym) { return "<div class='ba-p' data-p='" + escapeHtml_(ym) + "' style='display:none'>" + buildBreakdownHtml_(data.baBreakdown, "ba", ym) + "</div>"; }).join("")) : "";
+      var supSections = hasSupTab ? ("<div style='margin-bottom:10px'>Period (15th–14th): <select id='supPeriodSel' onchange='showPeriodBlock(\"sup\",this.value)'>" + periodOpts + "</select></div>" +
+        months.map(function(ym, idx) { return "<div class='sup-p' data-p='" + escapeHtml_(ym) + "' style='display:" + (idx === 0 ? "block" : "none") + "'>" + buildBreakdownHtml_(data.supBreakdown, "sup", ym) + "</div>"; }).join("")) : "";
+      var baSections = hasBaTab ? ("<div style='margin-bottom:10px'>Period (15th–14th): <select id='baPeriodSel' onchange='showPeriodBlock(\"ba\",this.value)'>" + periodOpts + "</select></div>" +
+        months.map(function(ym, idx) { return "<div class='ba-p' data-p='" + escapeHtml_(ym) + "' style='display:" + (idx === 0 ? "block" : "none") + "'>" + buildBreakdownHtml_(data.baBreakdown, "ba", ym) + "</div>"; }).join("")) : "";
 
       var html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>" + escapeHtml_(heading) + "</title>"
         + "<style>body{font:14px Arial,sans-serif;background:#0b1d2a;color:#e8f3fb;padding:18px;margin:0}h2{color:#67c7ef;margin:8px 0 4px}.backBtn{display:inline-block;margin:0 0 8px;padding:8px 13px;border:1px solid #1687a4;border-radius:7px;background:rgba(12,45,62,.72);color:#8bdcff;font-weight:bold;cursor:pointer}.backBtn:hover{background:#126c79;color:#fff}p{color:#b8d5e5;margin:4px 0 12px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.tabBtn{padding:8px 14px;border:1px solid #1687a4;border-radius:999px;background:#10283a;color:#b8e6ff;font-weight:bold;cursor:pointer}.tabBtn.active{background:#12a89d;border-color:#12a89d;color:#05141c}select{background:#10283a;color:#e8f3fb;border:1px solid #1687a4;border-radius:6px;padding:6px 10px;font-weight:bold}.wrap{overflow:auto;border:1px solid #167c93;border-radius:8px}table{border-collapse:collapse;min-width:920px;width:100%}th,td{border:1px solid #29404e;padding:8px 9px;text-align:center;white-space:nowrap}th{background:#126c79}td:first-child{text-align:left;font-weight:bold;position:sticky;left:0;background:#0f2433}tbody tr:nth-child(even){background:#152733}.bad{background:rgba(239,68,68,.26)!important;color:#fca5a5;font-weight:bold}.pane{display:none}.pane.active{display:block}</style></head><body>"
         + "<button class='backBtn' type='button' onclick='if(window.opener&&!window.opener.closed){window.opener.focus();window.close()}else{history.back()}'>← Back to Field Activities</button>"
         + "<h2>" + escapeHtml_(heading) + "</h2>"
-        + "<p>Login ID: <b>" + escapeHtml_(data.loginID) + "</b> · 7-Day Window: " + escapeHtml_(data.from) + " to " + escapeHtml_(data.to) + (data.adminView ? " · Admin view" : "") + "</p>"
+        + "<p>Login ID: <b>" + escapeHtml_(data.loginID) + "</b> · Period-wise (15th–14th) Report" + (data.adminView ? " · Admin view" : "") + "</p>"
         + "<div class='tabs'>"
-        + "<button type='button' class='tabBtn active' onclick='switchTab(\"p7d\",this)'>7-Day Total (Fri Off)</button>"
-        + "<button type='button' class='tabBtn' onclick='switchTab(\"pmonth\",this)'>Monthly Summary</button>"
+        + "<button type='button' class='tabBtn active' onclick='switchTab(\"pmonth\",this)'>Period Summary (15th–14th)</button>"
+        + "<button type='button' class='tabBtn' onclick='switchTab(\"pdaily\",this)'>Date-wise (In Period)</button>"
         + (hasSupTab ? "<button type='button' class='tabBtn' onclick='switchTab(\"psup\",this)'>SUP-wise (" + data.supBreakdown.length + ")</button>" : "")
         + (hasBaTab ? "<button type='button' class='tabBtn' onclick='switchTab(\"pba\",this)'>BA-wise (" + data.baBreakdown.length + ")</button>" : "")
         + "</div>"
-        + "<div id='p7d' class='pane active'>" + tbl7d + "</div>"
-        + "<div id='pmonth' class='pane'>" + tblMonthly + "</div>"
+        + "<div id='pmonth' class='pane active'>" + tblPeriodSummary + "</div>"
+        + "<div id='pdaily' class='pane'>" + dailyByPeriodHtml + "</div>"
         + (hasSupTab ? ("<div id='psup' class='pane'>" + supSections + "</div>") : "")
         + (hasBaTab ? ("<div id='pba' class='pane'>" + baSections + "</div>") : "")
         + "<script>function switchTab(id,btn){document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('active')});document.querySelectorAll('.tabBtn').forEach(function(b){b.classList.remove('active')});var el=document.getElementById(id);if(el)el.classList.add('active');if(btn)btn.classList.add('active');}"
@@ -10746,25 +10952,129 @@
       renderKpiActiveSubtab_();
     }
 
+    function evalKpiFormulaClient_(expr, varMap) {
+      var str = String(expr || "").trim();
+      if (!str) return null;
+      if (str.charAt(0) === "=") str = str.slice(1).trim();
+      var tokens = [];
+      var i = 0;
+      while (i < str.length) {
+        var ch = str.charAt(i);
+        if (/\s/.test(ch)) { i++; continue; }
+        if ("+-*/()".indexOf(ch) >= 0) { tokens.push({ t: "op", v: ch }); i++; continue; }
+        if (ch === "'" || ch === '"') {
+          var q = ch; i++; var start = i;
+          while (i < str.length && str.charAt(i) !== q) i++;
+          var name = str.slice(start, i); if (i < str.length) i++;
+          tokens.push({ t: "id", v: name }); continue;
+        }
+        if (/[0-9.]/.test(ch)) {
+          var ns = i; while (i < str.length && /[0-9.]/.test(str.charAt(i))) i++;
+          tokens.push({ t: "num", v: Number(str.slice(ns, i)) }); continue;
+        }
+        var ws = i; while (i < str.length && !/[\s+\-*/()'"']/.test(str.charAt(i))) i++;
+        tokens.push({ t: "id", v: str.slice(ws, i) });
+      }
+      var pos = 0, badDiv = false;
+      function pE() {
+        var l = pT();
+        while (pos < tokens.length && tokens[pos].t === "op" && (tokens[pos].v === "+" || tokens[pos].v === "-")) {
+          var op = tokens[pos++].v, r = pT();
+          if (l === null || r === null) return null;
+          l = op === "+" ? l + r : l - r;
+        }
+        return l;
+      }
+      function pT() {
+        var l = pF();
+        while (pos < tokens.length && tokens[pos].t === "op" && (tokens[pos].v === "*" || tokens[pos].v === "/")) {
+          var op = tokens[pos++].v, r = pF();
+          if (l === null || r === null) return null;
+          if (op === "/") { if (!r) { badDiv = true; return null; } l = l / r; } else l = l * r;
+        }
+        return l;
+      }
+      function pF() {
+        if (pos >= tokens.length) return null;
+        var tok = tokens[pos];
+        if (tok.t === "op" && (tok.v === "+" || tok.v === "-")) { pos++; var sub = pF(); return sub === null ? null : (tok.v === "-" ? -sub : sub); }
+        if (tok.t === "op" && tok.v === "(") { pos++; var inner = pE(); if (pos < tokens.length && tokens[pos].v === ")") pos++; return inner; }
+        if (tok.t === "num") { pos++; return isFinite(tok.v) ? tok.v : null; }
+        if (tok.t === "id") { pos++; var norm = String(tok.v || "").toLowerCase().replace(/[^a-z0-9]/g, ""); return Object.prototype.hasOwnProperty.call(varMap, norm) ? Number(varMap[norm]) : 0; }
+        return null;
+      }
+      var val = pE();
+      return (badDiv || val === null || !isFinite(val)) ? null : val;
+    }
+
     function computeKpiFromSums_(s, att) {
-      var r = function(a, b) { return b ? a / b : null; };
-      return {
-        attPct: att.total ? att.present / att.total : null,
-        att20Pct: att.total ? att.present20 / att.total : null,
-        attGap: s[0],
-        trialAch: r(s[2], s[1]),
-        rightSob: r(s[12], s[7]),
-        adultSmoker: r(s[9], s[8]),
-        brandMsg: r(s[11], s[10]),
-        meetBa: r(s[10], s[7]),
-        vaoSucc: r(s[16], s[6]),
-        vaoAcc: r(s[17], s[16]),
-        nonVaoAcc: r(s[19], s[18]),
-        succCall: r(s[7], s[5]),
-        trialAcc: r(s[14], s[7]),
-        sensoGold: r(s[3], s[2]),
-        sensoPlat: r(s[4], s[2])
+      var vm = {
+        attgap: s[0], attendancegap: s[0], trialtarget: s[1], trialach: s[2], trialachievement: s[2],
+        camelsensogold: s[3], sensogold: s[3], camelsensoplatinum: s[4], sensoplatinum: s[4],
+        totaldialcall: s[5], dialcall: s[5], totalvaocalldialled: s[6], vaocalldialled: s[6],
+        successfulcall: s[7], easabove18: s[8], above18: s[8], easisasmoker: s[9], eassmoker: s[9], smoker: s[9],
+        didbatalktoeas: s[10], batalkedtoeas: s[10], didbacommunicatedbrandmessages: s[11], brandmessages: s[11],
+        easrightbrandsobfranchise: s[12], rightbrand: s[12], fakecall: s[13], trialaccuracy: s[14],
+        allstaraccuracy: s[15], allstaraccuracyexceptvariant: s[15], vaosuccessfulcall: s[16], vaocallcount: s[16],
+        vaoaccuracy: s[17], vaocalltrialaccuracy: s[17], vaocallallstaraccuracyev: s[17],
+        nonvaocallcount: s[18], nonvaoaccuracy: s[19], nonvaocalltrialaccuracy: s[19],
+        present: att ? Number(att.present || 0) : 0, "20trialspresent": att ? Number(att.present20 || 0) : 0,
+        trials20present: att ? Number(att.present20 || 0) : 0, manday: att ? Number(att.total || 0) : 0, mandays: att ? Number(att.total || 0) : 0
       };
+      var f = (kpiAnalyticsCache_ && kpiAnalyticsCache_.kpiFormulas) || DEFAULT_KPI_FORMULAS_CLIENT_;
+      var out = {};
+      Object.keys(DEFAULT_KPI_FORMULAS_CLIENT_).forEach(function(k) {
+        out[k] = evalKpiFormulaClient_(f[k] || DEFAULT_KPI_FORMULAS_CLIENT_[k], vm);
+      });
+      return out;
+    }
+
+    function buildBaTypeSideBySideCard_(buckets, keyField, latestKey, prevKey, latestLabel, rowsDef, baTypes) {
+      if (!baTypes || !baTypes.length) return "";
+      var curMap = {}, prevMap = {};
+      baTypes.forEach(function(bt) {
+        curMap[bt] = { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 };
+        prevMap[bt] = { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 };
+      });
+      buckets.forEach(function(b) {
+        var bt = b.baType || "Other";
+        if (!curMap[bt]) return;
+        if (kpiWowAreaFilter_.size && !kpiWowAreaFilter_.has(b.area)) return;
+        if (kpiWowSpFilter_.size && !kpiWowSpFilter_.has(b.salesPoint)) return;
+        var target = b[keyField] === latestKey ? curMap[bt] : (b[keyField] === prevKey ? prevMap[bt] : null);
+        if (!target) return;
+        for (var i = 0; i < 20; i++) target.sums[i] += Number(b.sums[i] || 0);
+        target.present += Number(b.present || 0);
+        target.present20 += Number(b.present20 || 0);
+        target.total += Number(b.total || 0);
+      });
+      var curKpi = {}, prevKpi = {};
+      baTypes.forEach(function(bt) {
+        curKpi[bt] = computeKpiFromSums_(curMap[bt].sums, curMap[bt]);
+        prevKpi[bt] = computeKpiFromSums_(prevMap[bt].sums, prevMap[bt]);
+      });
+      var h = "<div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>BA Type Comparison (Side-by-Side)</span><span style='font-size:11.5px;opacity:.85;'>" + escapeHtml_(latestLabel || "") + "</span></div>"
+        + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead><tr><th>Metric</th>";
+      baTypes.forEach(function(bt) { h += "<th>" + escapeHtml_(bt) + "</th><th>&Delta;</th>"; });
+      h += "</tr></thead><tbody>";
+      rowsDef.forEach(function(rd) {
+        h += "<tr><td>" + escapeHtml_(rd.label) + "</td>";
+        baTypes.forEach(function(bt) {
+          var cv = curKpi[bt][rd.k], pv = prevKpi[bt][rd.k];
+          var dHtml = "-";
+          if (cv !== null && pv !== null && isFinite(cv) && isFinite(pv)) {
+            var diff = rd.pct ? Math.round((cv - pv) * 100) : Math.round(pv - cv);
+            if (!rd.lowerBetter && !rd.pct) diff = Math.round(cv - pv);
+            var cls = diff === 0 ? "kpi-delta-flat" : (diff > 0 ? "kpi-delta-up" : "kpi-delta-down");
+            var arr = diff === 0 ? "&#9644;" : (diff > 0 ? "&#9650;" : "&#9660;");
+            dHtml = "<span class='" + cls + "'>" + arr + diff + (rd.pct ? "%" : "") + "</span>";
+          }
+          h += "<td><b>" + (rd.pct ? kpiFmtPct_(cv) : kpiFmtNum_(cv)) + "</b></td><td>" + dHtml + "</td>";
+        });
+        h += "</tr>";
+      });
+      h += "</tbody></table></div></div>";
+      return h;
     }
 
     function renderKpiActiveSubtab_() {
@@ -10832,7 +11142,7 @@
         + "<div class='kpi-slicer-box'><div class='kpi-slicer-head'><span>Area Slicer</span><span>" + (kpiWowAreaFilter_.size || kpiWowSpFilter_.size ? "Filtered" : "All") + "</span></div><div class='kpi-slicer-pills'>" + areaPills + "</div></div>"
         + "</div>";
 
-      html += "<div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>Month-wise (15th–14th Period) Executive Summary</span><span style='font-size:11.5px;opacity:.85;'>Latest Period vs Previous Period</span></div>"
+      html += "<div class='kpi-compare-grid'><div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>Month-wise (15th–14th Period) Executive Summary</span><span style='font-size:11.5px;opacity:.85;'>Latest Period vs Previous Period</span></div>"
         + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead><tr><th>KPI Metric</th><th>Period Change</th>";
       periods.forEach(function(p) { html += "<th>" + escapeHtml_(p.label) + "</th>"; });
       html += "</tr></thead><tbody>";
@@ -10856,7 +11166,9 @@
         });
         html += "</tr>";
       });
-      html += "</tbody></table></div></div>";
+      html += "</tbody></table></div></div>"
+        + buildBaTypeSideBySideCard_(buckets, "period", periods[0] ? periods[0].key : "", periods[1] ? periods[1].key : "", periods[0] ? periods[0].label : "", rowsDef, data.baTypes || [])
+        + "</div>";
       container.innerHTML = html;
     }
 
@@ -10912,7 +11224,7 @@
         + "<div class='kpi-slicer-box'><div class='kpi-slicer-head'><span>Area Slicer</span><span>" + (kpiWowAreaFilter_.size || kpiWowSpFilter_.size ? "Filtered" : "All") + "</span></div><div class='kpi-slicer-pills'>" + areaPills + "</div></div>"
         + "</div>";
 
-      html += "<div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>Week On Week (WoW) Executive Summary</span><span style='font-size:11.5px;opacity:.85;'>Latest vs Previous Week</span></div>"
+      html += "<div class='kpi-compare-grid'><div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>Week On Week (WoW) Executive Summary</span><span style='font-size:11.5px;opacity:.85;'>Latest vs Previous Week</span></div>"
         + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead><tr><th>Week Date</th><th>Week On Week</th>";
       weeks.forEach(function(w) { html += "<th>" + escapeHtml_(w) + "</th>"; });
       html += "</tr></thead><tbody>";
@@ -10936,7 +11248,9 @@
         });
         html += "</tr>";
       });
-      html += "</tbody></table></div></div>";
+      html += "</tbody></table></div></div>"
+        + buildBaTypeSideBySideCard_(buckets, "week", weeks[0] || "", weeks[1] || "", weeks[0] ? ("Week: " + weeks[0]) : "", rowsDef, data.baTypes || [])
+        + "</div>";
       container.innerHTML = html;
     }
 
