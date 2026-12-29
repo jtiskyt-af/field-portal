@@ -5351,13 +5351,15 @@
       var baSelect = document.getElementById("fBaID");
       baSelect.innerHTML = '<option value="">BA ID নির্বাচন করুন</option>';
 
-      if (sp && globalBaMapping[sp]) {
-        globalBaMapping[sp].forEach(function(ba) {
-          var opt = document.createElement("option");
-          opt.value = ba; opt.textContent = ba;
-          baSelect.appendChild(opt);
-        });
-      }
+      var taggedBas = (currentAssignedScope && currentAssignedScope.salesPointToBaIds && sp && currentAssignedScope.salesPointToBaIds[sp])
+        ? currentAssignedScope.salesPointToBaIds[sp]
+        : null;
+      var baList = (taggedBas && taggedBas.length) ? taggedBas : ((sp && globalBaMapping[sp]) ? globalBaMapping[sp] : []);
+      baList.forEach(function(ba) {
+        var opt = document.createElement("option");
+        opt.value = ba; opt.textContent = ba;
+        baSelect.appendChild(opt);
+      });
     }
 
     function setupFormView(designation) {
@@ -7665,8 +7667,15 @@
         if (baWrap) baWrap.classList.remove("hidden");
         if (teamWrap) teamWrap.classList.add("hidden");
         var leadersMap = (adminDataCache && adminDataCache.salesPointLeaders) || {};
+        var allHrProfs = (adminDataCache && Array.isArray(adminDataCache.hrEmployeeProfiles)) ? adminDataCache.hrEmployeeProfiles : [];
+        var findTaggedProfile = function(code) {
+          if (!code) return null;
+          var key = String(code).trim().toLowerCase();
+          var hit = allHrProfs.find(function(x) { return String(x.loginID || "").trim().toLowerCase() === key; });
+          return hit ? { name: hit.name || hit.loginID, loginID: hit.loginID, uniqueCode: hit.uniqueCode, phoneNumber: hit.phoneNumber, profilePictureUrl: hit.profilePictureUrl, status: hit.status } : { name: code, loginID: code, phoneNumber: "", profilePictureUrl: "", status: "Active" };
+        };
         var pair = salesPoint ? (leadersMap[salesPoint.toLowerCase()] || leadersMap[normalizePlaceKey_(salesPoint)] || {}) : {};
-        var cac = pair.cac || null;
+        var cac = (emp && emp.taggedCacCode) ? findTaggedProfile(emp.taggedCacCode) : (pair.cac || null);
         var cacPhotoEl = document.getElementById("hrCacPhoto");
         var cacNameEl = document.getElementById("hrCacName");
         var cacMetaEl = document.getElementById("hrCacMeta");
@@ -7683,11 +7692,16 @@
           if (cacNameEl) cacNameEl.textContent = cac.name || cac.loginID || "—";
           if (cacMetaEl) cacMetaEl.textContent = [cac.loginID, cac.phoneNumber].filter(Boolean).join(" · ");
         }
-        // Multi-SUP support: show all active SUPs at this Sales Point (fallback to pair.sup)
-        var supList = Array.isArray(pair.sups) && pair.sups.length
-          ? pair.sups.filter(function(s) { return s.status !== "Inactive"; })
-          : [];
-        if (!supList.length && Array.isArray(pair.sups) && pair.sups.length) supList = [pair.sups[0]];
+        // Prefer exact SUP from SUP_CAC_Tagging when present; fallback to Sales Point SUP(s)
+        var supList = [];
+        if (emp && emp.taggedSupCode) {
+          var tSup = findTaggedProfile(emp.taggedSupCode);
+          if (tSup) supList = [tSup];
+        }
+        if (!supList.length && Array.isArray(pair.sups) && pair.sups.length) {
+          supList = pair.sups.filter(function(s) { return s.status !== "Inactive"; });
+          if (!supList.length) supList = [pair.sups[0]];
+        }
         if (!supList.length && pair.sup) supList = [pair.sup];
         var supSlot = document.getElementById("hrSupCardsSlot");
         if (supSlot) {
