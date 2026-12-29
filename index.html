@@ -2887,12 +2887,12 @@
     </select>
 
     <label>Area:</label>
-    <select id="fArea">
+    <select id="fArea" onchange="onAreaChange_()">
       <option value="">Area নির্বাচন করুন</option>
     </select>
 
     <label>Territory:</label>
-    <select id="fTerritory">
+    <select id="fTerritory" onchange="onTerritoryChange_()">
       <option value="">Territory নির্বাচন করুন</option>
     </select>
 
@@ -2971,7 +2971,7 @@
       </nav>
     </div>
     <div class="admin-header-line">
-      <span id="adminTopbarUserCluster" class="admin-topbar-right"><button id="adminQuickToolsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminQuickToolsModal_()" title="Daily Excel, Announcement & Employee Lookup">&#9889; Quick Tools</button><button id="adminUserSettingsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminUserSettingsModal()" title="Create & Manage Admin / Area Admin / Viewer Users"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Users &amp; Access</span></button><button id="adminChangePassBtn" type="button" class="admin-users-trigger" onclick="openChangePasswordModal_('admin')" title="Change your own password">&#128273; Password</button><span class="admin-user-chip"><b id="adminWelcomeName">Admin</b><span id="adminRoleBadge" class="admin-role-pill hidden"></span></span><a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a></span>
+      <span id="adminTopbarUserCluster" class="admin-topbar-right"><button id="leaderTopBackBtn" type="button" class="admin-users-trigger hidden" onclick="closeFieldLeaderHrView_()" title="Return to Visit Form">&#8592; Back to Visit Form</button><button id="adminQuickToolsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminQuickToolsModal_()" title="Daily Excel, Announcement & Employee Lookup">&#9889; Quick Tools</button><button id="adminUserSettingsBtn" type="button" class="admin-users-trigger hidden" onclick="openAdminUserSettingsModal()" title="Create & Manage Admin / Area Admin / Viewer Users"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Users &amp; Access</span></button><button id="adminChangePassBtn" type="button" class="admin-users-trigger" onclick="openChangePasswordModal_('admin')" title="Change your own password">&#128273; Password</button><span class="admin-user-chip"><b id="adminWelcomeName">Admin</b><span id="adminRoleBadge" class="admin-role-pill hidden"></span></span><a class="logout-link" href="#" onclick="logoutPortal(); return false;" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zm9-14H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg><span>Log out</span></a></span>
       <div class="admin-filter-controls">
         <div id="activityDateControls">
           <label>Select Date:</label>
@@ -4310,6 +4310,8 @@
     var currentProfilePictureUrl = "";
     var currentProfileNeedsCompletion = false;
     var currentMasterDefaults = {};
+    var currentAssignedScope = null;
+    var leaderHrCache_ = null;
     var currentUserName = "";
     var currentDesignation = "";
     var currentAdminActingAs = false;
@@ -5275,8 +5277,56 @@
       }).getDropdownData();
     }
 
+    function populateSelectOptions_(selectEl, placeholder, items, keepValue) {
+      if (!selectEl) return;
+      var prev = keepValue ? selectEl.value : "";
+      selectEl.innerHTML = '<option value="">' + escapeHtml_(placeholder) + '</option>';
+      (items || []).forEach(function(item) {
+        var opt = document.createElement("option");
+        opt.value = item; opt.textContent = item;
+        selectEl.appendChild(opt);
+      });
+      if (prev && (items || []).indexOf(prev) >= 0) selectEl.value = prev;
+      else if ((items || []).length === 1) selectEl.value = items[0];
+    }
+
+    function onAreaChange_() {
+      if (String(currentDesignation || "").trim().toUpperCase() !== "CAC" || !currentAssignedScope) return;
+      var areaVal = (document.getElementById("fArea") || {}).value || "";
+      var tList = (areaVal && currentAssignedScope.areaToTerritories && currentAssignedScope.areaToTerritories[areaVal])
+        ? currentAssignedScope.areaToTerritories[areaVal]
+        : (currentAssignedScope.territories || []);
+      populateSelectOptions_(document.getElementById("fTerritory"), "Territory নির্বাচন করুন", tList, true);
+      onTerritoryChange_();
+    }
+
+    function onTerritoryChange_() {
+      if (String(currentDesignation || "").trim().toUpperCase() !== "CAC" || !currentAssignedScope) return;
+      var terrVal = (document.getElementById("fTerritory") || {}).value || "";
+      var spList = (terrVal && currentAssignedScope.territoryToSalesPoints && currentAssignedScope.territoryToSalesPoints[terrVal])
+        ? currentAssignedScope.territoryToSalesPoints[terrVal]
+        : (currentAssignedScope.salesPoints || []);
+      populateSelectOptions_(document.getElementById("fSalesPoint"), "Sales Point নির্বাচন করুন", spList, true);
+      onSalesPointChange();
+    }
+
     function applyAssignedMasterDefaults() {
-      var lockedRole = ["BA", "SUP"].indexOf(String(currentDesignation || "").trim().toUpperCase()) >= 0;
+      var desigUp = String(currentDesignation || "").trim().toUpperCase();
+      var lockedRole = ["BA", "SUP"].indexOf(desigUp) >= 0;
+      if (desigUp === "CAC" && currentAssignedScope) {
+        if (currentAssignedScope.campaigns && currentAssignedScope.campaigns.length) {
+          populateSelectOptions_(document.getElementById("fCampaignName"), "Campaign Name নির্বাচন করুন", currentAssignedScope.campaigns, true);
+        }
+        if (currentAssignedScope.areas && currentAssignedScope.areas.length) {
+          populateSelectOptions_(document.getElementById("fArea"), "Area নির্বাচন করুন", currentAssignedScope.areas, true);
+        }
+        onAreaChange_();
+        ["fCampaignName", "fArea", "fTerritory", "fSalesPoint"].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el) el.disabled = false;
+        });
+        return;
+      }
       var fields = [
         ["fCampaignName", "campaignName"],
         ["fArea", "area"],
@@ -5418,6 +5468,7 @@
             loadPortalAnnouncementForUser_();
             prefetchMyReportForUser_();
             currentMasterDefaults = res.formDefaults || {};
+        currentAssignedScope = res.assignedScope || null;
             currentDesignation = (res.savedInfo && res.savedInfo.designation) || res.designation || "";
             if (res.savedInfo) {
               currentUniqueID = res.savedInfo.uniqueID || res.savedInfo.uniqueCode || "";
@@ -6223,7 +6274,63 @@
     var fieldLeaderHrMode_ = false;
     var fieldLeaderHrScope_ = null;
 
+    function applyFieldLeaderHrPayload_(res) {
+      fieldLeaderHrMode_ = true;
+      fieldLeaderHrScope_ = {
+        role: res.leaderRole || currentDesignation,
+        allowedSalesPoints: res.allowedSalesPoints || [],
+        allowedDesignations: res.allowedDesignations || ["BA"]
+      };
+      adminDataCache = Object.assign({}, adminDataCache || {}, {
+        hrEmployeeProfiles: res.hrEmployeeProfiles || [],
+        salesPointLeaders: res.salesPointLeaders || {}
+      });
+
+      document.getElementById("formSection").classList.add("hidden");
+      var adminSec = document.getElementById("adminSection");
+      adminSec.classList.remove("hidden");
+      [".admin-header-line", "#adminQuickControls", "#supCacDashboardLayout", "#salesPointSection", "#detailedSection"].forEach(function(sel) {
+        var el = adminSec.querySelector(sel);
+        if (el) el.classList.add("hidden");
+      });
+      // In Field Leader HR mode, hide admin-only tabs & show Back to Visit Form right in top bar for ALL tabs
+      document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(b) {
+        var rep = b.getAttribute("data-report");
+        var ok = (rep === "active_employees" || rep === "employee_profile");
+        b.style.display = ok ? "" : "none";
+        b.classList.toggle("active", rep === "active_employees");
+      });
+      var topBackBtn = document.getElementById("leaderTopBackBtn");
+      if (topBackBtn) topBackBtn.classList.remove("hidden");
+      var welcomeEl = document.getElementById("adminWelcomeName");
+      if (welcomeEl) welcomeEl.textContent = currentUserName || currentUserID;
+      document.getElementById("activeEmployeeSection").classList.remove("hidden");
+      var subBar = document.getElementById("empSubtabsBar");
+      if (subBar) subBar.classList.remove("hidden");
+      var listBtnEl = document.getElementById("empSubtabListBtn");
+      if (listBtnEl) listBtnEl.style.display = "none";
+      var hrBtnEl = document.getElementById("empSubtabHrBtn");
+      if (hrBtnEl) hrBtnEl.classList.remove("hidden");
+      var subGroup = document.getElementById("empSubtabBtnGroup");
+      if (subGroup) subGroup.style.display = "flex";
+      var banner = document.getElementById("fieldLeaderHrBanner");
+      if (banner) banner.classList.remove("hidden");
+      var titleEl = document.getElementById("fieldLeaderHrTitle");
+      if (titleEl) titleEl.textContent = fieldLeaderHrScope_.role + " Team HR / Employee Data (" + currentUserID + ")";
+      var scopeEl = document.getElementById("fieldLeaderHrScopeText");
+      if (scopeEl) {
+        scopeEl.textContent = "Assigned Sales Point: " + (fieldLeaderHrScope_.allowedSalesPoints.join(", ") || "—")
+          + " · Manageable Roles: " + fieldLeaderHrScope_.allowedDesignations.join(" / ");
+      }
+      initHrProfileView_();
+      switchActiveEmployeeSubtab_("status");
+    }
+
     function openFieldLeaderHrView_() {
+      if (leaderHrCache_ && leaderHrCache_.uid === currentUserID && (Date.now() - leaderHrCache_.ts) < 180000) {
+        applyFieldLeaderHrPayload_(leaderHrCache_.res);
+        return;
+      }
       var btn = document.getElementById("fieldLeaderHrButton");
       if (btn) { btn.disabled = true; btn.textContent = "Loading HR Data..."; }
       google.script.run.withSuccessHandler(function(res) {
@@ -6232,44 +6339,8 @@
           alert("Could not load HR Employee Data.");
           return;
         }
-        fieldLeaderHrMode_ = true;
-        fieldLeaderHrScope_ = {
-          role: res.leaderRole || currentDesignation,
-          allowedSalesPoints: res.allowedSalesPoints || [],
-          allowedDesignations: res.allowedDesignations || ["BA"]
-        };
-        adminDataCache = Object.assign({}, adminDataCache || {}, {
-          hrEmployeeProfiles: res.hrEmployeeProfiles || [],
-          salesPointLeaders: res.salesPointLeaders || {}
-        });
-
-        document.getElementById("formSection").classList.add("hidden");
-        var adminSec = document.getElementById("adminSection");
-        adminSec.classList.remove("hidden");
-        [".admin-titlebar", ".admin-header-line", "#adminQuickControls", "#supCacDashboardLayout", "#salesPointSection", "#detailedSection"].forEach(function(sel) {
-          var el = adminSec.querySelector(sel);
-          if (el) el.classList.add("hidden");
-        });
-        document.getElementById("activeEmployeeSection").classList.remove("hidden");
-        var subBar = document.getElementById("empSubtabsBar");
-        if (subBar) subBar.classList.remove("hidden");
-        var listBtnEl = document.getElementById("empSubtabListBtn");
-        if (listBtnEl) listBtnEl.style.display = "none";
-        var hrBtnEl = document.getElementById("empSubtabHrBtn");
-        if (hrBtnEl) hrBtnEl.classList.remove("hidden");
-        var subGroup = document.getElementById("empSubtabBtnGroup");
-        if (subGroup) subGroup.style.display = "flex";
-        var banner = document.getElementById("fieldLeaderHrBanner");
-        if (banner) banner.classList.remove("hidden");
-        var titleEl = document.getElementById("fieldLeaderHrTitle");
-        if (titleEl) titleEl.textContent = fieldLeaderHrScope_.role + " Team HR / Employee Data (" + currentUserID + ")";
-        var scopeEl = document.getElementById("fieldLeaderHrScopeText");
-        if (scopeEl) {
-          scopeEl.textContent = "Assigned Sales Point: " + (fieldLeaderHrScope_.allowedSalesPoints.join(", ") || "—")
-            + " · Manageable Roles: " + fieldLeaderHrScope_.allowedDesignations.join(" / ");
-        }
-        initHrProfileView_();
-        switchActiveEmployeeSubtab_("status");
+        leaderHrCache_ = { uid: currentUserID, ts: Date.now(), res: res };
+        applyFieldLeaderHrPayload_(res);
       }).withFailureHandler(function(err) {
         if (btn) { btn.disabled = false; btn.textContent = "HR / Employee Data"; }
         alert("Failed to load HR data: " + (err && err.message ? err.message : err));
@@ -6285,6 +6356,11 @@
         var el = adminSec.querySelector(sel);
         if (el) el.classList.remove("hidden");
       });
+      document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(b) {
+        b.style.display = "";
+      });
+      var topBackBtn = document.getElementById("leaderTopBackBtn");
+      if (topBackBtn) topBackBtn.classList.add("hidden");
       var listBtnEl = document.getElementById("empSubtabListBtn");
       if (listBtnEl) listBtnEl.style.display = "";
       var hrBtnEl = document.getElementById("empSubtabHrBtn");
@@ -8112,6 +8188,7 @@
         currentUserName = res.name;
         currentDesignation = res.designation;
         currentMasterDefaults = res.formDefaults || {};
+        currentAssignedScope = res.assignedScope || null;
         loadDropdowns(function() {
           setupFormView(currentDesignation);
           document.getElementById("fCampaignName").value = currentMasterDefaults.campaignName || "";
@@ -8133,7 +8210,7 @@
       currentAdminActingAs = false;
       currentUserID = sessionStorage.getItem("adminUserID") || "";
       currentSessionToken = sessionStorage.getItem("adminSessionToken") || "";
-      currentUniqueID = ""; currentUserName = ""; currentDesignation = ""; currentMasterDefaults = {};
+      currentUniqueID = ""; currentUserName = ""; currentDesignation = ""; currentMasterDefaults = {}; currentAssignedScope = null; leaderHrCache_ = null;
       loadedImages = [null, null, null];
       ["cam1", "cam2", "cam3"].forEach(function(id) { var input = document.getElementById(id); if (input) input.value = ""; });
       ["prev1", "prev2", "prev3"].forEach(function(id) { var image = document.getElementById(id); if (image) image.style.display = "none"; });
@@ -8193,6 +8270,15 @@
     }
 
     function switchAdminDashboard_(reportType) {
+      if (fieldLeaderHrMode_) {
+        var safeTab = (reportType === "employee_profile") ? "employee_profile" : "active_employees";
+        document.querySelectorAll(".dashboard-sidebar button[data-report]").forEach(function(button) {
+          button.classList.toggle("active", button.getAttribute("data-report") === safeTab);
+        });
+        document.getElementById("activeEmployeeSection").classList.remove("hidden");
+        switchActiveEmployeeSubtab_(safeTab === "employee_profile" ? "hr" : "status");
+        return;
+      }
       var perms = getAdminPermissions_();
       var tabAllowed = {
         daily_activities: !!perms.tabDailyActivities,
