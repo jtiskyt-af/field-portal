@@ -2857,9 +2857,17 @@
     }
     @media (max-width: 640px) { .kpi-scorecard-grid { grid-template-columns: 1fr; } }
     .kpi-compare-grid {
-      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; align-items: start;
+      display: flex; flex-direction: column; gap: 14px;
     }
-    @media (max-width: 1080px) { .kpi-compare-grid { grid-template-columns: 1fr; } }
+    .kpi-mode-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-bottom: 12px; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.16));
+      background: color-mix(in srgb, var(--theme-surface, #10202b) 65%, transparent);
+    }
+    .kpi-mode-bar input[type="date"] {
+      width: auto !important; margin: 0 !important; padding: 5px 8px !important; font-size: 12px;
+    }
     .kpi-formula-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
     .kpi-formula-table th, .kpi-formula-table td {
       border: 1px solid var(--theme-border, rgba(255,255,255,.15)); padding: 5px 8px; text-align: left;
@@ -11029,47 +11037,82 @@
       return out;
     }
 
-    function buildBaTypeSideBySideCard_(buckets, keyField, latestKey, prevKey, latestLabel, rowsDef, baTypes) {
-      if (!baTypes || !baTypes.length) return "";
-      var curMap = {}, prevMap = {};
-      baTypes.forEach(function(bt) {
-        curMap[bt] = { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 };
-        prevMap[bt] = { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 };
+    var kpiWowMode_ = "6w";
+    var kpiCustomFrom_ = "";
+    var kpiCustomTo_ = "";
+
+    function setKpiWowMode_(m) {
+      kpiWowMode_ = m || "6w";
+      renderKpiWow_();
+    }
+    function onKpiCustomRangeChange_() {
+      var fEl = document.getElementById("kpiCustomFromInput");
+      var tEl = document.getElementById("kpiCustomToInput");
+      kpiCustomFrom_ = fEl ? fEl.value : "";
+      kpiCustomTo_ = tEl ? tEl.value : "";
+      kpiWowMode_ = "custom";
+      renderKpiWow_();
+    }
+    function kpiFmtDayMon_(iso) {
+      var mNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      var p = String(iso || "").split("-");
+      if (p.length !== 3) return iso || "";
+      return p[2] + " " + (mNames[parseInt(p[1], 10) - 1] || p[1]);
+    }
+    function kpiFriThuWeekClient_(dIso) {
+      var dt = new Date(dIso + "T00:00:00Z");
+      if (isNaN(dt.getTime())) return { key: dIso, label: dIso };
+      var backToFri = (dt.getUTCDay() - 5 + 7) % 7;
+      var fri = new Date(dt.getTime() - backToFri * 86400000);
+      var thu = new Date(fri.getTime() + 6 * 86400000);
+      var fIso = fri.toISOString().slice(0, 10), tIso = thu.toISOString().slice(0, 10);
+      return { key: fIso + "__" + tIso, label: kpiFmtDayMon_(fIso) + " - " + kpiFmtDayMon_(tIso) };
+    }
+
+    function renderPrimeCampaignMatrixCard_(slots, slotBaSums, rowsDef, titleText) {
+      if (!slots || !slots.length) return "";
+      var avgSums = {
+        Prime: { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 },
+        Campaign: { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 }
+      };
+      var slotKpis = {};
+      slots.forEach(function(sl) {
+        var pair = slotBaSums[sl.key] || {};
+        var pr = pair.Prime || { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 };
+        var cp = pair.Campaign || { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 };
+        slotKpis[sl.key] = { Prime: computeKpiFromSums_(pr.sums, pr), Campaign: computeKpiFromSums_(cp.sums, cp) };
+        for (var i = 0; i < 20; i++) { avgSums.Prime.sums[i] += pr.sums[i]; avgSums.Campaign.sums[i] += cp.sums[i]; }
+        avgSums.Prime.present += pr.present; avgSums.Prime.present20 += pr.present20; avgSums.Prime.total += pr.total;
+        avgSums.Campaign.present += cp.present; avgSums.Campaign.present20 += cp.present20; avgSums.Campaign.total += cp.total;
       });
-      buckets.forEach(function(b) {
-        var bt = b.baType || "Other";
-        if (!curMap[bt]) return;
-        if (kpiWowAreaFilter_.size && !kpiWowAreaFilter_.has(b.area)) return;
-        if (kpiWowSpFilter_.size && !kpiWowSpFilter_.has(b.salesPoint)) return;
-        var target = b[keyField] === latestKey ? curMap[bt] : (b[keyField] === prevKey ? prevMap[bt] : null);
-        if (!target) return;
-        for (var i = 0; i < 20; i++) target.sums[i] += Number(b.sums[i] || 0);
-        target.present += Number(b.present || 0);
-        target.present20 += Number(b.present20 || 0);
-        target.total += Number(b.total || 0);
-      });
-      var curKpi = {}, prevKpi = {};
-      baTypes.forEach(function(bt) {
-        curKpi[bt] = computeKpiFromSums_(curMap[bt].sums, curMap[bt]);
-        prevKpi[bt] = computeKpiFromSums_(prevMap[bt].sums, prevMap[bt]);
-      });
-      var h = "<div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>BA Type Comparison (Side-by-Side)</span><span style='font-size:11.5px;opacity:.85;'>" + escapeHtml_(latestLabel || "") + "</span></div>"
-        + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead><tr><th>Metric</th>";
-      baTypes.forEach(function(bt) { h += "<th>" + escapeHtml_(bt) + "</th><th>&Delta;</th>"; });
-      h += "</tr></thead><tbody>";
+      var avgKpi = {
+        Prime: computeKpiFromSums_(avgSums.Prime.sums, avgSums.Prime),
+        Campaign: computeKpiFromSums_(avgSums.Campaign.sums, avgSums.Campaign)
+      };
+
+      var h = "<div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>" + escapeHtml_(titleText || "BA Type Comparison — Prime vs Campaign") + "</span><span style='font-size:11.5px;opacity:.85;'>Prime (+Metro) vs Campaign</span></div>"
+        + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead>"
+        + "<tr><th rowspan='2'>Metric</th><th colspan='2'>AVG</th>"
+        + slots.map(function(sl) { return "<th colspan='2'>" + escapeHtml_(sl.label) + "</th>"; }).join("")
+        + "</tr><tr><th>Prime</th><th>Campaign</th>"
+        + slots.map(function() { return "<th>Prime</th><th>Campaign</th>"; }).join("")
+        + "</tr></thead><tbody>";
+
       rowsDef.forEach(function(rd) {
-        h += "<tr><td>" + escapeHtml_(rd.label) + "</td>";
-        baTypes.forEach(function(bt) {
-          var cv = curKpi[bt][rd.k], pv = prevKpi[bt][rd.k];
-          var dHtml = "-";
-          if (cv !== null && pv !== null && isFinite(cv) && isFinite(pv)) {
-            var diff = rd.pct ? Math.round((cv - pv) * 100) : Math.round(pv - cv);
-            if (!rd.lowerBetter && !rd.pct) diff = Math.round(cv - pv);
-            var cls = diff === 0 ? "kpi-delta-flat" : (diff > 0 ? "kpi-delta-up" : "kpi-delta-down");
-            var arr = diff === 0 ? "&#9644;" : (diff > 0 ? "&#9650;" : "&#9660;");
-            dHtml = "<span class='" + cls + "'>" + arr + diff + (rd.pct ? "%" : "") + "</span>";
+        var fmtV = function(v) { return rd.pct ? kpiFmtPct_(v) : kpiFmtNum_(v); };
+        h += "<tr><td>" + escapeHtml_(rd.label) + "</td>"
+          + "<td><b>" + fmtV(avgKpi.Prime[rd.k]) + "</b></td>"
+          + "<td><b>" + fmtV(avgKpi.Campaign[rd.k]) + "</b></td>";
+        slots.forEach(function(sl, idx) {
+          var pv = slotKpis[sl.key].Prime[rd.k];
+          var cv = slotKpis[sl.key].Campaign[rd.k];
+          var pPre = "", cPre = "";
+          if (idx === 0 && pv !== null && cv !== null && isFinite(pv) && isFinite(cv) && pv !== cv) {
+            var primeWins = rd.lowerBetter ? (pv < cv) : (pv > cv);
+            pPre = primeWins ? "<span class='kpi-delta-up'>&#9650; </span>" : "<span class='kpi-delta-down'>&#9660; </span>";
+            cPre = !primeWins ? "<span class='kpi-delta-up'>&#9650; </span>" : "<span class='kpi-delta-down'>&#9660; </span>";
           }
-          h += "<td><b>" + (rd.pct ? kpiFmtPct_(cv) : kpiFmtNum_(cv)) + "</b></td><td>" + dHtml + "</td>";
+          h += "<td>" + pPre + fmtV(pv) + "</td><td>" + cPre + fmtV(cv) + "</td>";
         });
         h += "</tr>";
       });
@@ -11105,16 +11148,28 @@
       }).join("");
 
       var pMap = {};
-      periods.forEach(function(p) { pMap[p.key] = { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 }; });
+      var slotBaSums = {};
+      periods.forEach(function(p) {
+        pMap[p.key] = { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 };
+        slotBaSums[p.key] = {
+          Prime: { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 },
+          Campaign: { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 }
+        };
+      });
       buckets.forEach(function(b) {
         if (!pMap[b.period]) return;
         if (kpiWowAreaFilter_.size && !kpiWowAreaFilter_.has(b.area)) return;
         if (kpiWowSpFilter_.size && !kpiWowSpFilter_.has(b.salesPoint)) return;
         var slot = pMap[b.period];
-        for (var i = 0; i < 20; i++) slot.sums[i] += Number(b.sums[i] || 0);
-        slot.present += Number(b.present || 0);
-        slot.present20 += Number(b.present20 || 0);
-        slot.total += Number(b.total || 0);
+        var bt = (String(b.baType || "").toLowerCase().indexOf("prime") >= 0 || String(b.baType || "").toLowerCase().indexOf("metro") >= 0) ? "Prime" : "Campaign";
+        var baSlot = slotBaSums[b.period][bt];
+        for (var i = 0; i < 20; i++) {
+          var v = Number(b.sums[i] || 0);
+          slot.sums[i] += v; baSlot.sums[i] += v;
+        }
+        slot.present += Number(b.present || 0); baSlot.present += Number(b.present || 0);
+        slot.present20 += Number(b.present20 || 0); baSlot.present20 += Number(b.present20 || 0);
+        slot.total += Number(b.total || 0); baSlot.total += Number(b.total || 0);
       });
       var pKpis = {};
       periods.forEach(function(p) { pKpis[p.key] = computeKpiFromSums_(pMap[p.key].sums, pMap[p.key]); });
@@ -11167,7 +11222,7 @@
         html += "</tr>";
       });
       html += "</tbody></table></div></div>"
-        + buildBaTypeSideBySideCard_(buckets, "period", periods[0] ? periods[0].key : "", periods[1] ? periods[1].key : "", periods[0] ? periods[0].label : "", rowsDef, data.baTypes || [])
+        + renderPrimeCampaignMatrixCard_(periods, slotBaSums, rowsDef, "Period-wise BA Type Comparison (Prime vs Campaign)")
         + "</div>";
       container.innerHTML = html;
     }
@@ -11175,8 +11230,7 @@
     function renderKpiWow_() {
       var data = kpiAnalyticsCache_;
       var container = document.getElementById("kpiReportsContent");
-      var weeks = data.wowWeeks || [];
-      var buckets = data.wowBuckets || [];
+      var daily = Array.isArray(data.dailyBuckets) ? data.dailyBuckets : [];
       var areaPills = (data.areas || []).map(function(a) {
         var act = kpiWowAreaFilter_.has(a) ? " active" : "";
         return "<button type='button' class='kpi-pill" + act + "' onclick='toggleKpiWowArea_(" + JSON.stringify(a) + ")'>" + escapeHtml_(a) + "</button>";
@@ -11186,20 +11240,92 @@
         return "<button type='button' class='kpi-pill" + act + "' onclick='toggleKpiWowSp_(" + JSON.stringify(sp) + ")'>" + escapeHtml_(sp) + "</button>";
       }).join("");
 
-      var weekMap = {};
-      weeks.forEach(function(w) { weekMap[w] = { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 }; });
-      buckets.forEach(function(b) {
-        if (!weekMap[b.week]) return;
-        if (kpiWowAreaFilter_.size && !kpiWowAreaFilter_.has(b.area)) return;
-        if (kpiWowSpFilter_.size && !kpiWowSpFilter_.has(b.salesPoint)) return;
-        var slot = weekMap[b.week];
-        for (var i = 0; i < 20; i++) slot.sums[i] += Number(b.sums[i] || 0);
-        slot.present += Number(b.present || 0);
-        slot.present20 += Number(b.present20 || 0);
-        slot.total += Number(b.total || 0);
+      var filteredDaily = daily.filter(function(b) {
+        if (kpiWowAreaFilter_.size && !kpiWowAreaFilter_.has(b.a)) return false;
+        if (kpiWowSpFilter_.size && !kpiWowSpFilter_.has(b.sp)) return false;
+        return true;
       });
-      var weekKpis = {};
-      weeks.forEach(function(w) { weekKpis[w] = computeKpiFromSums_(weekMap[w].sums, weekMap[w]); });
+      var maxDateIso = filteredDaily.reduce(function(mx, b) { return b.d > mx ? b.d : mx; }, "");
+      if (!kpiCustomTo_ && maxDateIso) kpiCustomTo_ = maxDateIso;
+      if (!kpiCustomFrom_ && maxDateIso) {
+        var fDt = new Date(maxDateIso + "T00:00:00Z");
+        fDt.setUTCDate(fDt.getUTCDate() - 6);
+        kpiCustomFrom_ = fDt.toISOString().slice(0, 10);
+      }
+
+      var slots = [];
+      var slotOverall = {};
+      var slotBaSums = {};
+      var addToSlot = function(sKey, sLabel, b) {
+        if (!slotOverall[sKey]) {
+          slots.push({ key: sKey, label: sLabel });
+          slotOverall[sKey] = { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 };
+          slotBaSums[sKey] = {
+            Prime: { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 },
+            Campaign: { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 }
+          };
+        }
+        var ov = slotOverall[sKey];
+        var bt = (String(b.bt || "").toLowerCase().indexOf("prime") >= 0 || String(b.bt || "").toLowerCase().indexOf("metro") >= 0) ? "Prime" : "Campaign";
+        var ba = slotBaSums[sKey][bt];
+        for (var i = 0; i < 20; i++) {
+          var v = Number(b.s[i] || 0);
+          ov.sums[i] += v; ba.sums[i] += v;
+        }
+        ov.present += Number(b.p || 0); ba.present += Number(b.p || 0);
+        ov.present20 += Number(b.p20 || 0); ba.present20 += Number(b.p20 || 0);
+        ov.total += Number(b.t || 0); ba.total += Number(b.t || 0);
+      };
+
+      if (kpiWowMode_ === "custom" && kpiCustomFrom_ && kpiCustomTo_) {
+        var fIso = kpiCustomFrom_ <= kpiCustomTo_ ? kpiCustomFrom_ : kpiCustomTo_;
+        var tIso = kpiCustomFrom_ <= kpiCustomTo_ ? kpiCustomTo_ : kpiCustomFrom_;
+        var spanDays = Math.max(1, Math.round((new Date(tIso + "T00:00:00Z") - new Date(fIso + "T00:00:00Z")) / 86400000) + 1);
+        var pEnd = new Date(new Date(fIso + "T00:00:00Z").getTime() - 86400000);
+        var pStart = new Date(pEnd.getTime() - (spanDays - 1) * 86400000);
+        var pfIso = pStart.toISOString().slice(0, 10), ptIso = pEnd.toISOString().slice(0, 10);
+        var curKey = "2_cur", prevKey = "1_prev";
+        var curLbl = kpiFmtDayMon_(fIso) + " - " + kpiFmtDayMon_(tIso);
+        var prevLbl = "Prev: " + kpiFmtDayMon_(pfIso) + " - " + kpiFmtDayMon_(ptIso);
+        slots.push({ key: curKey, label: curLbl });
+        slots.push({ key: prevKey, label: prevLbl });
+        [curKey, prevKey].forEach(function(k) {
+          slotOverall[k] = { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 };
+          slotBaSums[k] = {
+            Prime: { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 },
+            Campaign: { sums: new Array(20).fill(0), present: 0, present20: 0, total: 0 }
+          };
+        });
+        filteredDaily.forEach(function(b) {
+          if (b.d >= fIso && b.d <= tIso) addToSlot(curKey, curLbl, b);
+          else if (b.d >= pfIso && b.d <= ptIso) addToSlot(prevKey, prevLbl, b);
+        });
+      } else if (kpiWowMode_ === "15d" && maxDateIso) {
+        var maxMs = new Date(maxDateIso + "T00:00:00Z").getTime();
+        filteredDaily.forEach(function(b) {
+          var diff = Math.max(0, Math.floor((maxMs - new Date(b.d + "T00:00:00Z").getTime()) / 86400000));
+          var idx = Math.floor(diff / 15);
+          if (idx >= 6) return;
+          var eDt = new Date(maxMs - idx * 15 * 86400000);
+          var sDt = new Date(eDt.getTime() - 14 * 86400000);
+          var sIso = sDt.toISOString().slice(0, 10), eIso = eDt.toISOString().slice(0, 10);
+          addToSlot(sIso + "__" + eIso, kpiFmtDayMon_(sIso) + " - " + kpiFmtDayMon_(eIso), b);
+        });
+        slots.sort(function(a, b) { return a.key < b.key ? 1 : -1; });
+      } else {
+        var limit = kpiWowMode_ === "4w" ? 4 : 6;
+        filteredDaily.forEach(function(b) {
+          var w = kpiFriThuWeekClient_(b.d);
+          addToSlot(w.key, w.label, b);
+        });
+        slots.sort(function(a, b) { return a.key < b.key ? 1 : -1; });
+        slots = slots.slice(0, limit);
+      }
+
+      var slotKpis = {};
+      slots.forEach(function(sl) {
+        slotKpis[sl.key] = computeKpiFromSums_(slotOverall[sl.key].sums, slotOverall[sl.key]);
+      });
 
       var rowsDef = [
         { k: "attPct", label: "Attendance%", pct: true },
@@ -11219,19 +11345,35 @@
         { k: "sensoPlat", label: "Camel Senso Platinum", pct: true }
       ];
 
-      var html = "<div class='kpi-slicer-grid'>"
+      var modeTitle = kpiWowMode_ === "4w" ? "Week On Week (Last 4 Weeks · Fri–Thu)"
+        : kpiWowMode_ === "15d" ? "15-Day Slot Executive Summary"
+        : kpiWowMode_ === "custom" ? "Custom Date Range Executive Summary"
+        : "Week On Week (Last 6 Weeks · Fri–Thu)";
+
+      var html = "<div class='kpi-mode-bar'>"
+        + "<strong style='font-size:12px;color:var(--theme-accent,#10d3a1);'>View Mode:</strong>"
+        + "<button type='button' class='kpi-pill" + (kpiWowMode_ === "4w" ? " active" : "") + "' onclick='setKpiWowMode_(\"4w\")'>4 Weeks</button>"
+        + "<button type='button' class='kpi-pill" + (kpiWowMode_ === "6w" ? " active" : "") + "' onclick='setKpiWowMode_(\"6w\")'>6 Weeks</button>"
+        + "<button type='button' class='kpi-pill" + (kpiWowMode_ === "15d" ? " active" : "") + "' onclick='setKpiWowMode_(\"15d\")'>15 Days</button>"
+        + "<button type='button' class='kpi-pill" + (kpiWowMode_ === "custom" ? " active" : "") + "' onclick='setKpiWowMode_(\"custom\")'>Custom Date</button>"
+        + "<span style='display:" + (kpiWowMode_ === "custom" ? "inline-flex" : "none") + ";align-items:center;gap:6px;margin-left:6px;'>"
+        + "<label style='margin:0;font-size:12px;'>From:</label><input type='date' id='kpiCustomFromInput' value='" + escapeHtml_(kpiCustomFrom_) + "' onchange='onKpiCustomRangeChange_()'>"
+        + "<label style='margin:0;font-size:12px;'>To:</label><input type='date' id='kpiCustomToInput' value='" + escapeHtml_(kpiCustomTo_) + "' onchange='onKpiCustomRangeChange_()'>"
+        + "</span></div>";
+
+      html += "<div class='kpi-slicer-grid'>"
         + "<div class='kpi-slicer-box'><div class='kpi-slicer-head'><span>Sales Point Slicer</span><button type='button' class='kpi-pill' onclick='clearKpiWowSlicers_()'>Clear All</button></div><div class='kpi-slicer-pills'>" + spPills + "</div></div>"
         + "<div class='kpi-slicer-box'><div class='kpi-slicer-head'><span>Area Slicer</span><span>" + (kpiWowAreaFilter_.size || kpiWowSpFilter_.size ? "Filtered" : "All") + "</span></div><div class='kpi-slicer-pills'>" + areaPills + "</div></div>"
         + "</div>";
 
-      html += "<div class='kpi-compare-grid'><div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>Week On Week (WoW) Executive Summary</span><span style='font-size:11.5px;opacity:.85;'>Latest vs Previous Week</span></div>"
-        + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead><tr><th>Week Date</th><th>Week On Week</th>";
-      weeks.forEach(function(w) { html += "<th>" + escapeHtml_(w) + "</th>"; });
+      html += "<div class='kpi-compare-grid'><div class='kpi-matrix-card'><div class='kpi-matrix-title'><span>" + escapeHtml_(modeTitle) + "</span><span style='font-size:11.5px;opacity:.85;'>Latest vs Previous</span></div>"
+        + "<div class='kpi-tbl-wrap'><table class='kpi-table'><thead><tr><th>Week / Slot</th><th>Change (&Delta;)</th>";
+      slots.forEach(function(sl) { html += "<th>" + escapeHtml_(sl.label) + "</th>"; });
       html += "</tr></thead><tbody>";
 
       rowsDef.forEach(function(rd) {
-        var cur = weeks.length >= 1 ? weekKpis[weeks[0]][rd.k] : null;
-        var prev = weeks.length >= 2 ? weekKpis[weeks[1]][rd.k] : null;
+        var cur = slots.length >= 1 ? slotKpis[slots[0].key][rd.k] : null;
+        var prev = slots.length >= 2 ? slotKpis[slots[1].key][rd.k] : null;
         var deltaHtml = "-";
         if (cur !== null && prev !== null && isFinite(cur) && isFinite(prev)) {
           var diff = rd.pct ? Math.round((cur - prev) * 100) : Math.round(prev - cur);
@@ -11242,14 +11384,14 @@
           deltaHtml = "<span class='" + cls + "'>" + arrow + diff + (rd.pct ? "%" : "") + "</span>";
         }
         html += "<tr><td>" + escapeHtml_(rd.label) + "</td><td>" + deltaHtml + "</td>";
-        weeks.forEach(function(w) {
-          var val = weekKpis[w][rd.k];
+        slots.forEach(function(sl) {
+          var val = slotKpis[sl.key][rd.k];
           html += "<td>" + (rd.pct ? kpiFmtPct_(val) : kpiFmtNum_(val)) + "</td>";
         });
         html += "</tr>";
       });
       html += "</tbody></table></div></div>"
-        + buildBaTypeSideBySideCard_(buckets, "week", weeks[0] || "", weeks[1] || "", weeks[0] ? ("Week: " + weeks[0]) : "", rowsDef, data.baTypes || [])
+        + renderPrimeCampaignMatrixCard_(slots, slotBaSums, rowsDef, "BA Type Comparison — Prime vs Campaign")
         + "</div>";
       container.innerHTML = html;
     }
