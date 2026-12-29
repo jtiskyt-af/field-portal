@@ -2776,17 +2776,23 @@
     .kpi-subtabs {
       display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
     }
-    body[data-theme] .kpi-subtab-btn, .kpi-subtab-btn {
-      width: auto !important; margin: 0 !important; padding: 7px 13px !important;
+    body[data-theme] #kpiSubtabsBar button.kpi-subtab-btn,
+    body[data-theme] .kpi-subtab-btn,
+    .kpi-subtab-btn {
+      width: auto !important; margin: 0 !important; padding: 7px 14px !important;
       border-radius: 999px !important; font-size: 12.5px !important; font-weight: 700 !important;
-      border: 1px solid var(--theme-border, rgba(255,255,255,.18)) !important;
-      background: color-mix(in srgb, var(--theme-surface, #10202b) 60%, transparent) !important;
+      border: 1px solid var(--theme-border, rgba(255,255,255,.22)) !important;
+      background: color-mix(in srgb, var(--theme-surface, #10202b) 65%, transparent) !important;
       color: var(--theme-text, #e8f3fb) !important; cursor: pointer;
+      box-shadow: none !important;
     }
-    body[data-theme] .kpi-subtab-btn.active, .kpi-subtab-btn.active {
+    body[data-theme] #kpiSubtabsBar button.kpi-subtab-btn.active,
+    body[data-theme] .kpi-subtab-btn.active,
+    .kpi-subtab-btn.active {
       background: var(--theme-accent, #10d3a1) !important;
       border-color: var(--theme-accent, #10d3a1) !important;
-      color: #06131a !important;
+      color: #04151c !important; font-weight: 800 !important;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-accent, #10d3a1) 35%, transparent) !important;
     }
     .kpi-slicer-grid {
       display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-bottom: 12px;
@@ -2840,9 +2846,13 @@
       background: color-mix(in srgb, var(--theme-surface, #0e1c26) 92%, transparent);
     }
     table.kpi-table thead th { font-weight: 800; }
-    .kpi-cell-good { background: rgba(16, 185, 129, 0.24) !important; color: #34d399 !important; font-weight: 700; }
-    .kpi-cell-bad { background: rgba(239, 68, 68, 0.24) !important; color: #fca5a5 !important; font-weight: 700; }
+    body[data-theme] #kpiReportsSection table.kpi-table tbody tr td.kpi-cell-good,
+    .kpi-cell-good { background: rgba(16, 185, 129, 0.28) !important; color: #34d399 !important; font-weight: 800 !important; }
+    body[data-theme] #kpiReportsSection table.kpi-table tbody tr td.kpi-cell-bad,
+    .kpi-cell-bad { background: rgba(239, 68, 68, 0.28) !important; color: #fca5a5 !important; font-weight: 800 !important; }
+    body[data-theme="white"] #kpiReportsSection table.kpi-table tbody tr td.kpi-cell-good,
     body[data-theme="white"] .kpi-cell-good { background: #dcfce7 !important; color: #166534 !important; }
+    body[data-theme="white"] #kpiReportsSection table.kpi-table tbody tr td.kpi-cell-bad,
     body[data-theme="white"] .kpi-cell-bad { background: #fee2e2 !important; color: #991b1b !important; }
     .kpi-delta-up { color: #22c55e; font-weight: 800; }
     .kpi-delta-down { color: #ef4444; font-weight: 800; }
