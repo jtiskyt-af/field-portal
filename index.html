@@ -3923,7 +3923,7 @@
       flex-direction: column;
       border-radius: 14px;
       background: #071312;
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--theme-border, rgba(30, 195, 145, 0.32));
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
       transition: width .2s cubic-bezier(.4,0,.2,1), transform .22s ease;
       overflow: hidden;
@@ -3932,7 +3932,7 @@
     body.corp-sidebar-active.corp-rail-mini #portalCorpSidebar { width: 62px; }
     body[data-theme="white"] #portalCorpSidebar {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #cbd5e1;
       box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
     }
     body.corp-sidebar-active {
@@ -4206,8 +4206,8 @@
       color: #0f172a;
     }
     @media (min-width: 961px) {
-      body.corp-sidebar-active #adminSection .corp-crumb-wrap button.corp-mob-menu-btn,
-      body[data-theme].corp-sidebar-active #adminSection .corp-crumb-wrap button.corp-mob-menu-btn {
+      body #adminSection #corpMobMenuBtn,
+      body[data-theme] #adminSection #corpMobMenuBtn {
         display: none !important;
       }
     }
@@ -4543,7 +4543,7 @@
     <span class="developer-badge">DEVELOPED BY ZILHAZUR</span>
     <div class="admin-titlebar">
       <div class="corp-crumb-wrap">
-        <button type="button" class="glass-filter-btn corp-mob-menu-btn" onclick="toggleCorpMobileSidebar_(true)" style="padding:5px 10px;">&#9776;</button>
+        <button id="corpMobMenuBtn" type="button" class="glass-filter-btn corp-mob-menu-btn" onclick="toggleCorpMobileSidebar_(true)" style="padding:5px 10px;">&#9776;</button>
         <span class="corp-crumb-pill" id="corpBreadcrumbPill">&#128205; Field &rsaquo; Daily Activities</span>
       </div>
       <h2 class="hidden">Admin Dashboard & Reports Portal</h2>
